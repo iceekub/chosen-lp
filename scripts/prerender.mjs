@@ -20,9 +20,9 @@ const ROUTES = [
   {
     path: "/",
     file: "index.html",
-    title: "Six Seeds | Growth Between Sundays",
+    title: "Six Seeds | From First-Time Visitor to Daily Disciple",
     description:
-      "Turn your Sunday sermon into a week of daily devotions. Six Seeds keeps your congregation rooted in your voice and your lens on Scripture, all week long.",
+      "Your church's dedicated space for daily discipleship. Six Seeds turns your Sunday sermon into a daily habit, for everyone from newcomers to regulars.",
   },
   {
     path: "/about",

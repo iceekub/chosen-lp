@@ -103,26 +103,41 @@ const WEEK_STEPS = [
     day: "SUNDAY",
     icon: Church,
     text: "Sarah listens to Pastor Luke preach on finding peace in anxious times. She leaves feeling energized and connected.",
+    // Desktop shows this as an untitled intro line, so the day moves into the copy.
+    textDesktop:
+      "On Sunday, Sarah listens to Pastor Luke preach on finding peace in anxious times. She leaves feeling energized and connected.",
   },
   {
     day: "MONDAY",
     time: "8:00 PM",
     icon: Bell,
-    text: "After a long day, the kids are finally in bed. Her phone lights up.",
+    text: "After a long Monday, the kids are finally in bed. Sarah's phone lights up.",
     image: "/timeline-monday.png",
     imageMaxWidth: "260px",
+    // Desktop cards use a close crop of the top of the phone (cropped from
+    // timeline-monday.png) at full card width so the notification is legible;
+    // the bottom fades out. Mobile keeps the full phone above.
+    imageDesktop: "/timeline-monday-crop.webp",
+    imageWidth: "100%",
+    imageFade: true,
   },
   {
     day: "THE GARDEN",
     icon: BookOpen,
-    text: "Her five-minute daily devotional carries her back to the feeling of Sunday. Pastor Luke's words on peace reset her for the evening.",
+    text: "Sarah's five-minute daily devotional carries her back to the feeling of Sunday. Pastor Luke's words on peace reset her for the evening.",
     image: "/timeline-garden.webp",
+    imageWidth: "100%",
   },
   {
     day: "THURSDAY",
     icon: PlayCircle,
-    text: "By the end of the week, it's just part of her day. So when a hard afternoon hits, she doesn't wait for tomorrow's Garden – she searches the library and pulls up a clip of Pastor Luke on anxiety. Two minutes, then she's back.",
+    text: "By the end of the week, discipleship has become part of her day. So when a hard afternoon hits, she searches the library and pulls up a clip of Pastor Luke on anxiety.",
+    // Narrow version of the screenshot (video card tucked against the phone)
+    // so the phone can render tall at full card width on desktop. On the
+    // vertical layout, 360px keeps the phone about the size it was before.
     image: "/timeline-thursday.webp",
+    imageMaxWidth: "360px",
+    imageWidth: "100%",
   },
   {
     day: "NEXT SUNDAY",
@@ -131,55 +146,88 @@ const WEEK_STEPS = [
   },
 ];
 
-// Desktop (lg+) version of the weekly timeline: one row of five columns,
-// laid out as three aligned rows (marker + day, copy, image) so uneven copy
-// lengths don't push the images out of line. Mobile/tablet keep the
-// vertical zigzag rendered in Home below.
+// Desktop (xl+) version of the weekly timeline. The first and last steps
+// (Sunday, Next Sunday) have no screenshot, so here they frame the story as an
+// untitled intro line under the heading and a closing line above the CTA. The three
+// app moments in between are equal-width cards with an arrow between each to
+// show the progression (no day titles: Monday's notification and the Garden
+// happen back to back, so a day heading per card would mislead; the day name
+// stays in the DOM as screen-reader text). Cards share a grid with a row each
+// for the screenshot and copy, so every screenshot and every block of copy
+// starts at the same height. Each image carries an `imageWidth` (% of card
+// content) so the phone inside renders at about the same height in all three
+// even though the source images differ (Monday is a bare phone; Garden and
+// Thursday include floating cards). Monday's uses a close crop so the
+// notification text is legible.
+// Smaller screens keep the vertical zigzag of all five steps rendered in Home.
 const WeekHorizontal = () => {
-  const cols = "grid grid-cols-[1fr_1.25fr_1.25fr_1.25fr_1fr] gap-x-8";
+  const intro = WEEK_STEPS[0];
+  const outro = WEEK_STEPS[WEEK_STEPS.length - 1];
+  const moments = WEEK_STEPS.slice(1, -1);
   return (
-    <div className="hidden lg:block relative max-w-6xl mx-auto">
-      <div className="relative">
-        <div className="absolute top-6 left-[10%] right-[10%] border-t-2 border-dashed border-[#B4926C]/60" />
-        <div className={`relative ${cols}`}>
-          {WEEK_STEPS.map((step) => (
-            <div key={step.day} className="flex flex-col items-center gap-4">
-              <div className="z-10 w-12 h-12 rounded-full glass shadow-md border border-[#B4926C]/30 flex items-center justify-center text-[#4F7147]">
-                <step.icon className="w-5 h-5" />
-              </div>
-              <div className="text-sm uppercase tracking-widest text-[#7A5F3E] font-bold text-center">
-                {step.day}
-                {step.time ? ` · ${step.time}` : ""}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className={`${cols} mt-4`}>
-        {WEEK_STEPS.map((step) => (
-          <p
-            key={step.day}
-            className="text-[#15231B]/70 text-base font-light leading-relaxed text-center"
-          >
-            {step.text}
-          </p>
-        ))}
-      </div>
-      <div className={`${cols} mt-8 items-start`}>
-        {WEEK_STEPS.map((step) => (
-          <div key={step.day} className="flex justify-center">
-            {step.image && (
-              <img
-                src={step.image}
-                alt=""
-                className="w-full h-auto object-contain drop-shadow-[0_6px_16px_rgba(0,0,0,0.18)]"
-                style={{ maxWidth: step.imageMaxWidth || "260px" }}
+    <div className="hidden xl:block relative max-w-6xl mx-auto">
+      <p className="max-w-2xl mx-auto text-center mb-12 text-[#15231B]/70 text-lg font-light leading-relaxed">
+        {intro.textDesktop || intro.text}
+      </p>
+
+      <div className="relative grid grid-cols-[1fr_auto_1fr_auto_1fr]">
+        {moments.map((step, i) => {
+          const col = i * 2 + 1;
+          return (
+            <React.Fragment key={step.day}>
+              <div
+                className="glass rounded-[2rem]"
+                style={{ gridColumn: col, gridRow: "1 / 3" }}
               />
-            )}
-          </div>
-        ))}
+              <div
+                className="relative z-10 px-6 pt-8 flex justify-center items-start"
+                style={{ gridColumn: col, gridRow: 1 }}
+              >
+                <img
+                  src={step.imageDesktop || step.image}
+                  alt=""
+                  className="h-auto object-contain drop-shadow-[0_6px_16px_rgba(0,0,0,0.18)]"
+                  style={{
+                    width: step.imageWidth || "100%",
+                    ...(step.imageFade && {
+                      WebkitMaskImage:
+                        "linear-gradient(to bottom, #000 72%, transparent)",
+                      maskImage:
+                        "linear-gradient(to bottom, #000 72%, transparent)",
+                    }),
+                  }}
+                />
+              </div>
+              <p
+                className="relative z-10 px-6 pt-4 pb-7 text-center text-[#15231B]/70 text-base font-light leading-relaxed"
+                style={{ gridColumn: col, gridRow: 2 }}
+              >
+                <span className="sr-only">
+                  {step.day}
+                  {step.time ? ` ${step.time}` : ""}:{" "}
+                </span>
+                {step.text}
+              </p>
+              {i < moments.length - 1 && (
+                <div
+                  className="flex items-center justify-center w-16"
+                  style={{ gridColumn: col + 1, gridRow: "1 / 3" }}
+                  aria-hidden="true"
+                >
+                  <div className="w-10 h-10 rounded-full bg-[#FBF1DE] shadow-md border border-[#B4926C]/30 flex items-center justify-center text-[#4F7147]">
+                    <ArrowRight className="w-5 h-5" />
+                  </div>
+                </div>
+              )}
+            </React.Fragment>
+          );
+        })}
       </div>
-      <div className="flex justify-center mt-12">
+
+      <p className="text-center mt-12 text-[#15231B]/70 text-lg font-light leading-relaxed whitespace-nowrap">
+        {outro.text}
+      </p>
+      <div className="flex justify-center mt-5">
         <Link
           to="/inquire"
           className="group relative inline-flex items-center gap-3 px-10 py-4 rounded-full bg-[#2C4F37]/85 backdrop-blur-md border border-white/15 hover:bg-[#254230]/90 transition-all duration-500 shadow-xl"
@@ -330,8 +378,8 @@ const Home = () => {
       onMouseMove={handleMouseMove}
     >
       <Head
-        title="Six Seeds | Growth Between Sundays"
-        description="Turn your Sunday sermon into a week of daily devotions for your entire congregation. Six Seeds keeps your church connected to your teaching, every day."
+        title="Six Seeds | From First-Time Visitor to Daily Disciple"
+        description="Your church's dedicated space for daily discipleship. Six Seeds turns your Sunday sermon into a daily habit, for everyone from newcomers to regulars."
         canonical="https://sixseeds.org/"
       />
       <style>{`
@@ -362,12 +410,15 @@ const Home = () => {
                 <span className="block text-[clamp(1.75rem,8vw,3.25rem)] xl:text-6xl text-[#15231B] leading-tight">
                   From first-time visitor
                 </span>
-                <span className="block text-[clamp(1.75rem,8vw,3.25rem)] xl:text-6xl italic text-[#4F7147] leading-tight mt-0 xl:mt-2">
-                  to daily disciple
+                <span className="block text-[clamp(1.75rem,8vw,3.25rem)] xl:text-6xl text-[#15231B] leading-tight mt-0 xl:mt-2">
+                  to{" "}
+                  <span className="italic font-bold text-[#4F7147]">
+                    daily disciple
+                  </span>
                 </span>
               </h1>
               <p className="text-lg md:text-xl xl:text-2xl text-[#716C61] font-light leading-relaxed max-w-lg mx-auto xl:mx-0">
-                Your church's dedicated space for daily discipleship, for everyone from newcomers to regulars.
+                Your church's dedicated space for daily discipleship, for everyone from newcomers to&nbsp;regulars.
               </p>
               <div className="flex justify-center xl:justify-start">
                 <button
@@ -454,13 +505,13 @@ const Home = () => {
         </div>
       </section>
 
-      <section id="how-it-works" className="relative z-10 py-16 lg:py-20 px-6 md:px-12">
-        <div className="max-w-3xl mx-auto text-center mb-14 space-y-4">
+      <section id="how-it-works" className="relative z-10 py-16 xl:py-20 px-6 md:px-12">
+        <div className="max-w-3xl mx-auto text-center mb-14 xl:mb-8 space-y-4">
           <h2 className="font-serif font-medium text-4xl md:text-5xl text-[#4F7147]">
             A week with Six Seeds
           </h2>
         </div>
-        <div className="relative max-w-5xl mx-auto lg:hidden">
+        <div className="relative max-w-5xl mx-auto xl:hidden">
           <div className="absolute left-6 md:left-1/2 top-0 bottom-0 border-l-2 border-dashed border-[#B4926C]/60 md:-translate-x-1/2" />
           <div className="space-y-10 md:space-y-14">
             {WEEK_STEPS.map((step, i) => {

@@ -27,16 +27,13 @@ const Attribution = ({ t, centered }) => {
       <div className="font-bold text-[#15231B] leading-tight">{t.name}</div>
       <div className="text-sm text-[#716C61] font-light leading-snug">
         {[t.role, t.church].filter(Boolean).join(", ")}
-        {t.location ? ` · ${t.location}` : ""}
       </div>
+      {t.location && (
+        <div className="text-sm text-[#716C61] font-light leading-snug">
+          {t.location}
+        </div>
+      )}
     </div>
-    {t.logo && (
-      <img
-        src={t.logo}
-        alt={`${t.church} logo`}
-        className="hidden sm:block w-14 h-14 object-contain opacity-60 [filter:brightness(0)] ml-2 pl-4 box-content border-l border-[#B4926C]/40"
-      />
-    )}
   </div>
   );
 };
@@ -53,20 +50,33 @@ const Testimonials = () => {
       id="testimonials"
       className="relative z-10 py-12 md:py-16 px-6 md:px-12"
     >
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-7xl mx-auto">
         {single ? (
-          <figure className="text-center space-y-8 max-w-3xl mx-auto">
+          <figure className="text-center space-y-8 max-w-7xl mx-auto">
             <div
               aria-hidden="true"
               className="font-serif text-7xl leading-none text-[#B4926C]/60 h-8"
             >
               &ldquo;
             </div>
+            {/* Paragraphs are separated by \n\n in the data. Each is balanced so
+                its lines come out even; paragraphs after the first get a
+                narrower measure so a long closing sentence breaks into
+                three even lines instead of two long ones plus a stray word. */}
             <blockquote
-              className="font-serif text-2xl md:text-3xl text-[#15231B]"
+              className="font-serif text-2xl md:text-3xl text-[#15231B] space-y-7"
               style={{ lineHeight: 1.3 }}
             >
-              {visible[0].quote}
+              {visible[0].quote.split("\n\n").map((para, i) => (
+                <p
+                  key={i}
+                  className={`[text-wrap:balance] ${
+                    i > 0 ? "max-w-[52rem] mx-auto" : ""
+                  }`}
+                >
+                  {para}
+                </p>
+              ))}
             </blockquote>
             <figcaption>
               <Attribution t={visible[0]} centered />
@@ -83,7 +93,7 @@ const Testimonials = () => {
                 key={i}
                 className="glass rounded-[2rem] p-8 flex flex-col justify-between gap-8"
               >
-                <blockquote className="font-serif text-xl text-[#15231B] leading-snug">
+                <blockquote className="font-serif text-xl text-[#15231B] leading-snug whitespace-pre-line">
                   &ldquo;{t.quote}&rdquo;
                 </blockquote>
                 <figcaption>
