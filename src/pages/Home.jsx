@@ -407,13 +407,18 @@ const Home = () => {
           <div className="flex justify-center xl:justify-start">
             <div className="space-y-8 text-center xl:text-left">
               <h1 className="font-serif mb-6">
-                <span className="block text-[clamp(1.75rem,8vw,3.25rem)] xl:text-6xl text-[#15231B] leading-tight">
+                {/* Two intentional lines normally. Between xl and 2xl the column is
+                    too narrow for "From first-time visitor" (about 610px at this
+                    size), so the spans go inline and the headline reflows to
+                    "From first-time / visitor to / daily disciple" instead of
+                    stranding "visitor". The nbsp keeps "daily disciple" together. */}
+                <span className="block xl:inline 2xl:block text-[clamp(1.75rem,8vw,3.25rem)] xl:text-6xl text-[#15231B] leading-tight">
                   From first-time visitor
-                </span>
-                <span className="block text-[clamp(1.75rem,8vw,3.25rem)] xl:text-6xl text-[#15231B] leading-tight mt-0 xl:mt-2">
+                </span>{" "}
+                <span className="block xl:inline 2xl:block text-[clamp(1.75rem,8vw,3.25rem)] xl:text-6xl text-[#15231B] leading-tight mt-0 2xl:mt-2">
                   to{" "}
                   <span className="italic font-bold text-[#4F7147]">
-                    daily disciple
+                    daily&nbsp;disciple
                   </span>
                 </span>
               </h1>
@@ -505,8 +510,8 @@ const Home = () => {
         </div>
       </section>
 
-      <section id="how-it-works" className="relative z-10 py-16 xl:py-20 px-6 md:px-12">
-        <div className="max-w-3xl mx-auto text-center mb-14 xl:mb-8 space-y-4">
+      <section id="how-it-works" className="relative z-10 py-24 xl:py-20 px-6 md:px-12">
+        <div className="max-w-3xl mx-auto text-center mb-20 xl:mb-8 space-y-4">
           <h2 className="font-serif font-medium text-4xl md:text-5xl text-[#4F7147]">
             A week with Six Seeds
           </h2>
@@ -573,7 +578,7 @@ const Home = () => {
             })}
           </div>
         </div>
-      <WeekHorizontal />
+        <WeekHorizontal />
       </section>
 
 
