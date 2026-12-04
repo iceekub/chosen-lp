@@ -413,8 +413,8 @@ const Home = () => {
                     "From first-time / visitor to / daily disciple" instead of
                     stranding "visitor". The nbsp keeps "daily disciple" together. */}
                 <span className="block xl:inline 2xl:block text-[clamp(1.75rem,8vw,3.25rem)] xl:text-6xl text-[#15231B] leading-tight">
-                  From first-time visitor
-                </span>{" "}
+                  From first-time visitor{" "}
+                </span>
                 <span className="block xl:inline 2xl:block text-[clamp(1.75rem,8vw,3.25rem)] xl:text-6xl text-[#15231B] leading-tight mt-0 2xl:mt-2">
                   to{" "}
                   <span className="italic font-bold text-[#4F7147]">
