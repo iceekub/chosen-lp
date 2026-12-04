@@ -411,11 +411,14 @@ const Home = () => {
                     too narrow for "From first-time visitor" (about 610px at this
                     size), so the spans go inline and the headline reflows to
                     "From first-time / visitor to / daily disciple" instead of
-                    stranding "visitor". The nbsp keeps "daily disciple" together. */}
-                <span className="block xl:inline 2xl:block text-[clamp(1.75rem,8vw,3.25rem)] xl:text-6xl text-[#15231B] leading-tight">
+                    stranding "visitor". The nbsp keeps "daily disciple" together. xl:leading-[1.13]
+                    is explicit because xl:text-6xl sets line-height: 1, which would
+                    otherwise beat leading-tight and tighten the lines; one value
+                    keeps the line spacing the same in block and inline modes. */}
+                <span className="block xl:inline 2xl:block text-[clamp(1.75rem,8vw,3.25rem)] xl:text-6xl text-[#15231B] leading-tight xl:leading-[1.13]">
                   From first-time visitor{" "}
                 </span>
-                <span className="block xl:inline 2xl:block text-[clamp(1.75rem,8vw,3.25rem)] xl:text-6xl text-[#15231B] leading-tight mt-0 2xl:mt-2">
+                <span className="block xl:inline 2xl:block text-[clamp(1.75rem,8vw,3.25rem)] xl:text-6xl text-[#15231B] leading-tight xl:leading-[1.13]">
                   to{" "}
                   <span className="italic font-bold text-[#4F7147]">
                     daily&nbsp;disciple
