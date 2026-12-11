@@ -2,7 +2,7 @@ import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  base: '/xmas/',
+  base: '/christmas/',
   server: {
     port: 5275,
     strictPort: true,
@@ -14,7 +14,7 @@ export default defineConfig({
     host: '127.0.0.1',
   },
   build: {
-    outDir: resolve(__dirname, '../dist/xmas'),
+    outDir: resolve(__dirname, '../dist/christmas'),
     emptyOutDir: true,
     target: 'es2022',
     sourcemap: false,

@@ -19,7 +19,7 @@
   "scripts": {
     "postinstall": "npm --prefix holiday-card install --no-audit --no-fund",
     "dev": "vite",
-    "build": "vite build && vite build --config vite.config.ssr.js && node scripts/prerender.mjs && npm --prefix holiday-card run build && node -e \"require('fs').copyFileSync('dist/xmas/index.html','dist/xmas.html')\"",
+    "build": "vite build && vite build --config vite.config.ssr.js && node scripts/prerender.mjs && npm --prefix holiday-card run build && node -e \"require('fs').copyFileSync('dist/christmas/index.html','dist/christmas.html')\"",
     "typecheck:holiday-card": "npm --prefix holiday-card run build",
     "preview": "vite preview"
   }
