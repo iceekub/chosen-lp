@@ -38,7 +38,7 @@ function holidayCardDevPlugin() {
       const deadline = Date.now() + 15000;
       while (Date.now() < deadline) {
         try {
-          const res = await fetch(`${HOLIDAY_ORIGIN}/xmas/`);
+          const res = await fetch(`${HOLIDAY_ORIGIN}/christmas/`);
           if (res.ok) return;
         } catch {
           // retry until holiday-card Vite is listening
@@ -51,11 +51,11 @@ function holidayCardDevPlugin() {
   };
 
   return {
-    name: "holiday-card-xmas-dev",
+    name: "holiday-card-christmas-dev",
     configurePreviewServer(server) {
       server.middlewares.use((req, _res, next) => {
-        if (req.url && /^\/xmas(?:\?|$)/.test(req.url)) {
-          req.url = req.url.replace(/^\/xmas/, "/xmas.html");
+        if (req.url && /^\/christmas(?:\?|$)/.test(req.url)) {
+          req.url = req.url.replace(/^\/christmas/, "/christmas.html");
         }
         return next();
       });
@@ -71,10 +71,10 @@ function holidayCardDevPlugin() {
         }
       });
       server.middlewares.use(async (req, _res, next) => {
-        if (req.url && /^\/xmas(?:\?|$)/.test(req.url)) {
-          req.url = req.url.replace(/^\/xmas/, "/xmas/");
+        if (req.url && /^\/christmas(?:\?|$)/.test(req.url)) {
+          req.url = req.url.replace(/^\/christmas/, "/christmas/");
         }
-        if (req.url && req.url.startsWith("/xmas")) {
+        if (req.url && req.url.startsWith("/christmas")) {
           try {
             await ensureChild();
           } catch (err) {
@@ -101,7 +101,7 @@ export default defineConfig({
         changeOrigin: true,
         secure: false,
       },
-      "/xmas": {
+      "/christmas": {
         target: HOLIDAY_ORIGIN,
         changeOrigin: true,
         ws: true,

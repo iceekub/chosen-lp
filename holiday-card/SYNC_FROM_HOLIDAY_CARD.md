@@ -16,7 +16,7 @@ This directory is a direct 1:1 source mirror of the Woodland Walk holiday card s
 ## Intentional Localizations (Keep When Applying Upstream Diffs)
 1. **`src/main.ts`**: Brand SVG `?raw` imports point to `./assets/brand/*.svg?raw` (instead of `../../../assets/brand/*.svg?raw`).
 2. **`src/styles/tokens.css`**: Self-hosted font `@font-face` URLs point to `../assets/brand/fonts/*.woff2` (instead of `../../../../assets/brand/fonts/*.woff2`).
-3. **`vite.config.ts`**: Uses `base: '/xmas/'`, `build.outDir: resolve(__dirname, '../dist/xmas')`, `build.emptyOutDir: true`, `build.sourcemap: false`, and port `5275` (`strictPort: true`).
+3. **`vite.config.ts`**: Uses `base: '/christmas/'`, `build.outDir: resolve(__dirname, '../dist/christmas')`, `build.emptyOutDir: true`, `build.sourcemap: false`, and port `5275` (`strictPort: true`).
 4. **`index.html`**: Uses `chosen-lp`'s existing `/logo.svg` favicon and `<meta name="robots" content="noindex, nofollow, noarchive" />` (no standalone `favicon.ico`/`favicon.svg`/`robots.txt` files in `holiday-card/`).
 5. **`package.json`**: Keeps only runtime/build packages (`gsap`, `three`, `@types/three`, `typescript`, `vite`) and omits verification-only `playwright`/`pngjs`/`capture*` tooling.
 
