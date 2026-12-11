@@ -21,7 +21,7 @@ export interface SeedPreset {
   corridorWidth?: number;
 }
 
-export const DEFAULT_SEED = 1225;
+export const DEFAULT_SEED = 7700;
 export const DEFAULT_PROCEDURAL_CORRIDOR_WIDTH = 0.55;
 export const DEFAULT_LAYOUT_REQUEST: Readonly<SceneLayoutRequest> = {
   mode: 'procedural',

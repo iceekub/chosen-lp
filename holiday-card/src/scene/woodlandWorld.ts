@@ -283,7 +283,7 @@ export const DEFAULT_LOOK: Readonly<AtmosphereLook> = {
   ...FOOTSTEP_PRESETS.default,
   paperGrain: 1.30,
   bgStain: 0.60,
-  dof: 0.60,
+  dof: 0.00,
   snowDof: 1.0,
   topperRadius: 0.40,
   topperGlow: 1.40,

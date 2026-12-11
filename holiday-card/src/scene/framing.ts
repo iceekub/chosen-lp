@@ -280,8 +280,8 @@ export const CARDINAL_START_PRESETS: Readonly<Record<CardinalStartPreset, Cardin
   'left-birch': {
     side: 'left',
     z: 0.40,
-    x: -1.14,
-    y: 0.00,
+    x: -1.05,
+    y: -0.10,
     scale: 0.64,
     narrowXDelta: 0.56,
     narrowZDelta: -0.10,
