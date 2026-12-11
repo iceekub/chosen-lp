@@ -4,7 +4,7 @@ This directory is a direct 1:1 source mirror of the Woodland Walk holiday card s
 
 ## Sync Baseline
 - **Upstream Repository**: `thechosenapp/holiday-card`
-- **Synced Commit SHA**: `66ab284` (`fix(woodland-walk): stabilize mobile snowflake mipmaps & Safari native scroll coupling`)
+- **Synced Commit SHA**: `c156401` (`fix(woodland-walk): add bounded recentTargets ledger & monotonic watermark for iOS Safari lag`)
 - **Path Mapping**:
   - `thechosenapp/holiday-card/prototypes/woodland-walk/index.html` -> `chosen-lp/holiday-card/index.html`
   - `thechosenapp/holiday-card/prototypes/woodland-walk/tsconfig.json` -> `chosen-lp/holiday-card/tsconfig.json`
@@ -29,7 +29,7 @@ This directory is a direct 1:1 source mirror of the Woodland Walk holiday card s
 ## Porting Future Upstream Commits
 Run from a local `holiday-card` clone to inspect every upstream commit since this sync:
 ```bash
-git -C /path/to/holiday-card diff 66ab284..HEAD -- prototypes/woodland-walk/src prototypes/woodland-walk/index.html assets/brand
+git -C /path/to/holiday-card diff c156401..HEAD -- prototypes/woodland-walk/src prototypes/woodland-walk/index.html assets/brand
 ```
 Apply code/shader/style/asset diffs directly into `chosen-lp/holiday-card/`, preserving the localizations above. Whenever `src/scene/layout/`, `src/assets/layers/metrics.json`, or `src/scene/framing.ts` changes, regenerate and verify the pre-baked plan:
 ```bash
