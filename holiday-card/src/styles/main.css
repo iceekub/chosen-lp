@@ -1866,7 +1866,7 @@ body::-webkit-scrollbar {
     --c6d5-rule-gap: clamp(20px, 3.0cqb, 28px);
     margin-inline-start: clamp(36px, 4.2cqi, 48px);
     margin-block-start: clamp(48px, 7.0cqb, 68px);
-    inline-size: clamp(296px, 35.5cqi, 362px);
+    inline-size: clamp(344px, 38.5cqi, 362px);
     gap: 0;
   }
 
@@ -1899,8 +1899,10 @@ body::-webkit-scrollbar {
   }
 
   .viewport-stage[data-card='c6d5'] .c6-sheet {
-    --c6d5-msg-size: clamp(0.8rem, 1.12cqi, 0.9rem);
+    --c6d5-msg-size: clamp(0.75rem, calc(1.5cqi + 0.3px), 0.84rem);
     --c6d5-rule-gap: 22px;
+    margin-inline-start: clamp(28px, 3.6cqi, 40px);
+    inline-size: clamp(268px, calc(54cqi - 114px), 344px);
     gap: 0;
   }
 
@@ -2474,8 +2476,9 @@ body::-webkit-scrollbar {
 
   /* D5 Mobile (?card=c6d5): Single-line headline + short centered <hr> + centered sky note & gold signature; dark REPLAY pinned over bottom-right snow */
   .viewport-stage[data-card='c6d5'] .c6-sheet {
-    --c6d5-msg-size: 0.855rem;
-    --c6d5-rule-gap: 20px;
+    --c6d5-msg-size: clamp(0.75rem, 2.2cqi, 0.855rem);
+    --c6d5-top-pad: clamp(10px, calc(10.5cqb - 53px), 44px);
+    --c6d5-rule-gap: clamp(13px, calc(3.2cqb - 10px), 17px);
     justify-content: flex-start;
     gap: 0;
   }
@@ -2483,7 +2486,7 @@ body::-webkit-scrollbar {
   .viewport-stage[data-card='c6d5'] .c6-top-group {
     align-items: center;
     text-align: center;
-    padding-block-end: 0;
+    padding-block: max(var(--c6d5-top-pad), env(safe-area-inset-top, 0px)) 0;
   }
 
   .viewport-stage[data-card='c6d5'] .c6-headline {
@@ -2496,7 +2499,7 @@ body::-webkit-scrollbar {
     font-family: var(--font-parisienne);
     font-style: normal;
     font-weight: 400;
-    font-size: 2.4rem;
+    font-size: clamp(1.85rem, 6.2cqi, 2.4rem);
     line-height: 1.08;
     letter-spacing: 0;
     color: #fcfaf4;
@@ -2537,7 +2540,7 @@ body::-webkit-scrollbar {
 
   .viewport-stage[data-card='c6d5'] .c6-note {
     font-size: var(--c6d5-msg-size);
-    line-height: 1.68;
+    line-height: 1.54;
     color: rgba(250, 246, 236, 0.94);
     max-inline-size: 440px;
     text-align: center;
@@ -2546,7 +2549,8 @@ body::-webkit-scrollbar {
 
   .viewport-stage[data-card='c6d5'] .c6-footer-row {
     justify-content: center;
-    margin-block-start: 20px;
+    text-align: center;
+    margin-block-start: clamp(11px, calc(3.2cqb - 10px), 17px);
     max-inline-size: 440px;
   }
 
@@ -2742,6 +2746,14 @@ body::-webkit-scrollbar {
   .viewport-stage[data-card='c6d5'] .c6-note-group {
     inline-size: 100%;
     margin-inline: 0;
+  }
+}
+
+/* Compact Short-Screen Portrait (aspect < 0.78 & height <= 700px, e.g. 320x568, 375x667):
+   preserve generous Star of Bethlehem clearance above the tree without cramping tall phones */
+@container stage (aspect-ratio < 0.78) and (max-block-size: 700px) {
+  .viewport-stage[data-card='c6d5'] .c6-note {
+    line-height: 1.42;
   }
 }
 
