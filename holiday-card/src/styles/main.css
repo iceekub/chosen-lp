@@ -1472,6 +1472,14 @@ body::-webkit-scrollbar {
   inline-size: 100%;
 }
 
+/* The JS-driven inline translate3d on the sheet/note group would make them the
+   containing block for the fixed Replay button; drop it (<= 8px rise) so Replay
+   pins to the bottom-right of the whole screen instead of the text box. */
+.viewport-stage[data-card='c6d5'] .c6-sheet,
+.viewport-stage[data-card='c6d5'] .c6-note-group {
+  transform: none !important;
+}
+
 .viewport-stage[data-card='c6d5'] .c6-headline {
   display: flex;
   flex-direction: row;
@@ -1516,7 +1524,8 @@ body::-webkit-scrollbar {
 }
 
 .viewport-stage[data-card='c6d5'] .c6-footer-row {
-  justify-content: space-between;
+  justify-content: flex-end;
+  text-align: end;
   align-items: center;
   margin-block-start: clamp(1.7rem, 3.8cqb, 2.6rem);
 }
@@ -1540,12 +1549,17 @@ body::-webkit-scrollbar {
 }
 
 .viewport-stage[data-card='c6d5'] .c6-replay-link {
+  position: fixed;
+  inset-inline-end: clamp(24px, 3vw, 40px);
+  inset-block-end: clamp(22px, 3.4vh, 36px);
+  inline-size: max-content;
+  margin: 0;
   font-family: var(--font-ui);
   font-weight: 600;
   font-size: 0.6875rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #f4d898;
+  color: #192822;
 }
 
 /* ----------------------------------------------------------------------------
