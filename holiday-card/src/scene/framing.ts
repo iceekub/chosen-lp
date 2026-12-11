@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { worldZToRenderOrder } from './assetCatalog';
+import { worldZToRenderOrder } from './runtimeCatalog';
 import type { CameraRigSpec, CardinalRigSpec, SpriteInstanceSpec, TrailSample } from './layout/types';
 
 export const REFERENCE_DESKTOP_FOV_DEG = 38;

@@ -19,9 +19,9 @@ import {
   type PlaybackState,
 } from './scene/scrollController';
 import {
-  validateCardinalVisibilityPlan,
-  validateRuntimeEdgeExposure,
   type TrackedSprite,
+  type validateCardinalVisibilityPlan,
+  type validateRuntimeEdgeExposure,
 } from './scene/validators';
 import {
   CARDINAL_START_PRESETS,
@@ -375,11 +375,12 @@ async function bootstrap(): Promise<void> {
     viewportStage.dataset.selectText = initialSelectText ? 'true' : 'false';
   }
 
-  const debugParam = params.get('debug');
-  const wireParam = params.get('wire');
-  const initialStudioOpen = params.has('studioOpen') ? (params.get('studioOpen') ?? '') : null;
-  const initialDebug = debugParam === '1';
-  const initialWire = wireParam === '1';
+  const initialStudioOpen =
+    !import.meta.env.VITE_CARD_DIST && params.has('studioOpen')
+      ? (params.get('studioOpen') ?? '')
+      : null;
+  const initialDebug = !import.meta.env.VITE_CARD_DIST && params.get('debug') === '1';
+  const initialWire = !import.meta.env.VITE_CARD_DIST && params.get('wire') === '1';
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const modeDefaultDynamics = getDefaultDynamicsForMode(initialMode);
@@ -523,62 +524,71 @@ async function bootstrap(): Promise<void> {
     },
   };
 
-  window.__WOODLAND_DEBUG__ = {
-    validateEdgeExposure: (viewportLabel?: string) => world.validateEdgeExposure(viewportLabel),
-    validateLayerRoles: () => world.validateLayerRoles(),
-    validateCardinalVisibility: () => validateCardinalVisibilityPlan(world.getScenePlan()),
-    validateCardinalFraming: () => world.validateCardinalFraming(),
-    sweepEdgeExposure: (steps?: number, viewportLabel?: string) =>
-      world.sweepEdgeExposure(steps, viewportLabel),
-    getTrackedSprites: () => world.getTrackedSprites(),
-    getSkyAndLightAudit: () => world.getSkyAndLightAudit(),
-    getHeroAndStarScreenRects: () => world.getHeroAndStarScreenRects(),
-    getRenderStats: () => world.getRenderStats(),
-    setPointerOffset: (nx: number, ny: number) => {
-      world.setPointerOffset(nx, ny);
-      world.update(0.08, world.getTelemetry().progress);
-      world.render();
-    },
-    setMistTime: (sec: number) => {
-      world.setMistTime(sec);
-      world.render();
-    },
-    setStarTime: (sec: number) => {
-      world.setStarTime(sec);
-      world.render();
-    },
-    computeWalkVelocityProfile: () => {
-      const inv = (tp: number): number => {
-        let lo = 0;
-        let hi = 1;
-        for (let i = 0; i < 40; i++) {
-          const m = (lo + hi) * 0.5;
-          if (steadyWalkEase(m) < tp) lo = m;
-          else hi = m;
-        }
-        return (lo + hi) * 0.5;
-      };
-      const eps = 1e-4;
-      const samples = [0.05, 0.25, 0.5, 0.75, 0.92].map((p) => {
-        const t = inv(p);
-        const dpdt =
-          (steadyWalkEase(Math.min(1, t + eps)) - steadyWalkEase(Math.max(0, t - eps))) /
-          (2 * eps);
-        const dudp =
-          (evalWalkU(Math.min(1, p + eps)) - evalWalkU(Math.max(0, p - eps))) / (2 * eps);
-        return {
-          p,
-          tNorm: Number(t.toFixed(3)),
-          dpdt: Number(dpdt.toFixed(3)),
-          dudp: Number(dudp.toFixed(3)),
-          combinedVelocity: Number((dpdt * dudp).toFixed(3)),
+  let createStudio: typeof import('./scene/studioController').createStudioController | undefined;
+  if (!import.meta.env.VITE_CARD_DIST) {
+    const [, studioMod, validatorsMod] = await Promise.all([
+      import('./styles/studio.css'),
+      import('./scene/studioController'),
+      import('./scene/validators'),
+    ]);
+    createStudio = studioMod.createStudioController;
+    window.__WOODLAND_DEBUG__ = {
+      validateEdgeExposure: (viewportLabel?: string) => world.validateEdgeExposure(viewportLabel),
+      validateLayerRoles: () => world.validateLayerRoles(),
+      validateCardinalVisibility: () => validatorsMod.validateCardinalVisibilityPlan(world.getScenePlan()),
+      validateCardinalFraming: () => world.validateCardinalFraming(),
+      sweepEdgeExposure: (steps?: number, viewportLabel?: string) =>
+        world.sweepEdgeExposure(steps, viewportLabel),
+      getTrackedSprites: () => world.getTrackedSprites(),
+      getSkyAndLightAudit: () => world.getSkyAndLightAudit(),
+      getHeroAndStarScreenRects: () => world.getHeroAndStarScreenRects(),
+      getRenderStats: () => world.getRenderStats(),
+      setPointerOffset: (nx: number, ny: number) => {
+        world.setPointerOffset(nx, ny);
+        world.update(0.08, world.getTelemetry().progress);
+        world.render();
+      },
+      setMistTime: (sec: number) => {
+        world.setMistTime(sec);
+        world.render();
+      },
+      setStarTime: (sec: number) => {
+        world.setStarTime(sec);
+        world.render();
+      },
+      computeWalkVelocityProfile: () => {
+        const inv = (tp: number): number => {
+          let lo = 0;
+          let hi = 1;
+          for (let i = 0; i < 40; i++) {
+            const m = (lo + hi) * 0.5;
+            if (steadyWalkEase(m) < tp) lo = m;
+            else hi = m;
+          }
+          return (lo + hi) * 0.5;
         };
-      });
-      const peakCombinedVelocity = Math.max(...samples.map((s) => s.combinedVelocity));
-      return { samples, peakCombinedVelocity };
-    },
-    runValidator: validateRuntimeEdgeExposure,
-  };
+        const eps = 1e-4;
+        const samples = [0.05, 0.25, 0.5, 0.75, 0.92].map((p) => {
+          const t = inv(p);
+          const dpdt =
+            (steadyWalkEase(Math.min(1, t + eps)) - steadyWalkEase(Math.max(0, t - eps))) /
+            (2 * eps);
+          const dudp =
+            (evalWalkU(Math.min(1, p + eps)) - evalWalkU(Math.max(0, p - eps))) / (2 * eps);
+          return {
+            p,
+            tNorm: Number(t.toFixed(3)),
+            dpdt: Number(dpdt.toFixed(3)),
+            dudp: Number(dudp.toFixed(3)),
+            combinedVelocity: Number((dpdt * dudp).toFixed(3)),
+          };
+        });
+        const peakCombinedVelocity = Math.max(...samples.map((s) => s.combinedVelocity));
+        return { samples, peakCombinedVelocity };
+      },
+      runValidator: validatorsMod.validateRuntimeEdgeExposure,
+    };
+  }
 
   await world.init();
 
@@ -590,6 +600,7 @@ async function bootstrap(): Promise<void> {
     initialWalkDurationSec,
     initialCardLayout,
     initialStudioOpen,
+    createStudio,
   });
 
   setProgressImpl = controller.setProgress;
@@ -607,8 +618,10 @@ async function bootstrap(): Promise<void> {
   resetDynamicsImpl = controller.resetDynamics;
 
   // Hydrate initial URL flags without mutating window.location.search on page load!
-  if (initialWire) controller.setWireframe(true, false);
-  if (initialDebug) controller.setDebug(true, false);
+  if (!import.meta.env.VITE_CARD_DIST) {
+    if (initialWire) controller.setWireframe(true, false);
+    if (initialDebug) controller.setDebug(true, false);
+  }
 
   resolveReady();
 }

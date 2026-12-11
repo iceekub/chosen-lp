@@ -1,32 +1,35 @@
-import { produceManualScenePlan } from './manualProducer';
-import { produceProceduralScenePlan, produceProceduralScenePlanAsync } from './proceduralProducer';
-import type { ProduceScenePlanOptions, SceneLayoutRequest, ScenePlan } from './types';
+import defaultPlanRaw from './defaultPlan.json';
+import {
+  DEFAULT_LAYOUT_REQUEST,
+  type ProduceScenePlanOptions,
+  type SceneLayoutRequest,
+  type ScenePlan,
+} from './types';
 
 export * from './types';
-export { produceManualScenePlan } from './manualProducer';
-export {
-  produceProceduralScenePlan,
-  produceProceduralScenePlanAsync,
-  evalTrailX,
-  mulberry32,
-} from './proceduralProducer';
 
-export function produceScenePlan(
-  request: SceneLayoutRequest,
-  opts?: ProduceScenePlanOptions,
-): ScenePlan {
-  if (request.mode === 'procedural') {
-    return produceProceduralScenePlan(request, opts);
-  }
-  return produceManualScenePlan(request, opts);
+export function isDefaultLayoutRequest(req: SceneLayoutRequest): boolean {
+  return (
+    req.mode === DEFAULT_LAYOUT_REQUEST.mode &&
+    req.seed === DEFAULT_LAYOUT_REQUEST.seed &&
+    Math.abs(req.density - DEFAULT_LAYOUT_REQUEST.density) < 1e-6 &&
+    Math.abs(req.trailBend - DEFAULT_LAYOUT_REQUEST.trailBend) < 1e-6 &&
+    Math.abs(req.corridorWidth - DEFAULT_LAYOUT_REQUEST.corridorWidth) < 1e-6 &&
+    req.opening === DEFAULT_LAYOUT_REQUEST.opening
+  );
+}
+
+export function getDefaultBakedScenePlan(): ScenePlan {
+  return structuredClone(defaultPlanRaw as unknown as ScenePlan);
 }
 
 export async function produceScenePlanAsync(
   request: SceneLayoutRequest,
   opts?: ProduceScenePlanOptions,
 ): Promise<ScenePlan> {
-  if (request.mode === 'procedural') {
-    return produceProceduralScenePlanAsync(request, opts);
+  if (import.meta.env.VITE_CARD_DIST && isDefaultLayoutRequest(request) && opts?.skipValidation !== false) {
+    return getDefaultBakedScenePlan();
   }
-  return produceManualScenePlan(request, opts);
+  const mod = await import('./producers');
+  return mod.produceScenePlanAsync(request, opts);
 }

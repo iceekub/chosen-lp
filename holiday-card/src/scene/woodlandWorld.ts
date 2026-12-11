@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {
-  ASSET_METRICS,
+  RUNTIME_METRICS as ASSET_METRICS,
   DEBUG_OVERLAY_ORDER,
   SNOW_POINTS_ORDER,
   WORLD,
@@ -12,7 +12,7 @@ import {
   spriteAspect,
   worldZToRenderOrder,
   type FairyLightDef,
-} from './assetCatalog';
+} from './runtimeCatalog';
 import {
   CARDINAL_START_PRESETS,
   evaluateCameraPose,
@@ -35,7 +35,8 @@ export {
 } from './framing';
 import {
   DEFAULT_LAYOUT_REQUEST,
-  produceScenePlan,
+  getDefaultBakedScenePlan,
+  isDefaultLayoutRequest,
   produceScenePlanAsync,
   type CardinalRigSpec,
   type EdgeExposureViolation,
@@ -72,13 +73,10 @@ import {
   type WindWarpParams,
 } from './shaders';
 import { createSceneTextures, type SceneTextures } from './textures';
-import {
-  runAllPlanValidators,
-  validateCardinalFraming,
-  validateLayerRolesPlan,
-  validateRuntimeEdgeExposure,
-  yieldToMain,
-  type TrackedSprite,
+import { yieldToMain } from './yieldToMain';
+import type {
+  TrackedSprite,
+  validateCardinalFraming as ValidateCardinalFramingFn,
 } from './validators';
 
 export interface AtmosphereDynamics {
@@ -692,6 +690,8 @@ export class WoodlandWorld {
   private wireframeEnabled = false;
   private textureUploadQueue: THREE.Texture[] = [];
   private textureUploadDrain: Promise<void> | null = null;
+  private validatorsMod: typeof import('./validators') | null = null;
+  private producersMod: typeof import('./layout/producers') | null = null;
   private reducedMotion = false;
   private elapsedSec = 0;
   private snowTimeSec = 0;
@@ -717,7 +717,7 @@ export class WoodlandWorld {
   ) {
     this.reducedMotion = reducedMotion;
     this.currentTreeLightUp = reducedMotion ? 1.0 : 0.0;
-    this.eagerValidate = eagerValidate;
+    this.eagerValidate = !import.meta.env.VITE_CARD_DIST && eagerValidate;
     this.twilightUniforms = createSharedTwilightUniforms(WORLD.treePos);
 
     this.layoutRequest = {
@@ -1063,11 +1063,20 @@ export class WoodlandWorld {
     this.textures = createSceneTextures(maxAniso);
     await yieldToMain();
 
+    if (!import.meta.env.VITE_CARD_DIST) {
+      const [vMod, pMod] = await Promise.all([
+        import('./validators'),
+        import('./layout/producers'),
+      ]);
+      this.validatorsMod = vMod;
+      this.producersMod = pMod;
+    }
+
     // Plan-first on-demand texture loading: compute ScenePlan from ASSET_METRICS before fetching!
     // On clean non-debug customer boot, defer non-mutating invariant validators until Studio/debug queries them,
     // and time-slice self-healing + GPU texture uploads + shader compilation so TBT stays low.
     const initialPlan = await produceScenePlanAsync(this.layoutRequest, {
-      skipValidation: !this.eagerValidate,
+      skipValidation: import.meta.env.VITE_CARD_DIST ? true : !this.eagerValidate,
     });
     this.currentPlan = initialPlan;
     await yieldToMain();
@@ -3946,19 +3955,47 @@ export class WoodlandWorld {
       }
     }
 
-    const nextPlan = produceScenePlan(merged, { skipValidation: !this.debugEnabled });
-    if (this.hasMissingTexturesForState(nextPlan, this.look)) {
-      this.currentPlan = nextPlan;
-      this.layoutRequest = { ...nextPlan.request };
-      this.triggerEnsureTexturesForCurrentState(true);
-      return nextPlan.stats;
+    if (!import.meta.env.VITE_CARD_DIST && this.producersMod) {
+      const nextPlan = this.producersMod.produceScenePlan(merged, {
+        skipValidation: !this.debugEnabled,
+      });
+      if (this.hasMissingTexturesForState(nextPlan, this.look)) {
+        this.currentPlan = nextPlan;
+        this.layoutRequest = { ...nextPlan.request };
+        this.triggerEnsureTexturesForCurrentState(true);
+        return nextPlan.stats;
+      }
+      return this.applyScenePlan(nextPlan);
     }
-    return this.applyScenePlan(nextPlan);
+
+    if (isDefaultLayoutRequest(merged)) {
+      const nextPlan = getDefaultBakedScenePlan();
+      if (this.hasMissingTexturesForState(nextPlan, this.look)) {
+        this.currentPlan = nextPlan;
+        this.layoutRequest = { ...nextPlan.request };
+        this.triggerEnsureTexturesForCurrentState(true);
+        return nextPlan.stats;
+      }
+      return this.applyScenePlan(nextPlan);
+    }
+
+    this.layoutRequest = merged;
+    void produceScenePlanAsync(merged, { skipValidation: true }).then((nextPlan) => {
+      if (this.hasMissingTexturesForState(nextPlan, this.look)) {
+        this.currentPlan = nextPlan;
+        this.layoutRequest = { ...nextPlan.request };
+        this.triggerEnsureTexturesForCurrentState(true);
+        return;
+      }
+      this.applyScenePlan(nextPlan);
+    });
+    return this.currentPlan.stats;
   }
 
   private ensurePlanValidated(plan: ScenePlan = this.currentPlan): void {
+    if (import.meta.env.VITE_CARD_DIST || !this.validatorsMod) return;
     if (!plan || plan.validated) return;
-    runAllPlanValidators(plan, plan._cachedExposureViolations);
+    this.validatorsMod.runAllPlanValidators(plan, plan._cachedExposureViolations);
     plan.validated = true;
     delete plan._cachedExposureViolations;
   }
@@ -4611,6 +4648,7 @@ export class WoodlandWorld {
   }
 
   setDebugEnabled(enabled: boolean): void {
+    if (import.meta.env.VITE_CARD_DIST) return;
     this.debugEnabled = enabled;
     if (enabled) {
       this.ensurePlanValidated();
@@ -4622,6 +4660,7 @@ export class WoodlandWorld {
   }
 
   setWireframeEnabled(enabled: boolean): void {
+    if (import.meta.env.VITE_CARD_DIST) return;
     this.wireframeEnabled = enabled;
     if (this.debugGroup) {
       this.debugGroup.visible = enabled;
@@ -5545,20 +5584,36 @@ export class WoodlandWorld {
   }
 
   validateEdgeExposure(viewportLabel?: string): EdgeExposureViolation[] {
+    if (import.meta.env.VITE_CARD_DIST || !this.validatorsMod) return [];
     this.ensurePlanValidated();
     const vp = viewportLabel ?? `${window.innerWidth}x${window.innerHeight}`;
     this.scene.updateMatrixWorld(true);
-    return validateRuntimeEdgeExposure(this.camera, this.getTrackedSprites(), this.progress, vp);
+    return this.validatorsMod.validateRuntimeEdgeExposure(
+      this.camera,
+      this.getTrackedSprites(),
+      this.progress,
+      vp,
+    );
   }
 
   validateLayerRoles(): LayerRoleViolation[] {
+    if (import.meta.env.VITE_CARD_DIST || !this.validatorsMod) return [];
     this.ensurePlanValidated();
-    return validateLayerRolesPlan(this.currentPlan);
+    return this.validatorsMod.validateLayerRolesPlan(this.currentPlan);
   }
 
-  validateCardinalFraming(): ReturnType<typeof validateCardinalFraming> {
+  validateCardinalFraming(): ReturnType<typeof ValidateCardinalFramingFn> {
+    if (import.meta.env.VITE_CARD_DIST || !this.validatorsMod) {
+      return {
+        cardinalPos: this.look.cardinalPos,
+        violations: [],
+        maxTexelRatioBerry: 0,
+        maxTexelRatioCardinal: 0,
+        perViewport: [],
+      };
+    }
     this.ensurePlanValidated();
-    return validateCardinalFraming(this.currentPlan, this.look);
+    return this.validatorsMod.validateCardinalFraming(this.currentPlan, this.look);
   }
 
   sweepEdgeExposure(steps = 21, viewportLabel?: string): {
@@ -5566,6 +5621,13 @@ export class WoodlandWorld {
     spritesTracked: number;
     exposureViolations: EdgeExposureViolation[];
   } {
+    if (import.meta.env.VITE_CARD_DIST || !this.validatorsMod) {
+      return {
+        stepsChecked: 0,
+        spritesTracked: 0,
+        exposureViolations: [],
+      };
+    }
     this.ensurePlanValidated();
     const vp = viewportLabel ?? `${window.innerWidth}x${window.innerHeight}`;
     const prevProgress = this.progress;
@@ -5586,7 +5648,9 @@ export class WoodlandWorld {
       const t = i / (n - 1);
       this.update(0, t);
       this.scene.updateMatrixWorld(true);
-      allViolations.push(...validateRuntimeEdgeExposure(this.camera, tracked, t, vp));
+      allViolations.push(
+        ...this.validatorsMod.validateRuntimeEdgeExposure(this.camera, tracked, t, vp),
+      );
     }
 
     this.pointerX = prevPx;

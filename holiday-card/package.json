@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "./node_modules/.bin/vite --port 5275 --strictPort --host 127.0.0.1",
-    "build": "./node_modules/.bin/tsc --noEmit && ./node_modules/.bin/vite build",
-    "preview": "./node_modules/.bin/vite preview --port 5275 --strictPort --host 127.0.0.1"
+    "build": "./node_modules/.bin/tsc --noEmit && VITE_CARD_DIST=1 ./node_modules/.bin/vite build",
+    "preview": "./node_modules/.bin/vite preview --port 5275 --strictPort --host 127.0.0.1",
+    "bake:default-plan": "node scripts/bake-default-plan.mjs",
+    "verify:baked-plan": "node scripts/bake-default-plan.mjs --check"
   },
   "dependencies": {
     "gsap": "^3.12.7",
