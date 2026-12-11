@@ -2618,11 +2618,16 @@ vec4 packLinearDepth(float viewZ) {
 export function createLinearDepthStaticMaterial(
   map: THREE.Texture,
   alphaCutoff = 0.60,
+  dof?: { shared: SharedTwilightUniforms; enabled: boolean },
 ): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({
     uniforms: {
       uMap: { value: map },
       uAlphaCutoff: { value: alphaCutoff },
+      uDofEnabled: { value: dof?.enabled ? 1.0 : 0.0 },
+      uTreeDofStrength: dof ? dof.shared.uTreeDofStrength : { value: 0.0 },
+      uDofFocalNear: dof ? dof.shared.uDofFocalNear : { value: 6.60 },
+      uDofNearBlurMax: dof ? dof.shared.uDofNearBlurMax : { value: 0.85 },
     },
     vertexShader: /* glsl */ `
       varying vec2 vUv;
@@ -2637,11 +2642,21 @@ export function createLinearDepthStaticMaterial(
     fragmentShader: /* glsl */ `
       uniform sampler2D uMap;
       uniform float uAlphaCutoff;
+      uniform float uDofEnabled;
+      uniform float uTreeDofStrength;
+      uniform float uDofFocalNear;
+      uniform float uDofNearBlurMax;
       varying vec2 vUv;
       varying float vViewZ;
       ${PACK_LINEAR_DEPTH_GLSL}
       void main() {
-        if (texture2D(uMap, vUv).a < uAlphaCutoff) discard;
+        float effCutoff = uAlphaCutoff;
+        if (uDofEnabled > 0.5 && uTreeDofStrength > 0.001 && vViewZ < uDofFocalNear) {
+          float normNear = clamp((uDofFocalNear - vViewZ) / max(0.25, uDofFocalNear - uDofNearBlurMax), 0.0, 1.0);
+          float blurT = pow(normNear, 0.78) * uTreeDofStrength;
+          effCutoff = mix(uAlphaCutoff, 0.92, clamp(blurT, 0.0, 1.0));
+        }
+        if (texture2D(uMap, vUv).a < effCutoff) discard;
         gl_FragColor = packLinearDepth(vViewZ);
       }
     `,
@@ -2668,6 +2683,10 @@ export function createLinearDepthWindMaterial(
       uWindStrength: sourceMat.uniforms.uWindStrength,
       uWindRegionMask: sourceMat.uniforms.uWindRegionMask,
       uAlphaCutoff: { value: alphaCutoff },
+      uDofEnabled: sourceMat.uniforms.uDofEnabled ?? { value: 0.0 },
+      uTreeDofStrength: sourceMat.uniforms.uTreeDofStrength ?? { value: 0.0 },
+      uDofFocalNear: sourceMat.uniforms.uDofFocalNear ?? { value: 6.60 },
+      uDofNearBlurMax: sourceMat.uniforms.uDofNearBlurMax ?? { value: 0.85 },
     },
     vertexShader: /* glsl */ `
       uniform vec2 uWindRoot;
@@ -2708,11 +2727,21 @@ export function createLinearDepthWindMaterial(
     fragmentShader: /* glsl */ `
       uniform sampler2D uMap;
       uniform float uAlphaCutoff;
+      uniform float uDofEnabled;
+      uniform float uTreeDofStrength;
+      uniform float uDofFocalNear;
+      uniform float uDofNearBlurMax;
       varying vec2 vUv;
       varying float vViewZ;
       ${PACK_LINEAR_DEPTH_GLSL}
       void main() {
-        if (texture2D(uMap, vUv).a < uAlphaCutoff) discard;
+        float effCutoff = uAlphaCutoff;
+        if (uDofEnabled > 0.5 && uTreeDofStrength > 0.001 && vViewZ < uDofFocalNear) {
+          float normNear = clamp((uDofFocalNear - vViewZ) / max(0.25, uDofFocalNear - uDofNearBlurMax), 0.0, 1.0);
+          float blurT = pow(normNear, 0.78) * uTreeDofStrength;
+          effCutoff = mix(uAlphaCutoff, 0.92, clamp(blurT, 0.0, 1.0));
+        }
+        if (texture2D(uMap, vUv).a < effCutoff) discard;
         gl_FragColor = packLinearDepth(vViewZ);
       }
     `,

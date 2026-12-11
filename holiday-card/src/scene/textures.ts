@@ -293,8 +293,7 @@ function getLayerTextureOpts(key: string) {
     key === 'sky-wash-day' ||
     key === 'cardinal-cel-sheet' ||
     key === 'hero-star-topper' ||
-    key === 'hero-ornaments-atlas' ||
-    key === 'snow-clumps-atlas'
+    key === 'hero-ornaments-atlas'
   ) {
     return { noMipmaps: true };
   }

@@ -1,5 +1,4 @@
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { steadyWalkEase } from './framing';
 import { DEFAULT_LAYOUT_REQUEST, type SceneLayoutRequest } from './layout/index';
 import type { createStudioController } from './studioController';
@@ -10,8 +9,6 @@ import {
   type AtmosphereLook,
   type WoodlandWorld,
 } from './woodlandWorld';
-
-gsap.registerPlugin(ScrollTrigger);
 
 export type PlaybackState = 'AUTOPLAYING' | 'USER_SCRUBBING' | 'SETTLED' | 'REPLAYING';
 export type CardLayoutMode =
@@ -138,7 +135,6 @@ export function initScrollController(opts: ScrollControllerOptions): ScrollContr
   const folioStop2 = document.getElementById('folio-stop-2') as SVGStopElement | null;
   const folioStop3 = document.getElementById('folio-stop-3') as SVGStopElement | null;
   let folioDashLen = 0;
-  const scrollTrack = document.getElementById('scroll-track') as HTMLElement;
   const walkCue = document.getElementById('walk-cue') as HTMLElement | null;
   const btnWalkStart = document.getElementById('btn-walk-start') as HTMLButtonElement | null;
   const btnWalkAgain = document.getElementById('btn-walk-again') as HTMLButtonElement | null;
@@ -175,10 +171,10 @@ export function initScrollController(opts: ScrollControllerOptions): ScrollContr
   let activeTweenBaseDuration = walkDurationSec;
   let activeAutoplayTween: gsap.core.Tween | null = null;
   let activeReplayTl: gsap.core.Timeline | null = null;
-  let scrollTrigger: ScrollTrigger | null = null;
-  let lastProgrammaticY = -1;
-  let lastProgrammaticTs = 0;
+  let expectedScrollY: number | null = null;
+  let pendingProgrammaticScroll = false;
   let inProgrammaticScroll = false;
+  let lastKnownMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
   let lastAppliedInkStep = -1;
   let lastAppliedInkD1 = false;
   let studio: ReturnType<typeof createStudioController> | null = null;
@@ -187,11 +183,19 @@ export function initScrollController(opts: ScrollControllerOptions): ScrollContr
   const updateDebugHud = () => studio?.updateDebugHud();
   const scheduleStudioUrlSync = (immediate = false) => studio?.scheduleUrlSync(immediate);
 
+  const getMaxScroll = (): number =>
+    Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+
+  const readRawScrollProgress = (): number =>
+    Math.max(0, Math.min(1, window.scrollY / getMaxScroll()));
+
   function syncWindowScrollProgrammatically(p: number): void {
+    const clampedP = Math.max(0, Math.min(1, p));
     const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    const targetY = Math.round(maxScroll * Math.max(0, Math.min(1, p)));
-    lastProgrammaticY = targetY;
-    lastProgrammaticTs = performance.now();
+    lastKnownMaxScroll = Math.max(1, maxScroll);
+    const targetY = Math.round(maxScroll * clampedP);
+    expectedScrollY = targetY;
+    pendingProgrammaticScroll = true;
     const prev = inProgrammaticScroll;
     inProgrammaticScroll = true;
     try {
@@ -199,15 +203,6 @@ export function initScrollController(opts: ScrollControllerOptions): ScrollContr
     } finally {
       inProgrammaticScroll = prev;
     }
-  }
-
-  function isProgrammaticScrollRecent(): boolean {
-    if (inProgrammaticScroll) return true;
-    if (lastProgrammaticY < 0 || Math.abs(window.scrollY - lastProgrammaticY) > 4) {
-      return false;
-    }
-    const windowMs = playbackState === 'AUTOPLAYING' ? 15000 : 1500;
-    return performance.now() - lastProgrammaticTs < windowMs;
   }
 
   function syncPausedResumeButton(p: number): void {
@@ -222,6 +217,8 @@ export function initScrollController(opts: ScrollControllerOptions): ScrollContr
   }
 
   function yieldToUserScrubbing(markUserInterrupt = true): void {
+    pendingProgrammaticScroll = false;
+    expectedScrollY = null;
     if (playbackState === 'AUTOPLAYING') {
       if (activeAutoplayTween) {
         activeAutoplayTween.kill();
@@ -284,9 +281,11 @@ export function initScrollController(opts: ScrollControllerOptions): ScrollContr
         activeAutoplayTween = null;
         if (playbackState === 'AUTOPLAYING') {
           state.progress = 1.0;
-          syncWindowScrollProgrammatically(1.0);
           playbackState = 'SETTLED';
+          syncWindowScrollProgrammatically(1.0);
           updateEditorialOverlay(1.0);
+          world.update(0, 1.0);
+          world.render();
         }
       },
     });
@@ -318,9 +317,11 @@ export function initScrollController(opts: ScrollControllerOptions): ScrollContr
         activeAutoplayTween = null;
         if (playbackState === 'AUTOPLAYING') {
           state.progress = 1.0;
-          syncWindowScrollProgrammatically(1.0);
           playbackState = 'SETTLED';
+          syncWindowScrollProgrammatically(1.0);
           updateEditorialOverlay(1.0);
+          world.update(0, 1.0);
+          world.render();
         }
       },
     });
@@ -404,7 +405,6 @@ export function initScrollController(opts: ScrollControllerOptions): ScrollContr
     if (!replayVeil) {
       state.progress = 0;
       syncWindowScrollProgrammatically(0);
-      if (scrollTrigger) scrollTrigger.update();
       world.update(0, 0);
       world.render();
       updateEditorialOverlay(0);
@@ -429,7 +429,6 @@ export function initScrollController(opts: ScrollControllerOptions): ScrollContr
       .add(() => {
         state.progress = 0;
         syncWindowScrollProgrammatically(0);
-        if (scrollTrigger) scrollTrigger.update();
         world.update(0, 0);
         world.render();
         updateEditorialOverlay(0);
@@ -870,38 +869,6 @@ export function initScrollController(opts: ScrollControllerOptions): ScrollContr
     return d;
   }
 
-  if (!reducedMotion && scrollTrack) {
-    scrollTrigger = ScrollTrigger.create({
-      trigger: scrollTrack,
-      start: 'top top',
-      end: 'bottom bottom',
-      scrub: 0.35,
-      onUpdate: (self) => {
-        if (playbackState === 'REPLAYING') return;
-        if (playbackState === 'AUTOPLAYING') {
-          if (isProgrammaticScrollRecent()) return;
-          yieldToUserScrubbing(true);
-        } else if (isProgrammaticScrollRecent()) {
-          return;
-        } else if (
-          playbackState === 'SETTLED' &&
-          self.progress < 0.985
-        ) {
-          playbackState = 'USER_SCRUBBING';
-          userInterruptedWalk = true;
-        } else if (
-          playbackState === 'USER_SCRUBBING' &&
-          self.progress > 0.14 &&
-          self.progress < 0.985
-        ) {
-          userInterruptedWalk = true;
-        }
-        state.progress = self.progress;
-        updateEditorialOverlay(state.progress);
-      },
-    });
-  }
-
   // Instant zero-jump user scroll takeover listeners!
   if (!reducedMotion) {
     window.addEventListener('wheel', () => yieldToUserScrubbing(true), { passive: true });
@@ -932,23 +899,36 @@ export function initScrollController(opts: ScrollControllerOptions): ScrollContr
       },
       { passive: true },
     );
-    window.addEventListener('scroll', () => {
-      if (isProgrammaticScrollRecent()) return;
-      if (playbackState === 'AUTOPLAYING') {
-        yieldToUserScrubbing(true);
-      } else {
-        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        const rawP = Math.max(0, Math.min(1, window.scrollY / maxScroll));
-        if (playbackState === 'SETTLED' && rawP < 0.985) {
-          playbackState = 'USER_SCRUBBING';
-          userInterruptedWalk = true;
-          syncPausedResumeButton(rawP);
-        } else if (playbackState === 'USER_SCRUBBING' && rawP > 0.14 && rawP < 0.985) {
-          userInterruptedWalk = true;
-          syncPausedResumeButton(rawP);
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (inProgrammaticScroll) return;
+        if (pendingProgrammaticScroll && expectedScrollY !== null) {
+          const isBackwardDuringAutoplay =
+            playbackState === 'AUTOPLAYING' && window.scrollY < expectedScrollY - 1.5;
+          if (!isBackwardDuringAutoplay && Math.abs(window.scrollY - expectedScrollY) <= 3) {
+            pendingProgrammaticScroll = false;
+            return;
+          }
+          pendingProgrammaticScroll = false;
         }
-      }
-    }, { passive: true });
+        if (playbackState === 'REPLAYING') return;
+        if (playbackState === 'AUTOPLAYING') {
+          yieldToUserScrubbing(true);
+        } else {
+          const rawP = readRawScrollProgress();
+          if (playbackState === 'SETTLED' && rawP < 0.985) {
+            playbackState = 'USER_SCRUBBING';
+            userInterruptedWalk = true;
+            syncPausedResumeButton(rawP);
+          } else if (playbackState === 'USER_SCRUBBING' && rawP > 0.14 && rawP < 0.985) {
+            userInterruptedWalk = true;
+            syncPausedResumeButton(rawP);
+          }
+        }
+      },
+      { passive: true },
+    );
   }
 
   btnWalkStart?.addEventListener('click', () => {
@@ -989,29 +969,25 @@ export function initScrollController(opts: ScrollControllerOptions): ScrollContr
   }
 
   const onResize = () => {
-    const savedP = state.progress;
+    const prevMaxScroll = lastKnownMaxScroll;
+    const anchorP =
+      playbackState === 'USER_SCRUBBING'
+        ? Math.max(0, Math.min(1, window.scrollY / Math.max(1, prevMaxScroll)))
+        : state.progress;
+
     syncCardCopyForArchetype();
     syncFolioSvgGeometry();
     world.resize(window.innerWidth, window.innerHeight);
-    if (scrollTrigger) {
-      inProgrammaticScroll = true;
-      try {
-        ScrollTrigger.refresh();
-        if (!reducedMotion) {
-          syncWindowScrollProgrammatically(savedP);
-          scrollTrigger.update();
-        }
-      } finally {
-        inProgrammaticScroll = false;
-      }
-      state.progress = savedP;
+
+    const nextMaxScroll = getMaxScroll();
+    lastKnownMaxScroll = nextMaxScroll;
+    if (!reducedMotion && (playbackState !== 'USER_SCRUBBING' || nextMaxScroll !== prevMaxScroll)) {
+      syncWindowScrollProgrammatically(anchorP);
     }
+
     updateEditorialOverlay(state.progress);
     world.update(0, state.progress);
     world.render();
-    if (!reducedMotion) {
-      lastProgrammaticTs = performance.now();
-    }
     updateDebugHud();
   };
   window.addEventListener('resize', onResize, { passive: true });
@@ -1026,6 +1002,20 @@ export function initScrollController(opts: ScrollControllerOptions): ScrollContr
     if (document.hidden) return;
     const dt = Math.max(0, (now - lastTime) / 1000);
     lastTime = now;
+
+    if (!reducedMotion && playbackState === 'USER_SCRUBBING') {
+      const maxScroll = getMaxScroll();
+      const targetP = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+      const diff = targetP - state.progress;
+      const pxError = Math.abs(window.scrollY - Math.round(maxScroll * state.progress));
+      if (Math.abs(diff) > 1e-5 && (pxError > 1 || targetP === 0 || targetP === 1)) {
+        const alpha = 1 - Math.exp(-Math.min(dt, 0.08) * 12);
+        const nextP = Math.abs(diff) < 0.0004 ? targetP : state.progress + diff * alpha;
+        state.progress = Math.max(0, Math.min(1, nextP));
+        updateEditorialOverlay(state.progress);
+      }
+    }
+
     world.update(dt, state.progress);
     world.render();
     updateGreetingTwilightInk();
@@ -1052,20 +1042,10 @@ export function initScrollController(opts: ScrollControllerOptions): ScrollContr
     const clamped = Math.max(0, Math.min(1, p));
     state.progress = clamped;
     if (!reducedMotion) {
-      inProgrammaticScroll = true;
-      try {
-        syncWindowScrollProgrammatically(clamped);
-        if (scrollTrigger) scrollTrigger.update();
-      } finally {
-        inProgrammaticScroll = false;
-      }
-      state.progress = clamped;
+      syncWindowScrollProgrammatically(clamped);
     }
     world.update(0, clamped);
     world.render();
-    if (!reducedMotion) {
-      lastProgrammaticTs = performance.now();
-    }
     updateEditorialOverlay(clamped);
     updateDebugHud();
   };

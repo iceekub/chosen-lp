@@ -1389,8 +1389,9 @@ export class WoodlandWorld {
         anchor.mat.uniforms.uMap.value = tex;
       }
     }
-    for (const [key, depthMat] of this.staticDepthMaterialCache) {
-      const tex = this.textures.layers[key];
+    for (const [cacheKey, depthMat] of this.staticDepthMaterialCache) {
+      const texKey = cacheKey.split('@')[0];
+      const tex = this.textures.layers[texKey];
       if (tex && depthMat.uniforms.uMap.value !== tex) {
         depthMat.uniforms.uMap.value = tex;
       }
@@ -1563,8 +1564,9 @@ export class WoodlandWorld {
     return mat;
   }
 
-  private getStaticDepthMaterial(key: string): THREE.ShaderMaterial {
-    const existing = this.staticDepthMaterialCache.get(key);
+  private getStaticDepthMaterial(key: string, enableDof = false): THREE.ShaderMaterial {
+    const cacheKey = `${key}@d${enableDof ? '1' : '0'}`;
+    const existing = this.staticDepthMaterialCache.get(cacheKey);
     if (existing) {
       const tex = this.textures.layers[key];
       if (tex && existing.uniforms.uMap.value !== tex) {
@@ -1575,8 +1577,9 @@ export class WoodlandWorld {
     const mat = createLinearDepthStaticMaterial(
       this.textures.layers[key] ?? this.textures.transparentFallback,
       0.60,
+      { shared: this.twilightUniforms, enabled: enableDof },
     );
-    this.staticDepthMaterialCache.set(key, mat);
+    this.staticDepthMaterialCache.set(cacheKey, mat);
     return mat;
   }
 
@@ -3698,7 +3701,7 @@ export class WoodlandWorld {
         if (includeInOccluderDepth) {
           this.registerDepthProxy(
             mesh,
-            this.getStaticDepthMaterial(inst.key),
+            this.getStaticDepthMaterial(inst.key, enableDof),
             this.planDepthGroup,
             this.planDepthPairs,
           );
@@ -4313,6 +4316,7 @@ export class WoodlandWorld {
     this.renderer.getDrawingBufferSize(bufSize);
 
     this.snowMaterial = new THREE.ShaderMaterial({
+      glslVersion: THREE.GLSL3,
       uniforms: {
         uTime: { value: 0 },
         uDrift: { value: this.dynamics.snowDrift },
@@ -4335,14 +4339,15 @@ export class WoodlandWorld {
         uCopyQuietStrength: this.twilightUniforms.uCopyQuietStrength,
       },
       vertexShader: /* glsl */ `
-        attribute vec3 aSeed;
-        attribute float aTier;
-        attribute vec2 aTileRot;
+        in vec3 aSeed;
+        in float aTier;
+        in vec2 aTileRot;
         uniform float uTime;
         uniform float uDrift;
         uniform float uSizeScale;
         uniform float uPixelRatio;
         uniform float uHeightScale;
+        uniform vec2 uViewportPx;
         uniform float uSnowStyle;
         uniform float uTwilight;
         uniform float uSnowDofStrength;
@@ -4353,12 +4358,13 @@ export class WoodlandWorld {
         uniform float uDiegeticSkyMix;
         uniform vec4 uCopyQuietNdc;
         uniform float uCopyQuietStrength;
-        varying float vAlpha;
-        varying float vViewDepth;
-        varying vec3 vColor;
-        varying float vTileIdx;
-        varying float vAngle;
-        varying float vBlur;
+        out float vAlpha;
+        out float vViewDepth;
+        out vec3 vColor;
+        flat out float vTileIdx;
+        out float vAngle;
+        out float vBlur;
+        out float vPointSize;
 
         void main() {
           vec3 p = position;
@@ -4382,6 +4388,7 @@ export class WoodlandWorld {
           float nearFade = smoothstep(0.95, 2.2, dist);
           float farFade = 1.0 - smoothstep(26.0, 38.0, dist);
           float groundFade = smoothstep(0.15, 0.65, p.y);
+          float topFade = 1.0 - smoothstep(8.9, 10.15, p.y);
 
           // Attenuate near-camera snow flakes gently inside the upper-center greeting safe zone (y=8..28%)
           // so "Merry Christmas" & wish line stay crystal clear on BOTH live and reduced-motion mobile frames!
@@ -4418,16 +4425,6 @@ export class WoodlandWorld {
           }
           vBlur = snowBlur;
 
-          float copyDrop = mix(0.46, 0.74, uIsPortrait) + snowBlur * mix(0.18, 0.22, uIsPortrait);
-          float copyAtten = (1.0 - uGreetingMask * inCopyZone * clamp(copyDrop, 0.0, 0.90))
-                          * (1.0 - inQuietBox * clamp(0.95 + snowBlur * 0.04, 0.0, 0.99));
-
-          float visBoost = clamp(0.68 + 0.32 * uSizeScale, 0.72, 1.38);
-          float baseAlpha = clamp(mix(0.46, 0.70, aTier) * visBoost, 0.0, 0.92);
-          // Energy-conserving opacity attenuation so expanded bokeh flakes stay soft & dreamy without blowing out!
-          float dofEnergyAtten = 1.0 / (1.0 + snowBlur * mix(1.35, 1.75, uIsPortrait));
-          vAlpha = nearFade * farFade * groundFade * copyAtten * baseAlpha * dofEnergyAtten;
-
           float styleScale = mix(1.0, 1.32, uSnowStyle);
           float bokehGrow = mix(2.45, 1.15, uIsPortrait);
           float portraitScale = mix(1.0, 0.76, uIsPortrait);
@@ -4437,7 +4434,24 @@ export class WoodlandWorld {
           // Clamp portrait mobile snow bokeh cleanly to <= ~15-17px diameter (<= 8.5px radius at 390px width!)
           float maxPxPort = mix(mix(10.5, 13.0, uSnowStyle), 16.5, snowBlur) * uPixelRatio * min(uSizeScale, 1.25);
           float maxPx = mix(maxPxDesk, maxPxPort, uIsPortrait);
-          gl_PointSize = clamp(ptSize, minPx, maxPx);
+          float clampedPtSize = clamp(ptSize, minPx, maxPx);
+          gl_PointSize = clampedPtSize;
+          vPointSize = clampedPtSize;
+
+          // Fade points smoothly before center-vertex hardware culling at |ndc| == 1.0
+          vec2 edgeMargin = clamp((vec2(clampedPtSize) * 1.1) / max(uViewportPx, vec2(1.0)), vec2(0.018), vec2(0.045));
+          float edgeFade = (1.0 - smoothstep(1.0 - edgeMargin.x, 1.0, abs(ndc.x)))
+                         * (1.0 - smoothstep(1.0 - edgeMargin.y, 1.0, abs(ndc.y)));
+
+          float copyDrop = mix(0.46, 0.74, uIsPortrait) + snowBlur * mix(0.18, 0.22, uIsPortrait);
+          float copyAtten = (1.0 - uGreetingMask * inCopyZone * clamp(copyDrop, 0.0, 0.90))
+                          * (1.0 - inQuietBox * clamp(0.95 + snowBlur * 0.04, 0.0, 0.99));
+
+          float visBoost = clamp(0.68 + 0.32 * uSizeScale, 0.72, 1.38);
+          float baseAlpha = clamp(mix(0.46, 0.70, aTier) * visBoost, 0.0, 0.92);
+          // Energy-conserving opacity attenuation so expanded bokeh flakes stay soft & dreamy without blowing out!
+          float dofEnergyAtten = 1.0 / (1.0 + snowBlur * mix(1.35, 1.75, uIsPortrait));
+          vAlpha = nearFade * farFade * groundFade * topFade * edgeFade * copyAtten * baseAlpha * dofEnergyAtten;
           gl_Position = clipPos;
         }
       `,
@@ -4447,34 +4461,39 @@ export class WoodlandWorld {
         uniform float uSnowStyle;
         uniform sampler2D uOccluderDepthTex;
         uniform vec2 uViewportPx;
-        varying float vAlpha;
-        varying float vViewDepth;
-        varying vec3 vColor;
-        varying float vTileIdx;
-        varying float vAngle;
-        varying float vBlur;
+        in float vAlpha;
+        in float vViewDepth;
+        in vec3 vColor;
+        flat in float vTileIdx;
+        in float vAngle;
+        in float vBlur;
+        in float vPointSize;
+        out vec4 fragColor;
 
         void main() {
           float texAlpha = 0.0;
           vec3 texRgb = vec3(1.0);
           if (uSnowStyle > 0.5) {
-            // Rotate gl_PointCoord smoothly inside centered 128x128 square sub-tile of 2x4 512x512 atlas!
+            // Rotate gl_PointCoord smoothly inside centered 128x128 square sub-tile of 2x4 512x512 atlas
+            // Uniform control flow + explicit mip LOD (capped <= 4.0 for zero cross-tile bleed on Metal/WebKit!)
             vec2 c = gl_PointCoord - 0.5;
             float cs = cos(vAngle);
             float sn = sin(vAngle);
             vec2 rUv = vec2(c.x * cs - c.y * sn, c.x * sn + c.y * cs) + 0.5;
-            if (vBlur <= 0.001 && (rUv.x < 0.02 || rUv.x > 0.98 || rUv.y < 0.02 || rUv.y > 0.98)) discard;
+            bool inTile = rUv.x >= 0.02 && rUv.x <= 0.98 && rUv.y >= 0.02 && rUv.y <= 0.98;
             vec2 clampedUv = clamp(rUv, vec2(0.02), vec2(0.98));
-            float col = mod(vTileIdx, 2.0);
-            float row = floor(vTileIdx / 2.0);
+            float tileIdx = floor(vTileIdx + 0.5);
+            float col = mod(tileIdx, 2.0);
+            float row = floor(tileIdx / 2.0);
             // WebGL tex V=0 is bottom of PNG, so flip row cleanly into [0..3]
             float uAtlas = (col + 0.25 + clampedUv.x * 0.5) * 0.5;
             float vAtlas = (3.0 - row + (1.0 - clampedUv.y)) * 0.25;
-            vec4 t = texture2D(uClumpAtlas, vec2(uAtlas, vAtlas));
-            texAlpha = (rUv.x < 0.02 || rUv.x > 0.98 || rUv.y < 0.02 || rUv.y > 0.98) ? 0.0 : t.a;
+            float atlasLod = clamp(log2(128.0 / max(vPointSize, 1.0)), 0.0, 4.0);
+            vec4 t = textureLod(uClumpAtlas, vec2(uAtlas, vAtlas), atlasLod);
+            texAlpha = inTile ? t.a : 0.0;
             texRgb = t.rgb;
           } else {
-            vec4 t = texture2D(uSoftDabTex, gl_PointCoord);
+            vec4 t = texture(uSoftDabTex, gl_PointCoord);
             texAlpha = t.a;
             texRgb = t.rgb;
           }
@@ -4490,14 +4509,30 @@ export class WoodlandWorld {
           float a = texAlpha * vAlpha;
           if (a < 0.012) discard;
 
+          // 5-tap cross PCF over half-res NearestFilter Pass 0 depth (compare BEFORE averaging -> zero ghost depths!)
           vec2 screenUv = clamp(gl_FragCoord.xy / max(uViewportPx, vec2(1.0)), vec2(0.0), vec2(1.0));
-          vec2 enc = texture2D(uOccluderDepthTex, screenUv).rg;
-          float occDepth = (enc.r + enc.g / 255.0) * 60.0;
-          float vis = 1.0 - smoothstep(occDepth - 0.06, occDepth + 0.14, vViewDepth);
+          vec2 dStep = 2.0 / max(uViewportPx, vec2(1.0));
+          vec2 e0 = texture(uOccluderDepthTex, screenUv).rg;
+          vec2 e1 = texture(uOccluderDepthTex, clamp(screenUv + vec2(dStep.x, 0.0), vec2(0.0), vec2(1.0))).rg;
+          vec2 e2 = texture(uOccluderDepthTex, clamp(screenUv - vec2(dStep.x, 0.0), vec2(0.0), vec2(1.0))).rg;
+          vec2 e3 = texture(uOccluderDepthTex, clamp(screenUv + vec2(0.0, dStep.y), vec2(0.0), vec2(1.0))).rg;
+          vec2 e4 = texture(uOccluderDepthTex, clamp(screenUv - vec2(0.0, dStep.y), vec2(0.0), vec2(1.0))).rg;
+          float d0 = (e0.r + e0.g / 255.0) * 60.0;
+          float d1 = (e1.r + e1.g / 255.0) * 60.0;
+          float d2 = (e2.r + e2.g / 255.0) * 60.0;
+          float d3 = (e3.r + e3.g / 255.0) * 60.0;
+          float d4 = (e4.r + e4.g / 255.0) * 60.0;
+          float vis = (
+            (1.0 - smoothstep(d0 - 0.08, d0 + 0.18, vViewDepth)) * 2.0 +
+            (1.0 - smoothstep(d1 - 0.08, d1 + 0.18, vViewDepth)) +
+            (1.0 - smoothstep(d2 - 0.08, d2 + 0.18, vViewDepth)) +
+            (1.0 - smoothstep(d3 - 0.08, d3 + 0.18, vViewDepth)) +
+            (1.0 - smoothstep(d4 - 0.08, d4 + 0.18, vViewDepth))
+          ) / 6.0;
           a *= vis;
           if (a < 0.015) discard;
 
-          gl_FragColor = vec4(vColor * texRgb, a);
+          fragColor = vec4(vColor * texRgb, a);
         }
       `,
       transparent: true,
