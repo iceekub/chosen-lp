@@ -1,0 +1,3459 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  background-color: var(--paper-master);
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-block-size: 100svh;
+  background-color: var(--paper-master);
+  overflow-x: clip;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* ============================================================================
+   Scroll Track (scrubbed cleanly by GSAP ScrollTrigger)
+   ============================================================================ */
+.scroll-track {
+  position: relative;
+  z-index: 1;
+  inline-size: 100%;
+  pointer-events: none;
+}
+
+.scroll-spacer {
+  inline-size: 100%;
+  block-size: 480svh;
+}
+
+/* ============================================================================
+   Fixed Full-Viewport 3D Watercolor Stage
+   ============================================================================ */
+.viewport-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  inline-size: 100%;
+  block-size: 100svh;
+  block-size: 100dvh;
+  overflow: hidden;
+  container: stage / size;
+  background-color: var(--fog-mist);
+}
+
+.canvas-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  transform-origin: 50% 50%;
+}
+
+.viewport-stage[data-card='c2'] .canvas-frame {
+  will-change: transform;
+}
+
+.woodland-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  z-index: 1;
+}
+
+/* ============================================================================
+   C2 — Homeworld 2 Cutscene Passe-Partout Mat Bars (Full-bleed walk -> closer mat!)
+   ============================================================================ */
+.c2-mat-layer {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+  --mat-top: 26px;
+  --mat-side: 26px;
+  --mat-bottom: 118px;
+}
+
+.viewport-stage[data-card='c2'] .c2-mat-layer {
+  display: block;
+}
+
+.c2-mat-bar {
+  position: absolute;
+  background-color: #f6f2e8;
+  will-change: transform;
+}
+
+.c2-mat-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('../assets/layers/paper-tooth.webp');
+  background-size: 360px 360px;
+  background-repeat: repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.42;
+}
+
+.c2-mat-bar--top {
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: var(--mat-top);
+  transform: translate3d(0, -100%, 0);
+}
+
+.c2-mat-bar--bottom {
+  inset-block-end: 0;
+  inset-inline: 0;
+  block-size: var(--mat-bottom);
+  transform: translate3d(0, 100%, 0);
+}
+
+.c2-mat-bar--left {
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: var(--mat-side);
+  transform: translate3d(-100%, 0, 0);
+}
+
+.c2-mat-bar--right {
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: var(--mat-side);
+  transform: translate3d(100%, 0, 0);
+}
+
+.c2-mat-bevel {
+  position: absolute;
+  inset-block-start: var(--mat-top);
+  inset-inline: var(--mat-side);
+  inset-block-end: var(--mat-bottom);
+  opacity: 0;
+  box-shadow:
+    inset 0 1px 2px rgba(72, 60, 48, 0.16),
+    inset 0 0 0 1px rgba(114, 96, 76, 0.24),
+    0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+/* ============================================================================
+   C4 — Animated Engraved SVG Folio Hairline Frame (twin mirrored stroke draw-in!)
+   ============================================================================ */
+.folio-frame-svg {
+  display: none;
+  position: absolute;
+  inset: 22px;
+  inline-size: calc(100% - 44px);
+  block-size: calc(100% - 44px);
+  z-index: 3;
+  pointer-events: none;
+  overflow: visible;
+  opacity: 0;
+}
+
+.viewport-stage[data-card='c4'] .folio-frame-svg,
+.viewport-stage[data-card='c5'] .folio-frame-svg,
+.viewport-stage[data-card^='c6'] .folio-frame-svg {
+  display: block;
+}
+
+.folio-stroke-path {
+  fill: none;
+}
+
+/* ============================================================================
+   Subtle Opening Scroll Cue (tracked uppercase Mulish matching replay pill)
+   ============================================================================ */
+.walk-cue {
+  position: absolute;
+  inset-block-end: max(46px, calc(env(safe-area-inset-bottom, 0px) + 22px));
+  inset-inline-start: 50%;
+  transform: translate3d(-50%, 0, 0);
+  z-index: 5;
+  transition: opacity 220ms ease;
+}
+
+.walk-cue[hidden] {
+  display: none;
+}
+
+/* Graceful watercolor paper / snow-mist dissolve veil for Replay cross-fade */
+.replay-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse at 50% 46%,
+    rgba(247, 245, 238, 0.99) 0%,
+    rgba(242, 244, 242, 0.995) 68%,
+    rgba(235, 240, 244, 1) 100%
+  );
+}
+
+.walk-cue-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: var(--target-size);
+  min-inline-size: var(--target-size);
+  padding-block: 0.65rem;
+  padding-inline: 1.4rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 999px;
+  background-color: var(--surface-paper);
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.walk-cue-btn:hover {
+  background-color: var(--surface-paper-strong);
+  border-color: var(--surface-border-strong);
+  color: var(--ink-deep);
+}
+
+.walk-cue-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.walk-cue-chevron {
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+  color: var(--leaf-dark);
+  animation: gentle-bob 2.6s ease-in-out infinite;
+}
+
+@keyframes gentle-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+/* ============================================================================
+   Fine-Press Holiday Card Layouts (C1 · C2 · C3 · C4)
+   Upright Playfair Display (400/500) & Mulish · Zero pill chrome · >= 44px tap targets
+   ============================================================================ */
+.greeting-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  font-synthesis-style: none;
+  --sky-ink: #faf6ec;
+  --sky-rule: rgba(244, 223, 180, 0.72);
+  --sky-shadow: none;
+  --snow-ink: #17263a;
+  --snow-sep: rgba(23, 38, 58, 0.30);
+  --c5-snow-ink: #111d18;
+  --c5-cite-snow: rgba(18, 30, 44, 0.96);
+  --c5-cite-rule-snow: rgba(18, 30, 44, 0.44);
+  --c5-replay-ink: rgba(17, 29, 44, 0.96);
+  --c5-cite-sky: #f3e2be;
+  --c5-sky-rule: rgba(244, 223, 180, 0.50);
+  --c5-sky-shadow: 0 1px 12px rgba(24, 44, 76, 0.48), 0 0 3px rgba(24, 44, 76, 0.32);
+  --c6-ink: #fcfaf4;
+  --c6-ink-muted: rgba(250, 246, 236, 0.92);
+  --c6-accent: #f4d898;
+  --c6-rule: rgba(244, 216, 152, 0.52);
+  --c6-drop-quote: rgba(244, 216, 152, 0.72);
+  --c6-vellum-bg: linear-gradient(180deg, rgba(15, 27, 45, 0.64) 0%, rgba(16, 29, 48, 0.70) 56%, rgba(16, 29, 48, 0.80) 100%);
+  --c6-vellum-border: rgba(244, 223, 180, 0.34);
+  --c6-vellum-inner: rgba(244, 223, 180, 0.16);
+}
+
+.greeting-overlay[hidden] {
+  display: none;
+}
+
+.c5-verse-block,
+.c5-colophon-note,
+.c6-spread {
+  display: none;
+}
+
+/* Six Seeds leaf endmark modes (?endmark=colored|mono|off; strictly at end of signature line!) */
+.viewport-stage[data-card] .endmark-svg--colored {
+  display: block;
+}
+
+.viewport-stage[data-card] .endmark-svg--mono,
+.viewport-stage[data-card][data-endmark='mono'] .endmark-svg--colored,
+.viewport-stage[data-card][data-endmark='off'] .c5-endmark-wrap,
+.viewport-stage[data-card][data-endmark='off'] .c6-endmark-wrap {
+  display: none;
+}
+
+.viewport-stage[data-card][data-endmark='mono'] .endmark-svg--mono {
+  display: block;
+}
+
+/* Selectable Text Mode (?selectText=1 + Studio toggle):
+   Enables direct mouse selection of greeting typography while keeping empty stage space,
+   decorative rules/drop-quotes/folio hairlines non-blocking and REPLAY clickable! */
+.viewport-stage[data-select-text='true'] :is(
+  .greeting-inner,
+  .c5-verse-block,
+  .card-colophon,
+  .c6-sheet,
+  .c6-top-group,
+  .c6-note-group,
+  .greeting-title,
+  .greeting-wish,
+  .c5-verse,
+  .c5-cite,
+  .c5-colophon-note,
+  .c5-sig-text,
+  .c6-headline,
+  .c6-verse,
+  .c6-cite,
+  .c6-note,
+  .c6-signature,
+  .c6-sig-text
+) {
+  pointer-events: auto;
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+}
+
+.viewport-stage[data-select-text='true'] :is(
+  .c6-drop-quote,
+  .c6-inline-open-quote,
+  .c6-inline-close-quote,
+  .c6-rule,
+  .c5-cite-rule,
+  .c6-cite-rule,
+  .colophon-sep,
+  .c6-footer-sep,
+  .c5-endmark-wrap,
+  .c6-endmark-wrap,
+  .folio-frame-svg
+) {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.viewport-stage[data-select-text='true'] .replay-link {
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+
+.greeting-inner {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.greeting-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 500;
+  color: var(--sky-ink);
+  text-shadow: var(--sky-shadow);
+  text-wrap: balance;
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+}
+
+.title-break {
+  display: inline;
+}
+
+.greeting-rule {
+  display: none;
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+}
+
+.greeting-wish {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-weight: 400;
+  color: var(--sky-ink);
+  text-shadow: var(--sky-shadow);
+  text-wrap: balance;
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+}
+
+.card-colophon {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--snow-ink);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+}
+
+.brand-lockup {
+  display: none;
+  align-items: center;
+  gap: 0.44rem;
+}
+
+.brand-mark {
+  display: block;
+  inline-size: 1.18rem;
+  block-size: auto;
+  flex: none;
+}
+
+.brand-type {
+  display: block;
+  inline-size: 4.85rem;
+  block-size: auto;
+  flex: none;
+}
+
+.colophon-brand {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 0.6875rem; /* 11px floor */
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: inherit;
+  text-box: trim-both cap alphabetic;
+}
+
+.colophon-prefix {
+  display: none;
+  opacity: 0.76;
+}
+
+.colophon-sep {
+  display: inline-block;
+  inline-size: 1px;
+  block-size: 0.72rem;
+  background-color: var(--snow-sep);
+  flex: none;
+}
+
+.colophon-sep[hidden] {
+  display: none;
+}
+
+/* Whisper-clean scrimless Resume control consolidated with C5's fine-press REPLAY styling */
+.paused-resume-btn {
+  appearance: none;
+  position: absolute;
+  inset-block-end: max(22px, calc(env(safe-area-inset-bottom, 0px) + 14px));
+  inset-inline-start: 50%;
+  transform: translate3d(-50%, 0, 0);
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.44rem;
+  min-block-size: var(--target-size);
+  min-inline-size: var(--target-size);
+  padding-block: 0;
+  padding-inline: 0.5rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  color: var(--c5-replay-ink, rgba(22, 36, 54, 0.88));
+  font-family: var(--font-ui);
+  font-size: clamp(0.65625rem, 0.76cqi, 0.6875rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity 220ms ease, color 180ms ease;
+}
+
+.paused-resume-btn[hidden] {
+  display: none;
+}
+
+.paused-resume-btn svg {
+  inline-size: 11px;
+  block-size: 11px;
+  opacity: 0.84;
+  flex: none;
+}
+
+.paused-resume-btn span {
+  text-box: trim-both cap alphabetic;
+  padding-block: 2px;
+  border-block-start: 1px solid transparent;
+  border-block-end: 1px solid rgba(22, 36, 54, 0.24);
+  transition: border-color 180ms ease;
+}
+
+.paused-resume-btn:hover span {
+  border-block-end-color: currentColor;
+}
+
+.paused-resume-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Quiet borderless fine-press Replay control (zero SaaS pill chrome, >= 44px tap height!) */
+.replay-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--target-size);
+  min-inline-size: var(--target-size);
+  padding-block: 0.4rem;
+  padding-inline: 0.25rem;
+  margin-block: -0.4rem;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  color: inherit;
+  font-family: var(--font-ui);
+  font-size: 0.6875rem; /* 11px floor */
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.replay-link span {
+  text-box: trim-both cap alphabetic;
+  padding-block: 2px;
+  border-block-start: 1px solid transparent;
+  border-block-end: 1px solid transparent;
+  transition: border-color 180ms ease;
+}
+
+.replay-link.is-interactive {
+  pointer-events: auto;
+}
+
+.replay-link:hover span {
+  border-block-end-color: currentColor;
+}
+
+.replay-link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.replay-link[hidden] {
+  display: none;
+}
+
+/* ----------------------------------------------------------------------------
+   C2 — Heirloom Passe-Partout Mat (Weighted cotton mat · 100% untouched art!)
+   ---------------------------------------------------------------------------- */
+.viewport-stage[data-card='c2'] .greeting-overlay {
+  inset-block-start: auto;
+  inset-block-end: 0;
+  inset-inline: 0;
+  block-size: 118px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-inline: 26px;
+  z-index: 5;
+}
+
+.viewport-stage[data-card='c2'] .greeting-inner {
+  position: static;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 1.15rem;
+  min-inline-size: 0;
+}
+
+.viewport-stage[data-card='c2'] .greeting-title {
+  font-size: clamp(1.75rem, 2.5cqi, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+  color: #1d2c3f;
+  text-shadow: none;
+  white-space: nowrap;
+}
+
+.viewport-stage[data-card='c2'] .greeting-rule {
+  display: inline-block;
+  inline-size: 1px;
+  block-size: 1.35rem;
+  align-self: center;
+  background-color: rgba(110, 86, 59, 0.30);
+  flex: none;
+}
+
+.viewport-stage[data-card='c2'] .greeting-wish {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  color: #4b433a;
+  text-shadow: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.viewport-stage[data-card='c2'] .card-colophon {
+  position: static;
+  flex: none;
+  gap: 1.05rem;
+  color: #1d2c3f;
+  --snow-sep: rgba(110, 86, 59, 0.28);
+}
+
+.viewport-stage[data-card='c2'] .brand-lockup {
+  display: inline-flex;
+}
+
+.viewport-stage[data-card='c2'] .colophon-brand {
+  display: none;
+}
+
+.viewport-stage[data-card='c2'] .replay-link span {
+  border-block-end-color: rgba(29, 44, 63, 0.38);
+}
+
+.viewport-stage[data-card='c2'] .replay-link:hover span {
+  border-block-end-color: #1d2c3f;
+}
+
+/* ----------------------------------------------------------------------------
+   C4 — Engraved Folio Title Strip (1px adaptive frame · Tracked all-caps · Zero body bloat)
+   ---------------------------------------------------------------------------- */
+.viewport-stage[data-card='c4'] .greeting-inner {
+  inset-block-start: max(42px, calc(env(safe-area-inset-top, 0px) + 36px));
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  align-items: center;
+  text-align: center;
+  max-inline-size: calc(100cqi - 5rem);
+}
+
+.viewport-stage[data-card='c4'] .greeting-title {
+  font-weight: 400;
+  font-size: clamp(1.1rem, 1.65cqi, 1.5rem);
+  line-height: 1.2;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.viewport-stage[data-card='c4'] .greeting-wish {
+  display: none;
+}
+
+.viewport-stage[data-card='c4'] .colophon-prefix {
+  display: inline;
+}
+
+.viewport-stage[data-card='c4'] .card-colophon {
+  inset-block-end: max(28px, calc(env(safe-area-inset-bottom, 0px) + 22px));
+  inset-inline-start: 42px;
+}
+
+/* ----------------------------------------------------------------------------
+   C5 — Verse Folio (V4-A Calligraphic Italic Colophon · Romans 15:13 · Solid Woodcut Endmark)
+   ---------------------------------------------------------------------------- */
+.viewport-stage[data-card='c5'] .greeting-inner {
+  inset-block-start: max(42px, calc(env(safe-area-inset-top, 0px) + 36px));
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  align-items: center;
+  text-align: center;
+  max-inline-size: calc(100cqi - 5rem);
+}
+
+.viewport-stage[data-card='c5'] .greeting-title {
+  font-weight: 400;
+  font-size: clamp(1.0625rem, 1.53cqi, 1.375rem);
+  line-height: 1.2;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.viewport-stage[data-card='c5'] .greeting-wish {
+  display: none;
+}
+
+.viewport-stage[data-card='c5'] .c5-verse-block {
+  position: absolute;
+  inset-inline-start: clamp(38px, 3.9cqi, 56px);
+  inset-block-end: max(78px, calc(env(safe-area-inset-bottom, 0px) + 70px));
+  inline-size: min(25.75rem, 28.8cqi);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.viewport-stage[data-card='c5'] .c5-verse {
+  position: relative;
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 500;
+  font-size: clamp(0.95rem, 1.46cqi, 1.3125rem);
+  line-height: 1.32;
+  letter-spacing: -0.005em;
+  color: var(--c5-snow-ink);
+  text-wrap: pretty;
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+}
+
+.viewport-stage[data-card='c5'] .c5-opening-quote {
+  position: absolute;
+  inset-inline-start: -0.42em;
+  inset-block-start: 0;
+}
+
+.viewport-stage[data-card='c5'] .c5-cite-row {
+  margin-block-start: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  transform: translate3d(0, 7px, 0);
+}
+
+.viewport-stage[data-card='c5'] .c5-cite-rule {
+  inline-size: 24px;
+  block-size: 1px;
+  background-color: var(--c5-cite-rule-snow);
+  flex: none;
+}
+
+.viewport-stage[data-card='c5'] .c5-cite {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.6875rem;
+  line-height: 1.3;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  color: var(--c5-cite-snow);
+}
+
+.viewport-stage[data-card='c5'] .card-colophon {
+  inset-inline-start: clamp(38px, 3.9cqi, 56px);
+  inset-block-end: max(36px, calc(env(safe-area-inset-bottom, 0px) + 28px));
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  white-space: nowrap;
+  transform: translate3d(0, 0, 0);
+}
+
+.viewport-stage[data-card='c5'] .brand-lockup,
+.viewport-stage[data-card='c5'] .colophon-brand {
+  display: none;
+}
+
+.viewport-stage[data-card='c5'] .c5-colophon-note {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(0.75rem, 1.01cqi, 0.90625rem);
+  line-height: 1.35;
+  color: var(--c5-snow-ink);
+  white-space: nowrap;
+}
+
+.viewport-stage[data-card='c5'] .c5-sig-text {
+  text-box: trim-both cap alphabetic;
+}
+
+.viewport-stage[data-card='c5'] .c5-ss-tail {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.viewport-stage[data-card='c5'] .c5-endmark-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  inline-size: 1.12em;
+  block-size: 1.16em;
+  margin-inline-start: 0.42em;
+  color: var(--c5-snow-ink);
+  opacity: 0.88;
+}
+
+.viewport-stage[data-card='c5'] .c5-endmark {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.viewport-stage[data-card='c5'] .colophon-sep {
+  inline-size: auto;
+  block-size: auto;
+  background-color: transparent;
+  margin-inline: 0.58em;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--snow-ink);
+  opacity: 0.48;
+  user-select: none;
+}
+
+.viewport-stage[data-card='c5'] .colophon-sep::before {
+  content: '\00B7';
+}
+
+.viewport-stage[data-card='c5'] .replay-link {
+  padding-block: 0;
+  padding-inline: 2px;
+  margin-block: -15px;
+  min-inline-size: var(--target-size);
+  min-block-size: var(--target-size);
+  font-size: clamp(0.625rem, 0.73cqi, 0.65625rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--c5-replay-ink);
+}
+
+/* Narrow Desktop (720x900, 900x750 & 1024x768) C5 refinement: keeps single-line italic colophon + REPLAY 100% left of snow footsteps */
+@container stage (max-inline-size: 1120px) and (aspect-ratio >= 0.78) {
+  .viewport-stage[data-card='c5'] .c5-verse-block {
+    inset-inline-start: clamp(32px, 3.5cqi, 44px);
+    inline-size: min(20rem, 29.5cqi);
+  }
+
+  .viewport-stage[data-card='c5'] .card-colophon {
+    inset-inline-start: clamp(32px, 3.5cqi, 44px);
+  }
+
+  .viewport-stage[data-card='c5'] .c5-colophon-note {
+    font-size: clamp(0.6875rem, 1.08cqi, 0.78rem);
+  }
+
+  .viewport-stage[data-card='c5'] .c5-endmark-wrap {
+    margin-inline-start: 0.32em;
+  }
+
+  .viewport-stage[data-card='c5'] .colophon-sep {
+    margin-inline: 0.38em;
+    font-size: 0.75rem;
+  }
+
+  .viewport-stage[data-card='c5'] .replay-link {
+    font-size: 0.59375rem;
+    letter-spacing: 0.13em;
+  }
+}
+
+/* ============================================================================
+   C6 — Magazine-Spread Editorial Layouts (D1 Mist · D2 Sky · C6c Plate · C6d Vellum)
+   Unified upright Playfair Display headline · Pull-quote verse · Full Six Seeds note
+   ZERO CSS scrims on diegetic D1/D2 — legibility comes 100% from the painted 3D scene!
+   ============================================================================ */
+.viewport-stage[data-card^='c6'] .greeting-inner,
+.viewport-stage[data-card^='c6'] .c5-verse-block,
+.viewport-stage[data-card^='c6'] .card-colophon {
+  display: none;
+}
+
+.viewport-stage[data-card^='c6'] .c6-spread {
+  display: flex;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  align-items: center;
+  justify-content: flex-start;
+  pointer-events: none;
+}
+
+.viewport-stage[data-card^='c6'] .c6-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  color: var(--c6-ink);
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  pointer-events: none;
+}
+
+.viewport-stage[data-card^='c6'] .c6-top-group,
+.viewport-stage[data-card^='c6'] .c6-note-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.viewport-stage[data-card^='c6'] .c6-headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 500;
+  color: inherit;
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+}
+
+.viewport-stage[data-card^='c6'] .c6-hl-line {
+  display: block;
+}
+
+.viewport-stage[data-card^='c6'] .c6-rule {
+  display: none;
+  inline-size: 100%;
+  block-size: 1px;
+  background-color: var(--c6-rule);
+  opacity: 0;
+}
+
+.viewport-stage[data-card^='c6'] .c6-quote-figure {
+  position: relative;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+}
+
+.viewport-stage[data-card^='c6'] .c6-drop-quote {
+  display: none;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 0.72;
+  color: var(--c6-drop-quote);
+  user-select: none;
+}
+
+.viewport-stage[data-card^='c6'] .c6-verse {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 400;
+  color: inherit;
+  text-wrap: pretty;
+}
+
+.viewport-stage[data-card^='c6'] .c6-cite-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-block-start: 0.72rem;
+}
+
+.viewport-stage[data-card^='c6'] .c6-cite-rule {
+  display: inline-block;
+  inline-size: 1.5rem;
+  block-size: 1px;
+  background-color: var(--c6-rule);
+  flex: none;
+}
+
+.viewport-stage[data-card^='c6'] .c6-cite {
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.6875rem;
+  line-height: 1.3;
+  letter-spacing: 0.21em;
+  text-transform: uppercase;
+  color: var(--c6-accent);
+}
+
+.viewport-stage[data-card^='c6'] .c6-note-group {
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+}
+
+.viewport-stage[data-card^='c6'] .c6-note {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-weight: 400;
+  color: var(--c6-ink-muted);
+  text-wrap: pretty;
+}
+
+.viewport-stage[data-card^='c6'] .c6-footer-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0;
+  inline-size: 100%;
+  margin-block-start: 0.85rem;
+}
+
+.viewport-stage[data-card^='c6'] .c6-signature {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(0.8125rem, 1.02cqi, 0.9375rem);
+  line-height: 1.35;
+  color: inherit;
+}
+
+.viewport-stage[data-card^='c6'] .c6-sig-text {
+  text-box: trim-both cap alphabetic;
+}
+
+.viewport-stage[data-card^='c6'] .c6-ss-tail {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.viewport-stage[data-card^='c6'] .c6-endmark-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  inline-size: 1.08em;
+  block-size: 1.12em;
+  margin-inline-start: 0.36em;
+  color: inherit;
+  opacity: 0.94;
+}
+
+.viewport-stage[data-card^='c6'] .c6-endmark {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.viewport-stage[data-card^='c6'] .c6-footer-sep {
+  display: inline-block;
+  margin-inline: 0.62rem;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--c6-accent);
+  opacity: 0.64;
+  user-select: none;
+}
+
+.viewport-stage[data-card^='c6'] .c6-footer-sep::before {
+  content: '\00B7';
+}
+
+.viewport-stage[data-card^='c6'] .c6-footer-sep[hidden] {
+  display: none;
+}
+
+.viewport-stage[data-card^='c6'] .c6-replay-link {
+  min-inline-size: var(--target-size);
+  min-block-size: var(--target-size);
+  padding-block: 0;
+  padding-inline: 0.25rem;
+  margin-block: -0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--c6-accent);
+}
+
+.viewport-stage[data-card^='c6'] .c6-replay-link span {
+  border-block-end-color: transparent;
+}
+
+.viewport-stage[data-card^='c6'] .c6-replay-link:hover span {
+  border-block-end-color: currentColor;
+}
+
+/* ----------------------------------------------------------------------------
+   D1 (?card=c6d1) — Open Mist-Meadow Left (Zero CSS Scrim · Diegetic Diagonal Mist Wash)
+   Deep botanical forest ink over pale watercolor snow-mist · Serene Kinfolk pacing
+   ---------------------------------------------------------------------------- */
+.viewport-stage[data-card='c6d1'] .c6-sheet {
+  --c6-ink: #15231b;
+  --c6-ink-muted: #24342c;
+  --c6-accent: #755939;
+  --c6-rule: rgba(117, 89, 57, 0.46);
+  margin-inline-start: clamp(44px, 4.8cqi, 72px);
+  inline-size: clamp(296px, 31.2cqi, 442px);
+  gap: clamp(1.35rem, 2.5cqb, 2.05rem);
+}
+
+.viewport-stage[data-card='c6d1'] .c6-headline {
+  font-size: clamp(2.5rem, 4.15cqi, 3.85rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.viewport-stage[data-card='c6d1'] .c6-quote-figure {
+  margin-block-start: clamp(1.4rem, 2.6cqb, 2.15rem);
+  padding-inline-start: clamp(0.95rem, 1.35cqi, 1.25rem);
+  border-inline-start: 1px solid var(--c6-rule);
+}
+
+.viewport-stage[data-card='c6d1'] .c6-verse {
+  font-size: clamp(0.94rem, 1.24cqi, 1.14rem);
+  line-height: 1.48;
+  letter-spacing: -0.004em;
+}
+
+.viewport-stage[data-card='c6d1'] .c6-note {
+  font-size: clamp(0.8125rem, 0.96cqi, 0.875rem);
+  line-height: 1.62;
+}
+
+.viewport-stage[data-card='c6d1'] .c6-signature {
+  color: #3e5b38;
+}
+
+.viewport-stage[data-card='c6d1'] .c6-footer-row {
+  justify-content: space-between;
+}
+
+.viewport-stage[data-card='c6d1'] .c6-footer-sep {
+  display: none;
+}
+
+.viewport-stage[data-card='c6d1'] .c6-replay-link {
+  color: #15231b;
+}
+
+/* ----------------------------------------------------------------------------
+   D2 (?card=c6d2) — Low Horizon / High Starlit Sky (Zero CSS Scrim · Upward Camera Pitch)
+   Entire editorial stack anchored cleanly inside tranquil upper-left Prussian night sky
+   ---------------------------------------------------------------------------- */
+.viewport-stage[data-card='c6d2'] .c6-spread {
+  align-items: flex-start;
+}
+
+.viewport-stage[data-card='c6d2'] .c6-sheet {
+  --em-cream: #feecd3;
+  --em-tan: #d2ae82;
+  margin-inline-start: clamp(44px, 4.8cqi, 70px);
+  margin-block-start: clamp(48px, 6.4cqb, 62px);
+  inline-size: clamp(304px, 32cqi, 456px);
+  gap: clamp(1.2rem, 2.2cqb, 1.7rem);
+}
+
+.viewport-stage[data-card='c6d2'] .c6-top-group {
+  inline-size: 100%;
+}
+
+.viewport-stage[data-card='c6d2'] .c6-headline {
+  font-weight: 400;
+  font-size: clamp(2.55rem, 4.25cqi, 3.9rem);
+  line-height: 0.95;
+  letter-spacing: -0.024em;
+}
+
+.viewport-stage[data-card='c6d2'] .c6-rule {
+  display: block;
+}
+
+.viewport-stage[data-card='c6d2'] .c6-rule--upper {
+  margin-block: clamp(1.0rem, 1.85cqb, 1.45rem) clamp(0.95rem, 1.75cqb, 1.35rem);
+}
+
+.viewport-stage[data-card='c6d2'] .c6-rule--lower {
+  margin-block-start: clamp(0.95rem, 1.75cqb, 1.35rem);
+  opacity: 0.45;
+}
+
+.viewport-stage[data-card='c6d2'] .c6-quote-figure {
+  inline-size: 100%;
+  padding-inline-start: clamp(1.95rem, 2.6cqi, 2.45rem);
+}
+
+.viewport-stage[data-card='c6d2'] .c6-drop-quote {
+  display: block;
+  position: absolute;
+  inset-inline-start: -0.04em;
+  inset-block-start: 0.14em;
+  font-size: clamp(2.65rem, 3.85cqi, 3.6rem);
+}
+
+.viewport-stage[data-card='c6d2'] .c6-inline-open-quote,
+.viewport-stage[data-card='c6d2'] .c6-inline-close-quote {
+  display: none;
+}
+
+.viewport-stage[data-card='c6d2'] .c6-verse {
+  font-style: italic;
+  font-size: clamp(0.96rem, 1.24cqi, 1.15rem);
+  line-height: 1.44;
+}
+
+.viewport-stage[data-card='c6d2'] .c6-cite-row {
+  align-self: flex-end;
+  margin-block-start: 0.68rem;
+}
+
+.viewport-stage[data-card='c6d2'] .c6-note-group {
+  inline-size: 100%;
+}
+
+.viewport-stage[data-card='c6d2'] .c6-note {
+  font-size: clamp(0.8125rem, 0.95cqi, 0.875rem);
+  line-height: 1.56;
+}
+
+.viewport-stage[data-card='c6d2'] .c6-footer-row {
+  justify-content: space-between;
+  margin-block-start: 0.82rem;
+}
+
+.viewport-stage[data-card='c6d2'] .c6-footer-sep {
+  display: none;
+}
+
+.viewport-stage[data-card='c6d2'] .c6-replay-link {
+  color: #fcfaf4;
+}
+
+/* ----------------------------------------------------------------------------
+   D3 (?card=c6d3) & D4 (?card=c6d4) — Editorial Figma 62:522 Spreads
+   Reuses D2's Zero-Scrim Low-Horizon / High-Starlit-Sky Layout with Libre Caslon Text
+   italic headline (st ligature disabled), upright Playfair Display 500
+   3-line verse, dashless flush-right citation, symmetric golden rules:
+   - D3 pairs with Satisfy script gold signature
+   - D4 pairs with D2's Playfair Display italic ivory signature
+   ---------------------------------------------------------------------------- */
+.viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-spread {
+  align-items: flex-start;
+}
+
+.viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-sheet {
+  --em-cream: #feecd3;
+  --em-tan: #d2ae82;
+  margin-inline-start: clamp(44px, 4.8cqi, 70px);
+  margin-block-start: clamp(48px, 6.4cqb, 62px);
+  inline-size: clamp(304px, 32cqi, 456px);
+  gap: clamp(0.9rem, 1.8cqb, 1.25rem);
+}
+
+.viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-top-group,
+.viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-note-group {
+  inline-size: 100%;
+}
+
+.viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-headline {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.22rem, 0.55cqb, 0.36rem);
+  font-family: var(--font-caslon);
+  font-style: italic;
+  font-weight: 400;
+  font-variant-ligatures: no-common-ligatures no-discretionary-ligatures;
+  font-feature-settings: 'liga' 0, 'dlig' 0;
+  font-size: clamp(2.25rem, 3.45cqi, 3.1rem);
+  line-height: 1.0;
+  letter-spacing: -0.01875em;
+  color: #fcfaf4;
+}
+
+.viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-hl-line:first-child {
+  padding-inline-start: 0.11em;
+}
+
+.viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-rule {
+  display: block;
+  background-color: rgba(244, 216, 152, 0.52);
+}
+
+.viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-rule--upper {
+  margin-block: clamp(0.8rem, 1.55cqb, 1.12rem) clamp(0.76rem, 1.45cqb, 1.04rem);
+}
+
+.viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-rule--lower {
+  margin-block-start: clamp(0.76rem, 1.45cqb, 1.04rem);
+}
+
+.viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-quote-figure {
+  inline-size: 100%;
+  padding-inline-start: clamp(1.65rem, 2.3cqi, 2.15rem);
+}
+
+.viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-drop-quote {
+  display: block;
+  position: absolute;
+  inset-inline-start: -0.035em;
+  inset-block-start: 0.14em;
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(2.25rem, 3.15cqi, 2.95rem);
+  line-height: 0.72;
+  color: rgba(244, 216, 152, 0.72);
+}
+
+.viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-inline-open-quote,
+.viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-inline-close-quote {
+  display: none;
+}
+
+.viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-verse {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 500;
+  font-size: clamp(1.06rem, 1.42cqi, 1.3125rem);
+  line-height: 1.44;
+  letter-spacing: 0;
+  color: #fcfaf4;
+  text-wrap: pretty;
+}
+
+.viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-cite-row {
+  align-self: flex-end;
+  margin-block-start: clamp(0.55rem, 1.1cqb, 0.75rem);
+  gap: 0;
+}
+
+.viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-cite-rule {
+  display: none;
+}
+
+.viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-cite {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.6875rem;
+  line-height: 1.3;
+  letter-spacing: 0.21em;
+  text-transform: uppercase;
+  color: #f4d898;
+}
+
+.viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-note {
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: clamp(0.79rem, 0.95cqi, 0.875rem);
+  line-height: 1.54;
+  color: rgba(250, 246, 236, 0.92);
+  text-wrap: pretty;
+}
+
+.viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-footer-row {
+  justify-content: space-between;
+  align-items: center;
+  margin-block-start: clamp(0.65rem, 1.3cqb, 0.85rem);
+}
+
+.viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-footer-sep {
+  display: none;
+}
+
+.viewport-stage[data-card='c6d3'] .c6-signature {
+  font-family: var(--font-script);
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(1.12rem, 1.5cqi, 1.375rem);
+  line-height: 1.25;
+  color: #f4d898;
+}
+
+.viewport-stage[data-card='c6d3'] .c6-endmark-wrap {
+  inline-size: 16px;
+  block-size: 17px;
+  margin-inline-start: 8px;
+  color: inherit;
+  opacity: 0.94;
+}
+
+.viewport-stage[data-card='c6d4'] .c6-signature {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(0.8125rem, 1.02cqi, 0.9375rem);
+  line-height: 1.35;
+  color: #fcfaf4;
+}
+
+.viewport-stage[data-card='c6d4'] .c6-endmark-wrap {
+  color: inherit;
+  opacity: 0.94;
+}
+
+.viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-replay-link {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #f4d898;
+}
+
+.viewport-stage[data-card='c6d4'] .c6-replay-link {
+  color: #fcfaf4;
+}
+
+/* ----------------------------------------------------------------------------
+   D5 (?card=c6d5 · Default) — Single-Line Starlit Note Spread (Zero CSS Scrim)
+   Single-line Libre Caslon Text italic headline (st ligature disabled) · short
+   golden rule with equalized cap/alphabetic optical spacing · warm Six Seeds
+   note + matching Mulish gold signature & monochrome leaf endmark
+   ---------------------------------------------------------------------------- */
+.viewport-stage[data-card='c6d5'] .c6-spread {
+  align-items: flex-start;
+}
+
+.viewport-stage[data-card='c6d5'] .c6-sheet {
+  --em-cream: #feecd3;
+  --em-tan: #d2ae82;
+  --c6d5-msg-size: clamp(0.875rem, 1.08cqi, 1.0rem);
+  --c6d5-rule-gap: clamp(14px, 1.8cqb, 18px);
+  margin-inline-start: clamp(44px, 4.8cqi, 70px);
+  margin-block-start: clamp(48px, 6.4cqb, 62px);
+  inline-size: clamp(304px, 32cqi, 456px);
+  gap: 0;
+}
+
+.viewport-stage[data-card='c6d5'] .c6-top-group,
+.viewport-stage[data-card='c6d5'] .c6-note-group {
+  inline-size: 100%;
+}
+
+.viewport-stage[data-card='c6d5'] .c6-headline {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  column-gap: 0.28em;
+  white-space: nowrap;
+  font-family: var(--font-caslon);
+  font-style: italic;
+  font-weight: 400;
+  font-variant-ligatures: no-common-ligatures no-discretionary-ligatures;
+  font-feature-settings: 'liga' 0, 'dlig' 0;
+  font-size: clamp(1.85rem, 2.75cqi, 2.55rem);
+  line-height: 1.0;
+  letter-spacing: -0.01875em;
+  color: #fcfaf4;
+  text-box: trim-both cap alphabetic;
+}
+
+.viewport-stage[data-card='c6d5'] .c6-hl-line {
+  text-box: trim-both cap alphabetic;
+}
+
+.viewport-stage[data-card='c6d5'] .c6-quote-figure,
+.viewport-stage[data-card='c6d5'] .c6-rule--lower {
+  display: none;
+}
+
+.viewport-stage[data-card='c6d5'] .c6-rule--upper {
+  display: block;
+  inline-size: 2.5rem;
+  margin-block: var(--c6d5-rule-gap);
+  margin-inline: 0 auto;
+  background-color: rgba(244, 216, 152, 0.52);
+}
+
+.viewport-stage[data-card='c6d5'] .c6-note {
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: var(--c6d5-msg-size);
+  line-height: 1.54;
+  color: rgba(250, 246, 236, 0.90);
+  text-box: trim-both cap alphabetic;
+  text-wrap: pretty;
+}
+
+.viewport-stage[data-card='c6d5'] .c6-footer-row {
+  justify-content: space-between;
+  align-items: center;
+  margin-block-start: clamp(1rem, 2.0cqb, 1.35rem);
+}
+
+.viewport-stage[data-card='c6d5'] .c6-footer-sep {
+  display: none;
+}
+
+.viewport-stage[data-card='c6d5'] .c6-signature {
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-weight: 400;
+  font-size: var(--c6d5-msg-size);
+  line-height: 1.4;
+  color: #f4d898;
+}
+
+.viewport-stage[data-card='c6d5'] .c6-endmark-wrap {
+  color: inherit;
+  opacity: 0.94;
+}
+
+.viewport-stage[data-card='c6d5'] .c6-replay-link {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #f4d898;
+}
+
+/* ----------------------------------------------------------------------------
+   C6c — Contained Block · Cotton-Rag Watercolor Bookplate
+   Tactile #f7f4ec cotton-rag plate + real paper-tooth + double letterpress hairline
+   ---------------------------------------------------------------------------- */
+.viewport-stage[data-card='c6c'] .c6-sheet {
+  --c6-ink: #1a2a24;
+  --c6-ink-muted: #433a30;
+  --c6-accent: #7e603d;
+  --c6-rule: rgba(126, 96, 61, 0.34);
+  margin-inline-start: clamp(38px, 4.0cqi, 58px);
+  inline-size: clamp(324px, 34cqi, 488px);
+  padding-block: clamp(1.75rem, 3.4cqb, 2.65rem) clamp(1.6rem, 3.0cqb, 2.35rem);
+  padding-inline: clamp(1.5rem, 2.5cqi, 2.35rem);
+  border-radius: 2px;
+  border: 1px solid rgba(126, 96, 61, 0.44);
+  background-color: #f7f4ec;
+  box-shadow: 0 4px 16px rgba(32, 50, 74, 0.12);
+  gap: clamp(1.15rem, 2.0cqb, 1.55rem);
+  overflow: hidden;
+}
+
+.viewport-stage[data-card='c6c'] .c6-sheet::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('../assets/layers/paper-tooth.webp');
+  background-size: 320px 320px;
+  background-repeat: repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.36;
+  pointer-events: none;
+}
+
+.viewport-stage[data-card='c6c'] .c6-sheet::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(180, 146, 108, 0.36);
+  pointer-events: none;
+}
+
+.viewport-stage[data-card='c6c'] .c6-top-group,
+.viewport-stage[data-card='c6c'] .c6-note-group {
+  position: relative;
+  z-index: 1;
+  inline-size: 100%;
+}
+
+.viewport-stage[data-card='c6c'] .c6-headline {
+  font-size: clamp(2.15rem, 3.4cqi, 3.15rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.viewport-stage[data-card='c6c'] .c6-rule--upper {
+  display: block;
+  inline-size: 2.8rem;
+  margin-block: clamp(1.0rem, 1.8cqb, 1.35rem) clamp(0.95rem, 1.7cqb, 1.3rem);
+  background-color: rgba(126, 96, 61, 0.48);
+}
+
+.viewport-stage[data-card='c6c'] .c6-rule--lower {
+  display: block;
+  margin-block-start: clamp(1.05rem, 1.9cqb, 1.45rem);
+  background-color: rgba(126, 96, 61, 0.22);
+}
+
+.viewport-stage[data-card='c6c'] .c6-verse {
+  font-size: clamp(0.9rem, 1.14cqi, 1.05rem);
+  line-height: 1.48;
+  color: #21322a;
+}
+
+.viewport-stage[data-card='c6c'] .c6-cite-rule {
+  inline-size: 1.25rem;
+}
+
+.viewport-stage[data-card='c6c'] .c6-note {
+  font-size: clamp(0.79rem, 0.92cqi, 0.855rem);
+  line-height: 1.6;
+}
+
+.viewport-stage[data-card='c6c'] .c6-endmark-wrap {
+  color: var(--leaf-dark);
+}
+
+.viewport-stage[data-card='c6c'] .c6-footer-row {
+  justify-content: space-between;
+  margin-block-start: 0.9rem;
+}
+
+.viewport-stage[data-card='c6c'] .c6-footer-sep {
+  display: none;
+}
+
+.viewport-stage[data-card='c6c'] .c6-replay-link {
+  color: #1a2a24;
+}
+
+/* ----------------------------------------------------------------------------
+   C6d — Contained Block · Translucent Vellum Margin Sheet (French-Fold Editorial)
+   Full-height inset left vellum sheet flush inside C4/C5 outer hairline frame
+   ---------------------------------------------------------------------------- */
+.viewport-stage[data-card='c6d'] .c6-spread {
+  align-items: stretch;
+}
+
+.viewport-stage[data-card='c6d'] .c6-sheet {
+  --em-cream: #feecd3;
+  --em-tan: #d2ae82;
+  margin-inline-start: 22px;
+  margin-block: 22px;
+  inline-size: clamp(336px, 36.8cqi, 526px);
+  padding-block: clamp(2.1rem, 4.8cqb, 3.5rem) clamp(1.75rem, 4.0cqb, 2.75rem);
+  padding-inline: clamp(1.75rem, 3.2cqi, 3.1rem) clamp(1.65rem, 2.9cqi, 2.85rem);
+  justify-content: center;
+  gap: clamp(2.1rem, 4.2cqb, 3.25rem);
+  background: var(--c6-vellum-bg);
+  border-inline-end: 1px solid var(--c6-vellum-border);
+}
+
+.viewport-stage[data-card='c6d'] .c6-sheet::after {
+  content: '';
+  position: absolute;
+  inset-block: 10px;
+  inset-inline-end: 7px;
+  inline-size: 1px;
+  background-color: var(--c6-vellum-inner);
+  pointer-events: none;
+}
+
+.viewport-stage[data-card='c6d'] .c6-top-group,
+.viewport-stage[data-card='c6d'] .c6-note-group {
+  inline-size: 100%;
+}
+
+.viewport-stage[data-card='c6d'] .c6-headline {
+  font-size: clamp(2.4rem, 3.95cqi, 3.65rem);
+  line-height: 0.99;
+  letter-spacing: -0.02em;
+}
+
+.viewport-stage[data-card='c6d'] .c6-rule--upper {
+  display: block;
+  inline-size: 3.2rem;
+  margin-block: clamp(1.25rem, 2.3cqb, 1.75rem) clamp(1.15rem, 2.1cqb, 1.6rem);
+}
+
+.viewport-stage[data-card='c6d'] .c6-quote-figure {
+  inline-size: 100%;
+}
+
+.viewport-stage[data-card='c6d'] .c6-verse {
+  font-size: clamp(0.95rem, 1.24cqi, 1.125rem);
+  line-height: 1.5;
+}
+
+.viewport-stage[data-card='c6d'] .c6-note-group {
+  padding-block-start: clamp(1.05rem, 1.9cqb, 1.45rem);
+  border-block-start: 1px solid var(--c6-vellum-inner);
+}
+
+.viewport-stage[data-card='c6d'] .c6-note {
+  font-size: clamp(0.8125rem, 0.96cqi, 0.875rem);
+  line-height: 1.62;
+}
+
+.viewport-stage[data-card='c6d'] .c6-footer-row {
+  justify-content: space-between;
+  margin-block-start: 0.9rem;
+}
+
+.viewport-stage[data-card='c6d'] .c6-footer-sep {
+  display: none;
+}
+
+/* Narrow Desktop (720x900, 900x750 & 1024x768) C6 proportion tightening (guaranteed >= 60px gap to Star & Hero Tree!) */
+@container stage (max-inline-size: 1120px) and (aspect-ratio >= 0.78) {
+  .viewport-stage[data-card='c6d1'] .c6-sheet {
+    margin-inline-start: clamp(36px, 4.2cqi, 48px);
+    inline-size: clamp(288px, 34.5cqi, 352px);
+    gap: 1.1rem;
+  }
+
+  .viewport-stage[data-card='c6d2'] .c6-sheet {
+    margin-inline-start: clamp(36px, 4.2cqi, 48px);
+    margin-block-start: clamp(44px, 6.8cqb, 62px);
+    inline-size: clamp(296px, 35.5cqi, 362px);
+    gap: 1.0rem;
+  }
+
+  .viewport-stage[data-card='c6d2'] .c6-rule--upper {
+    margin-block: 0.78rem 0.74rem;
+  }
+
+  .viewport-stage[data-card='c6d2'] .c6-rule--lower {
+    margin-block-start: 0.74rem;
+  }
+
+  .viewport-stage[data-card='c6c'] .c6-sheet {
+    margin-inline-start: clamp(42px, 4.6cqi, 52px);
+    inline-size: clamp(296px, 35.2cqi, 362px);
+    padding-block: 1.45rem 1.35rem;
+    padding-inline: 1.4rem;
+    gap: 0.95rem;
+  }
+
+  .viewport-stage[data-card='c6d'] .c6-sheet {
+    inline-size: clamp(322px, 38.8cqi, 396px);
+    padding-block: 1.65rem 1.4rem;
+    padding-inline: 1.55rem 1.5rem;
+    gap: 1.8rem;
+  }
+
+  .viewport-stage[data-card^='c6'] .c6-headline {
+    font-size: clamp(2.05rem, 3.4cqi, 2.75rem);
+  }
+
+  .viewport-stage[data-card='c6d2'] .c6-headline {
+    font-size: clamp(2.15rem, 3.5cqi, 2.85rem);
+  }
+
+  .viewport-stage[data-card^='c6'] .c6-verse {
+    font-size: clamp(0.875rem, 1.2cqi, 0.98rem);
+    line-height: 1.44;
+  }
+
+  .viewport-stage[data-card^='c6'] .c6-note {
+    font-size: clamp(0.75rem, 1.05cqi, 0.8125rem);
+    line-height: 1.54;
+  }
+
+  .viewport-stage[data-card^='c6'] .c6-signature {
+    font-size: 0.78rem;
+  }
+
+  /* D3 & D4 Narrow Desktop (1024x768 & 900x750): compact D2 sky footprint + Figma 62:522 typographic treatment */
+  .viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-sheet {
+    margin-inline-start: clamp(36px, 4.2cqi, 48px);
+    margin-block-start: clamp(36px, 5.2cqb, 48px);
+    inline-size: clamp(296px, 35.5cqi, 362px);
+    gap: 0.85rem;
+  }
+
+  .viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-headline {
+    gap: 0.22rem;
+    font-size: clamp(2.0rem, 3.35cqi, 2.4rem);
+  }
+
+  .viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-rule--upper {
+    margin-block: 0.68rem 0.64rem;
+  }
+
+  .viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-rule--lower {
+    margin-block-start: 0.64rem;
+  }
+
+  .viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-quote-figure {
+    padding-inline-start: clamp(1.45rem, 2.35cqi, 1.75rem);
+  }
+
+  .viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-drop-quote {
+    font-size: clamp(2.05rem, 3.2cqi, 2.45rem);
+  }
+
+  .viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-verse {
+    font-size: clamp(0.91rem, 1.36cqi, 1.06rem);
+    line-height: 1.4;
+  }
+
+  .viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-cite-row {
+    margin-block-start: 0.52rem;
+  }
+
+  .viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-note {
+    font-size: clamp(0.75rem, 1.05cqi, 0.8125rem);
+    line-height: 1.52;
+  }
+
+  .viewport-stage[data-card='c6d3'] .c6-signature {
+    font-size: clamp(1.06rem, 1.65cqi, 1.22rem);
+    line-height: 1.24;
+  }
+
+  .viewport-stage[data-card='c6d3'] .c6-endmark-wrap {
+    inline-size: 14px;
+    block-size: 15px;
+    margin-inline-start: 7px;
+  }
+
+  .viewport-stage[data-card='c6d4'] .c6-signature {
+    font-size: 0.78rem;
+  }
+
+  /* D5 Narrow Desktop (1024x768 & 900x750): single-line headline + matched Mulish note & signature */
+  .viewport-stage[data-card='c6d5'] .c6-sheet {
+    --c6d5-msg-size: clamp(0.84rem, 1.15cqi, 0.9375rem);
+    --c6d5-rule-gap: 14px;
+    margin-inline-start: clamp(36px, 4.2cqi, 48px);
+    margin-block-start: clamp(40px, 5.6cqb, 52px);
+    inline-size: clamp(296px, 35.5cqi, 362px);
+    gap: 0;
+  }
+
+  .viewport-stage[data-card='c6d5'] .c6-headline {
+    font-size: clamp(1.85rem, 2.9cqi, 2.3rem);
+  }
+
+  .viewport-stage[data-card='c6d5'] .c6-note {
+    font-size: var(--c6d5-msg-size);
+    line-height: 1.52;
+  }
+
+  .viewport-stage[data-card='c6d5'] .c6-signature {
+    font-size: var(--c6d5-msg-size);
+  }
+}
+
+/* Tall Narrow Spreads (aspect ∈ [0.78, 1.05), e.g. 720x900, 780x900, 830x900):
+   keep >= 28px breathing margin between left editorial column and hero tree / Star without touching >= 1.05 spreads */
+@container stage (aspect-ratio >= 0.78) and (aspect-ratio < 1.05) {
+  .viewport-stage[data-card='c6d1'] .c6-sheet {
+    margin-inline-start: clamp(32px, 4.4cqi, 44px);
+    inline-size: clamp(256px, 36.2cqi, 336px);
+  }
+
+  .viewport-stage[data-card='c6d2'] .c6-sheet,
+  .viewport-stage:is([data-card='c6d3'], [data-card='c6d4'], [data-card='c6d5']) .c6-sheet {
+    margin-inline-start: clamp(32px, 4.4cqi, 44px);
+    inline-size: clamp(262px, 36.8cqi, 342px);
+  }
+
+  .viewport-stage[data-card='c6d5'] .c6-sheet {
+    --c6d5-msg-size: clamp(0.8rem, 1.12cqi, 0.9rem);
+    --c6d5-rule-gap: 14px;
+    gap: 0;
+  }
+
+  .viewport-stage[data-card='c6c'] .c6-sheet {
+    margin-inline-start: clamp(32px, 4.4cqi, 44px);
+    inline-size: clamp(262px, 36.8cqi, 342px);
+    padding-inline: clamp(1.1rem, 1.8cqi, 1.4rem);
+  }
+
+  .viewport-stage[data-card='c6d'] .c6-sheet {
+    margin-inline-start: 22px;
+    inline-size: clamp(270px, 37.8cqi, 354px);
+    padding-inline: clamp(1.15rem, 1.9cqi, 1.55rem);
+  }
+
+  .viewport-stage[data-card^='c6'] .c6-headline {
+    font-size: clamp(1.92rem, 3.3cqi, 2.55rem);
+  }
+
+  .viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-headline {
+    font-size: clamp(1.88rem, 3.2cqi, 2.35rem);
+  }
+
+  .viewport-stage[data-card='c6d5'] .c6-headline {
+    font-size: clamp(1.7rem, 2.95cqi, 2.2rem);
+  }
+
+  .viewport-stage[data-card^='c6'] .c6-verse {
+    font-size: clamp(0.84rem, 1.24cqi, 0.98rem);
+  }
+
+  .viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-verse {
+    font-size: clamp(0.86rem, 1.28cqi, 1.02rem);
+  }
+
+  .viewport-stage[data-card^='c6'] .c6-note {
+    font-size: clamp(0.72rem, 1.02cqi, 0.8rem);
+  }
+
+  .viewport-stage[data-card='c6d5'] .c6-note {
+    font-size: var(--c6d5-msg-size);
+  }
+
+  .viewport-stage[data-card^='c6'] .c6-signature {
+    font-size: clamp(0.72rem, 1.0cqi, 0.78rem);
+  }
+
+  .viewport-stage[data-card='c6d3'] .c6-signature {
+    font-size: clamp(0.98rem, 1.5cqi, 1.18rem);
+  }
+
+  .viewport-stage[data-card='c6d5'] .c6-signature {
+    font-size: var(--c6d5-msg-size);
+  }
+
+  .viewport-stage[data-card^='c6'] .c6-footer-row {
+    gap: 0.45rem;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   Portrait / Mobile Responsive Rules (aspect < 0.78, e.g. 390x844) across C2 · C4 · C5 · C6
+   ---------------------------------------------------------------------------- */
+@container stage (aspect-ratio < 0.78) {
+  .c2-mat-layer {
+    --mat-top: 14px;
+    --mat-side: 14px;
+    --mat-bottom: 176px;
+  }
+
+  .folio-frame-svg {
+    inset: 14px;
+    inline-size: calc(100% - 28px);
+    block-size: calc(100% - 28px);
+  }
+
+  /* C2 Mobile: centered heirloom folded-card footplate */
+  .viewport-stage[data-card='c2'] .greeting-overlay {
+    block-size: 176px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding-block: 14px 12px;
+    padding-inline: 18px;
+  }
+
+  .viewport-stage[data-card='c2'] .greeting-inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.28rem;
+  }
+
+  .viewport-stage[data-card='c2'] .greeting-title {
+    font-size: 1.75rem;
+  }
+
+  .viewport-stage[data-card='c2'] .greeting-rule {
+    display: none;
+  }
+
+  .viewport-stage[data-card='c2'] .greeting-wish {
+    font-size: 0.8125rem;
+    white-space: normal;
+  }
+
+  .viewport-stage[data-card='c2'] .card-colophon {
+    inline-size: 100%;
+    justify-content: space-between;
+    padding-block-start: 0.55rem;
+    border-block-start: 1px solid rgba(110, 86, 59, 0.18);
+  }
+
+  .viewport-stage[data-card='c2'] .colophon-sep {
+    display: none;
+  }
+
+  /* C4 Mobile: compact uppercase folio strip + centered bottom colophon */
+  .viewport-stage[data-card='c4'] .greeting-inner {
+    inset-block-start: max(36px, calc(env(safe-area-inset-top, 0px) + 30px));
+    max-inline-size: calc(100cqi - 3rem);
+  }
+
+  .viewport-stage[data-card='c4'] .greeting-title {
+    font-size: 1rem;
+    letter-spacing: 0.28em;
+    text-indent: 0.28em;
+  }
+
+  .viewport-stage[data-card='c4'] .colophon-prefix {
+    display: none;
+  }
+
+  .viewport-stage[data-card='c4'] .card-colophon {
+    inset-block-end: max(18px, calc(env(safe-area-inset-bottom, 0px) + 14px));
+    inset-inline-start: 50%;
+    transform: translate3d(-50%, 8px, 0);
+  }
+
+  /* C5 Mobile: centered classical sky axis (Header -> Romans 15:13 -> Citation) + bottom snow colophon */
+  .viewport-stage[data-card='c5'] .greeting-inner {
+    inset-block-start: max(32px, calc(env(safe-area-inset-top, 0px) + 24px));
+    max-inline-size: calc(100cqi - 3rem);
+  }
+
+  .viewport-stage[data-card='c5'] .greeting-title {
+    font-size: 0.875rem;
+    letter-spacing: 0.28em;
+    text-indent: 0.28em;
+    text-shadow: var(--c5-sky-shadow);
+  }
+
+  .viewport-stage[data-card='c5'] .c5-verse-block {
+    inset-block-start: max(86px, calc(env(safe-area-inset-top, 0px) + 78px));
+    inset-block-end: auto;
+    inset-inline: 28px;
+    inline-size: auto;
+    align-items: center;
+    text-align: center;
+  }
+
+  .viewport-stage[data-card='c5'] .c5-verse {
+    font-size: clamp(0.95rem, 4.36cqi, 1.0625rem);
+    line-height: 1.36;
+    color: var(--sky-ink);
+    text-wrap: balance;
+    text-shadow: var(--c5-sky-shadow);
+  }
+
+  .viewport-stage[data-card='c5'] .c5-opening-quote {
+    position: static;
+  }
+
+  .viewport-stage[data-card='c5'] .c5-cite-row {
+    margin-block-start: 12px;
+    justify-content: center;
+    gap: 9px;
+  }
+
+  .viewport-stage[data-card='c5'] .c5-cite-rule {
+    inline-size: 24px;
+    background-color: var(--c5-sky-rule);
+  }
+
+  .viewport-stage[data-card='c5'] .c5-cite {
+    font-size: 0.6875rem;
+    letter-spacing: 0.19em;
+    color: var(--c5-cite-sky);
+    text-shadow: var(--c5-sky-shadow);
+  }
+
+  .viewport-stage[data-card='c5'] .card-colophon {
+    inset-inline-start: 50%;
+    inset-block-end: max(28px, calc(env(safe-area-inset-bottom, 0px) + 20px));
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  .viewport-stage[data-card='c5'] .c5-colophon-note {
+    font-size: clamp(0.6875rem, 3.01cqi, 0.734375rem);
+  }
+
+  .viewport-stage[data-card='c5'] .c5-endmark-wrap {
+    margin-inline-start: 0.36em;
+  }
+
+  .viewport-stage[data-card='c5'] .colophon-sep {
+    margin-inline: 0.42em;
+    font-size: 0.75rem;
+  }
+
+  .viewport-stage[data-card='c5'] .replay-link {
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    min-inline-size: var(--target-size);
+    min-block-size: var(--target-size);
+  }
+
+  /* --------------------------------------------------------------------------
+     C6 Portrait / Mobile Adaptations (390x844):
+     Upper sky masthead + pull-quote strictly ABOVE Star & Tree Topper (y <= 245px);
+     Lower snowfield Six Seeds note + REPLAY strictly BELOW tree skirt (y >= 678px);
+     ZERO CSS scrims on D1/D2 — center hero Christmas tree stays 100% unobstructed!
+     -------------------------------------------------------------------------- */
+  .viewport-stage[data-card^='c6'] .c6-spread {
+    align-items: stretch;
+    justify-content: stretch;
+  }
+
+  .viewport-stage[data-card^='c6'] .c6-sheet {
+    margin: 14px;
+    inline-size: calc(100% - 28px);
+    block-size: calc(100% - 28px);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    justify-content: space-between;
+    gap: 0;
+    overflow: visible;
+  }
+
+  .viewport-stage[data-card='c6c'] .c6-sheet::before,
+  .viewport-stage[data-card='c6c'] .c6-sheet::after,
+  .viewport-stage[data-card='c6d'] .c6-sheet::after {
+    display: none;
+  }
+
+  .viewport-stage[data-card^='c6'] .c6-hl-line {
+    display: inline;
+  }
+
+  .viewport-stage[data-card^='c6'] .c6-hl-line + .c6-hl-line::before {
+    content: ' ';
+  }
+
+  .viewport-stage[data-card^='c6'] .c6-top-group {
+    padding-block: max(14px, env(safe-area-inset-top, 0px)) 0;
+    padding-inline: 16px;
+    color: var(--sky-ink);
+  }
+
+  .viewport-stage[data-card^='c6'] .c6-headline {
+    font-size: 1.68rem;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    color: var(--sky-ink);
+    text-shadow: var(--c5-sky-shadow);
+  }
+
+  .viewport-stage[data-card^='c6'] .c6-quote-figure {
+    margin-block-start: 10px;
+    inline-size: 100%;
+  }
+
+  .viewport-stage[data-card^='c6'] .c6-verse {
+    font-size: 0.855rem;
+    line-height: 1.36;
+    color: var(--sky-ink);
+    text-shadow: var(--c5-sky-shadow);
+  }
+
+  .viewport-stage[data-card^='c6'] .c6-cite-row {
+    margin-block-start: 7px;
+  }
+
+  .viewport-stage[data-card^='c6'] .c6-cite-rule {
+    inline-size: 18px;
+    background-color: var(--c5-sky-rule);
+  }
+
+  .viewport-stage[data-card^='c6'] .c6-cite {
+    font-size: 0.6875rem;
+    letter-spacing: 0.18em;
+    color: var(--c5-cite-sky);
+    text-shadow: var(--c5-sky-shadow);
+  }
+
+  .viewport-stage[data-card^='c6'] .c6-rule--lower {
+    display: none;
+  }
+
+  .viewport-stage[data-card^='c6'] .c6-note-group {
+    padding-block: 0 max(12px, calc(env(safe-area-inset-bottom, 0px) + 8px));
+    padding-inline: 16px;
+    color: var(--c5-snow-ink);
+  }
+
+  .viewport-stage[data-card^='c6'] .c6-note {
+    font-size: 0.75rem;
+    line-height: 1.38;
+    color: var(--c5-snow-ink);
+    max-inline-size: none;
+  }
+
+  .viewport-stage[data-card^='c6'] .c6-footer-row {
+    margin-block-start: 7px;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+
+  .viewport-stage[data-card^='c6'] .c6-signature {
+    font-size: 0.75rem;
+    color: var(--c5-snow-ink);
+  }
+
+  .viewport-stage[data-card^='c6'] .c6-endmark-wrap {
+    color: var(--c5-snow-ink);
+  }
+
+  .viewport-stage[data-card^='c6'] .c6-footer-sep {
+    display: none;
+  }
+
+  .viewport-stage[data-card^='c6'] .c6-replay-link {
+    font-size: 0.6875rem;
+    letter-spacing: 0.15em;
+    color: var(--c5-replay-ink);
+    margin-block: -12px;
+  }
+
+  /* D1 Mobile (?card=c6d1): Zero-Scrim Pale Watercolor Mist Cloud-Break -> Deep Botanical Ink */
+  .viewport-stage[data-card='c6d1'] .c6-top-group {
+    color: #15231b;
+  }
+
+  .viewport-stage[data-card='c6d1'] .c6-headline {
+    color: #15231b;
+    text-shadow: none;
+  }
+
+  .viewport-stage[data-card='c6d1'] .c6-quote-figure {
+    padding-inline-start: 12px;
+    border-inline-start: 1px solid rgba(117, 89, 57, 0.46);
+  }
+
+  .viewport-stage[data-card='c6d1'] .c6-verse {
+    color: #15231b;
+    text-shadow: none;
+  }
+
+  .viewport-stage[data-card='c6d1'] .c6-cite-rule {
+    background-color: rgba(117, 89, 57, 0.46);
+  }
+
+  .viewport-stage[data-card='c6d1'] .c6-cite {
+    color: #755939;
+    text-shadow: none;
+  }
+
+  .viewport-stage[data-card='c6d1'] .c6-note {
+    color: #24342c;
+  }
+
+  .viewport-stage[data-card='c6d1'] .c6-signature {
+    color: #3e5b38;
+  }
+
+  .viewport-stage[data-card='c6d1'] .c6-endmark-wrap {
+    color: #3e5b38;
+  }
+
+  .viewport-stage[data-card='c6d1'] .c6-replay-link {
+    color: #15231b;
+  }
+
+  /* D2 Mobile (?card=c6d2): Zero-Scrim Starlit Sky + Bright Snow with C6c's mobile text sizing & short centered <hr> */
+  .viewport-stage[data-card='c6d2'] .c6-top-group {
+    align-items: center;
+    text-align: center;
+  }
+
+  .viewport-stage[data-card='c6d2'] .c6-headline {
+    font-size: 1.68rem;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    font-weight: 400;
+    color: #fcfaf4;
+    text-shadow: none;
+  }
+
+  .viewport-stage[data-card='c6d2'] .c6-rule--upper {
+    inline-size: 2.5rem;
+    margin-block: 8px 9px;
+    background-color: var(--c5-sky-rule);
+  }
+
+  .viewport-stage[data-card='c6d2'] .c6-quote-figure {
+    padding-inline-start: 20px;
+    text-align: start;
+  }
+
+  .viewport-stage[data-card='c6d2'] .c6-drop-quote {
+    font-size: 2.05rem;
+    inset-block-start: 0.1em;
+    color: #f4d898;
+  }
+
+  .viewport-stage[data-card='c6d2'] .c6-verse {
+    font-size: 0.855rem;
+    line-height: 1.36;
+    color: #fcfaf4;
+    text-shadow: none;
+  }
+
+  .viewport-stage[data-card='c6d2'] .c6-cite {
+    color: #f4d898;
+    text-shadow: none;
+  }
+
+  .viewport-stage[data-card='c6d2'] .c6-note-group {
+    --em-cream: #eed2a4;
+    --em-tan: #806342;
+    inline-size: auto;
+    padding-block-start: 0;
+    margin-inline: 0;
+    padding-inline: 16px;
+    border-block-start: 0;
+  }
+
+  .viewport-stage[data-card='c6d2'] .c6-note,
+  .viewport-stage[data-card='c6d2'] .c6-signature,
+  .viewport-stage[data-card='c6d2'] .c6-endmark-wrap,
+  .viewport-stage[data-card='c6d2'] .c6-replay-link {
+    color: #192822;
+  }
+
+  /* On mobile portrait, keep .c6-sheet pass-through over center tree while top & note blocks remain selectable */
+  .viewport-stage[data-select-text='true'] .c6-sheet {
+    pointer-events: none;
+    cursor: default;
+  }
+
+  /* D3 & D4 Mobile: Split-Field Starlit Sky + Snow matching C6c's mobile text sizing & short centered <hr> */
+  .viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-top-group {
+    align-items: center;
+    text-align: center;
+  }
+
+  .viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-headline {
+    display: block;
+    font-family: var(--font-caslon);
+    font-style: italic;
+    font-weight: 400;
+    font-variant-ligatures: no-common-ligatures no-discretionary-ligatures;
+    font-feature-settings: 'liga' 0, 'dlig' 0;
+    font-size: 1.68rem;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    color: #fcfaf4;
+    text-shadow: none;
+  }
+
+  .viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-hl-line:first-child {
+    padding-inline-start: 0;
+  }
+
+  .viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-rule--upper {
+    inline-size: 2.5rem;
+    margin-block: 8px 9px;
+    background-color: var(--c5-sky-rule);
+  }
+
+  .viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-quote-figure {
+    padding-inline-start: 20px;
+    text-align: start;
+  }
+
+  .viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-drop-quote {
+    font-family: var(--font-ui);
+    font-style: normal;
+    font-weight: 400;
+    font-size: 2.05rem;
+    inset-block-start: 0.1em;
+    color: rgba(244, 216, 152, 0.72);
+  }
+
+  .viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-verse {
+    font-family: var(--font-display);
+    font-style: normal;
+    font-weight: 500;
+    font-size: 0.855rem;
+    line-height: 1.36;
+    letter-spacing: 0;
+    color: #fcfaf4;
+    text-shadow: none;
+  }
+
+  .viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-cite-row {
+    margin-block-start: 7px;
+  }
+
+  .viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-cite {
+    color: #f4d898;
+    text-shadow: none;
+  }
+
+  .viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-note-group {
+    --em-cream: #eed2a4;
+    --em-tan: #806342;
+    inline-size: auto;
+    padding-block-start: 0;
+    margin-inline: 0;
+    padding-inline: 16px;
+    border-block-start: 0;
+  }
+
+  .viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-note {
+    font-size: 0.75rem;
+    line-height: 1.38;
+    color: #192822;
+  }
+
+  .viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-footer-row {
+    margin-block-start: 7px;
+  }
+
+  .viewport-stage[data-card='c6d3'] .c6-signature {
+    font-family: var(--font-script);
+    font-style: normal;
+    font-weight: 400;
+    font-size: 1.02rem;
+    line-height: 1.24;
+    color: #3d2d19;
+  }
+
+  .viewport-stage[data-card='c6d3'] .c6-endmark-wrap {
+    inline-size: 13px;
+    block-size: 14px;
+    margin-inline-start: 6px;
+    color: inherit;
+  }
+
+  .viewport-stage[data-card='c6d4'] .c6-signature {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 0.75rem;
+    line-height: 1.35;
+    color: #192822;
+  }
+
+  .viewport-stage[data-card='c6d4'] .c6-endmark-wrap {
+    color: inherit;
+  }
+
+  .viewport-stage:is([data-card='c6d3'], [data-card='c6d4']) .c6-replay-link {
+    color: #192822;
+  }
+
+  /* D5 Mobile (?card=c6d5): Single-line headline + short centered <hr> + centered sky note & gold signature; dark REPLAY pinned over bottom-right snow */
+  .viewport-stage[data-card='c6d5'] .c6-sheet {
+    --c6d5-msg-size: 0.855rem;
+    --c6d5-rule-gap: 12px;
+    justify-content: flex-start;
+    gap: 0;
+  }
+
+  .viewport-stage[data-card='c6d5'] .c6-top-group {
+    align-items: center;
+    text-align: center;
+    padding-block-end: 0;
+  }
+
+  .viewport-stage[data-card='c6d5'] .c6-headline {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    column-gap: 0.28em;
+    white-space: nowrap;
+    font-family: var(--font-caslon);
+    font-style: italic;
+    font-weight: 400;
+    font-variant-ligatures: no-common-ligatures no-discretionary-ligatures;
+    font-feature-settings: 'liga' 0, 'dlig' 0;
+    font-size: 1.68rem;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    color: #fcfaf4;
+    text-shadow: none;
+    text-box: trim-both cap alphabetic;
+  }
+
+  .viewport-stage[data-card='c6d5'] .c6-hl-line {
+    display: block;
+    text-box: trim-both cap alphabetic;
+  }
+
+  .viewport-stage[data-card='c6d5'] .c6-hl-line + .c6-hl-line::before {
+    content: none;
+  }
+
+  .viewport-stage[data-card='c6d5'] .c6-rule--upper {
+    inline-size: 2.5rem;
+    margin-block: var(--c6d5-rule-gap);
+    margin-inline: auto;
+    background-color: var(--c5-sky-rule);
+  }
+
+  .viewport-stage[data-card='c6d5'] .c6-note-group {
+    --em-cream: #feecd3;
+    --em-tan: #d2ae82;
+    position: relative;
+    flex: 1 1 auto;
+    min-block-size: 0;
+    inline-size: 100%;
+    padding-block: 0;
+    padding-inline: 16px;
+    margin-inline: 0;
+    border-block-start: 0;
+    align-items: center;
+    text-align: center;
+  }
+
+  .viewport-stage[data-card='c6d5'] .c6-note {
+    font-size: var(--c6d5-msg-size);
+    line-height: 1.42;
+    color: rgba(250, 246, 236, 0.94);
+    max-inline-size: 440px;
+    text-align: center;
+    text-box: trim-both cap alphabetic;
+  }
+
+  .viewport-stage[data-card='c6d5'] .c6-footer-row {
+    justify-content: center;
+    margin-block-start: 11px;
+    max-inline-size: 440px;
+  }
+
+  .viewport-stage[data-card='c6d5'] .c6-signature {
+    font-family: var(--font-ui);
+    font-style: normal;
+    font-weight: 400;
+    font-size: var(--c6d5-msg-size);
+    line-height: 1.35;
+    color: #f4d898;
+    justify-content: center;
+  }
+
+  .viewport-stage[data-card='c6d5'] .c6-endmark-wrap {
+    color: inherit;
+  }
+
+  .viewport-stage[data-card='c6d5'] .c6-replay-link {
+    position: absolute;
+    inset-inline-end: 16px;
+    inset-block-end: max(12px, calc(env(safe-area-inset-bottom, 0px) + 8px));
+    inline-size: max-content;
+    margin-block: 0;
+    color: #192822;
+  }
+
+  .viewport-stage[data-select-text='true'][data-card='c6d5'] .c6-note-group {
+    pointer-events: none;
+    cursor: default;
+  }
+
+  /* C6c Mobile: Sky display + tactile Cotton-Rag Watercolor Bookplate seated cleanly on lower snowfield */
+  .viewport-stage[data-card='c6c'] .c6-top-group {
+    align-items: center;
+    text-align: center;
+  }
+
+  .viewport-stage[data-card='c6c'] .c6-rule--upper {
+    inline-size: 2.5rem;
+    margin-block: 8px 9px;
+    background-color: var(--c5-sky-rule);
+  }
+
+  .viewport-stage[data-card='c6c'] .c6-quote-figure {
+    align-items: center;
+  }
+
+  .viewport-stage[data-card='c6c'] .c6-note-group {
+    inline-size: auto;
+    position: relative;
+    margin: 0 8px 8px;
+    padding: 11px 14px 9px;
+    border-radius: 2px;
+    border: 1px solid rgba(126, 96, 61, 0.44);
+    background-color: #f7f4ec;
+    box-shadow: 0 3px 12px rgba(32, 50, 74, 0.10);
+    color: #1a2a24;
+    overflow: hidden;
+  }
+
+  .viewport-stage[data-card='c6c'] .c6-note-group::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('../assets/layers/paper-tooth.webp');
+    background-size: 260px 260px;
+    background-repeat: repeat;
+    mix-blend-mode: multiply;
+    opacity: 0.34;
+    pointer-events: none;
+  }
+
+  .viewport-stage[data-card='c6c'] .c6-note-group::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(180, 146, 108, 0.34);
+    pointer-events: none;
+  }
+
+  .viewport-stage[data-card='c6c'] .c6-note,
+  .viewport-stage[data-card='c6c'] .c6-footer-row {
+    position: relative;
+    z-index: 1;
+  }
+
+  .viewport-stage[data-card='c6c'] .c6-note {
+    color: #3d342b;
+  }
+
+  .viewport-stage[data-card='c6c'] .c6-signature,
+  .viewport-stage[data-card='c6c'] .c6-replay-link {
+    color: #1a2a24;
+  }
+
+  .viewport-stage[data-card='c6c'] .c6-endmark-wrap {
+    color: var(--leaf-dark);
+  }
+
+  /* C6d Mobile: Authentic inset Translucent Twilight Vellum (top) + Frost-Vellum (bottom) inside outer folio frame */
+  .viewport-stage[data-card='c6d'] .c6-top-group {
+    inline-size: auto;
+    position: relative;
+    margin: 8px 8px 0;
+    padding: 13px 15px 11px;
+    background: rgba(19, 32, 50, 0.58);
+    border: 1px solid rgba(244, 223, 180, 0.28);
+    overflow: hidden;
+  }
+
+  .viewport-stage[data-card='c6d'] .c6-top-group::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('../assets/layers/paper-tooth.webp');
+    background-size: 240px 240px;
+    background-repeat: repeat;
+    mix-blend-mode: multiply;
+    opacity: 0.14;
+    pointer-events: none;
+  }
+
+  .viewport-stage[data-card='c6d'] .c6-top-group > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .viewport-stage[data-card='c6d'] .c6-rule--upper {
+    margin-block: 7px 8px;
+  }
+
+  .viewport-stage[data-card='c6d'] .c6-note-group {
+    --em-cream: #eed2a4;
+    --em-tan: #806342;
+    inline-size: auto;
+    position: relative;
+    margin: 0 8px 8px;
+    padding: 11px 15px 10px;
+    background: rgba(247, 245, 238, 0.76);
+    border: 1px solid rgba(128, 99, 66, 0.30);
+    color: #1a2a24;
+    overflow: hidden;
+  }
+
+  .viewport-stage[data-card='c6d'] .c6-note-group::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('../assets/layers/paper-tooth.webp');
+    background-size: 240px 240px;
+    background-repeat: repeat;
+    mix-blend-mode: multiply;
+    opacity: 0.16;
+    pointer-events: none;
+  }
+
+  .viewport-stage[data-card='c6d'] .c6-note-group > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .viewport-stage[data-card='c6d'] .c6-note {
+    color: #2f2922;
+  }
+
+  .viewport-stage[data-card='c6d'] .c6-signature,
+  .viewport-stage[data-card='c6d'] .c6-replay-link {
+    color: #1a2a24;
+  }
+
+  .viewport-stage[data-card='c6d'] .c6-endmark-wrap {
+    color: var(--leaf-dark);
+  }
+}
+
+/* Wide Portrait Half-Screen / Tablet (aspect < 0.78 & width >= 500px, e.g. 580x900, 650x900, 700x900):
+   keep centered header & footer at a poised editorial measure while leaving 390x844 100% untouched */
+@container stage (aspect-ratio < 0.78) and (min-inline-size: 500px) {
+  .viewport-stage[data-card^='c6'] .c6-top-group,
+  .viewport-stage[data-card^='c6'] .c6-note-group {
+    inline-size: min(100%, 460px);
+    margin-inline: auto;
+  }
+
+  .viewport-stage[data-card='c6c'] .c6-note-group,
+  .viewport-stage[data-card='c6d'] .c6-top-group,
+  .viewport-stage[data-card='c6d'] .c6-note-group {
+    inline-size: min(calc(100% - 16px), 460px);
+    margin-inline: auto;
+  }
+
+  /* Keep D5's bottom-right REPLAY pinned flush to the right folio corner while note/signature remain centered at <= 440px */
+  .viewport-stage[data-card='c6d5'] .c6-note-group {
+    inline-size: 100%;
+    margin-inline: 0;
+  }
+}
+
+/* ============================================================================
+   Unified 3D Woodland Studio (strictly hidden in production; ?debug=1 or Shift+D)
+   Paper-native warm card stock, hairline border
+   ============================================================================ */
+.studio-corner {
+  position: absolute;
+  inset-block-end: max(18px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+  inset-inline-end: max(18px, calc(env(safe-area-inset-right, 0px) + 12px));
+  z-index: 8;
+  max-inline-size: calc(100% - 2rem);
+}
+
+.studio-corner[hidden] {
+  display: none;
+}
+
+.studio-panel {
+  inline-size: min(23rem, calc(100cqi - 2rem));
+  max-block-size: calc(100dvh - 36px);
+  overflow: hidden;
+  border: 1px solid rgba(128, 99, 66, 0.34);
+  border-radius: 0.875rem;
+  background-color: var(--surface-paper-strong);
+  color: var(--ink-primary);
+  display: flex;
+  flex-direction: column;
+}
+
+.studio-header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-block: 0.56rem 0.48rem;
+  padding-inline: 0.85rem;
+  border-block-end: 1px solid rgba(139, 123, 102, 0.22);
+  background-color: var(--surface-paper-strong);
+}
+
+.studio-body {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 123, 102, 0.38) transparent;
+  padding-block: 0.2rem 0.32rem;
+  padding-inline: 0.85rem 0.68rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.studio-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.studio-body::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background-color: rgba(139, 123, 102, 0.34);
+}
+
+.studio-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studio-group {
+  border-block-end: 1px solid rgba(139, 123, 102, 0.18);
+}
+
+.studio-group:last-child {
+  border-block-end: 0;
+}
+
+.studio-group-summary {
+  min-block-size: 30px;
+  padding-block: 0.16rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.studio-group-summary::-webkit-details-marker {
+  display: none;
+}
+
+.studio-group-summary:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+
+.studio-group-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  min-inline-size: 0;
+}
+
+.studio-chevron {
+  inline-size: 0.82rem;
+  block-size: 0.82rem;
+  color: var(--tan-aa);
+  flex: none;
+  transition: transform 150ms ease;
+}
+
+.studio-group[open] > .studio-group-summary .studio-chevron {
+  transform: rotate(90deg);
+}
+
+.studio-group-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  color: var(--tan-aa);
+}
+
+.studio-group-summary:hover .studio-group-label {
+  color: var(--ink-deep);
+}
+
+.studio-group-hint {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(110, 86, 59, 0.66);
+  white-space: nowrap;
+}
+
+.studio-group-hint[hidden] {
+  display: none;
+}
+
+.studio-mod-dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 999px;
+  background-color: var(--leaf-dark);
+  opacity: 0;
+  transform: scale(0.6);
+  flex: none;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.studio-group[data-modified='true'] > .studio-group-summary .studio-mod-dot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.studio-group-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  padding-block: 0.1rem 0.44rem;
+}
+
+.studio-title {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--leaf-dark);
+}
+
+.studio-header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.studio-scroll-pct {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ink-deep);
+}
+
+.studio-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 26px;
+  block-size: 26px;
+  padding: 0;
+  border: 1px solid rgba(139, 123, 102, 0.28);
+  border-radius: 999px;
+  background-color: var(--paper-master);
+  color: var(--ink-primary);
+  cursor: pointer;
+}
+
+.studio-close-btn svg {
+  inline-size: 0.82rem;
+  block-size: 0.82rem;
+}
+
+.studio-close-btn:hover {
+  border-color: var(--surface-border-strong);
+  color: var(--ink-deep);
+}
+
+.studio-close-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.studio-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.studio-procedural-group[hidden],
+.studio-footstep-group[hidden],
+.studio-slider-grid[hidden],
+.studio-slider-row[hidden] {
+  display: none;
+}
+
+.studio-footstep-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  padding: 0.42rem 0.52rem;
+  border-radius: 0.55rem;
+  background-color: rgba(139, 123, 102, 0.08);
+  border: 1px solid rgba(139, 123, 102, 0.18);
+}
+
+.studio-procedural-group {
+  padding-block-start: 0.42rem;
+  border-block-start: 1px solid rgba(139, 123, 102, 0.18);
+}
+
+.studio-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+}
+
+.studio-bar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+}
+
+.studio-bar-stack {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.28rem;
+}
+
+.studio-field-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tan-aa);
+}
+
+.studio-segmented {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.2rem;
+  padding: 0.14rem;
+  border: 1px solid rgba(139, 123, 102, 0.28);
+  border-radius: 999px;
+  background-color: var(--paper-master);
+}
+
+.studio-segmented-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.16rem;
+}
+
+.studio-segmented-3 .studio-seg-btn {
+  padding-inline: 0.46rem;
+  font-size: 0.68rem;
+}
+
+.studio-segmented-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.16rem;
+  border-radius: 10px;
+}
+
+.studio-segmented-2 .studio-seg-btn {
+  border-radius: 7px;
+  padding-inline: 0.4rem;
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.studio-segmented-6 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.16rem;
+  border-radius: 10px;
+}
+
+.studio-segmented-6 .studio-seg-btn {
+  border-radius: 7px;
+  padding-inline: 0.34rem;
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.studio-seg-btn {
+  min-block-size: 26px;
+  padding-block: 0.16rem;
+  padding-inline: 0.66rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.studio-seg-btn:hover {
+  color: var(--ink-deep);
+}
+
+.studio-seg-btn.is-active {
+  background-color: rgba(181, 210, 173, 0.46);
+  border-color: var(--leaf-dark);
+  color: var(--ink-deep);
+}
+
+.studio-seg-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.studio-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.studio-step-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  min-block-size: 27px;
+  padding-block: 0.18rem;
+  padding-inline: 0.5rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 999px;
+  background-color: var(--paper-master);
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.studio-step-btn svg {
+  inline-size: 0.78rem;
+  block-size: 0.78rem;
+}
+
+.studio-step-btn:hover {
+  border-color: var(--surface-border-strong);
+  color: var(--ink-deep);
+}
+
+.studio-step-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.studio-seed-value {
+  min-inline-size: 3.3rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ink-deep);
+}
+
+.studio-presets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.24rem;
+}
+
+.studio-preset-chip {
+  min-block-size: 25px;
+  padding-block: 0.14rem;
+  padding-inline: 0.28rem;
+  border: 1px solid rgba(139, 123, 102, 0.3);
+  border-radius: 7px;
+  background-color: var(--paper-master);
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+  font-size: 0.64rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.studio-preset-chip:hover {
+  border-color: var(--surface-border-strong);
+  color: var(--ink-deep);
+}
+
+.studio-preset-chip.is-active {
+  background-color: rgba(181, 210, 173, 0.42);
+  border-color: var(--leaf-dark);
+  color: var(--ink-deep);
+}
+
+.studio-preset-chip:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.studio-sliders {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.34rem 0.5rem;
+}
+
+.studio-slider-grid > :nth-child(odd):last-child {
+  grid-column: 1 / -1;
+}
+
+.studio-subhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-block-start: 0.16rem;
+}
+
+.studio-reset-btn {
+  min-block-size: 24px;
+  padding-block: 0.14rem;
+  padding-inline: 0.54rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 999px;
+  background-color: var(--paper-master);
+  color: var(--tan-aa);
+  font-family: var(--font-ui);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.studio-reset-btn:hover {
+  border-color: var(--surface-border-strong);
+  color: var(--ink-deep);
+}
+
+.studio-reset-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.studio-slider-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.38rem 0.68rem;
+}
+
+.studio-mini-label {
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  color: var(--ink-primary);
+}
+
+.studio-slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.studio-slider-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.studio-color-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.studio-color-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.studio-color-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+}
+
+.studio-color-hex {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+  color: var(--ink-deep);
+}
+
+.studio-color-input {
+  inline-size: 1.7rem;
+  block-size: 1.28rem;
+  padding: 1px;
+  border: 1px solid rgba(139, 123, 102, 0.36);
+  border-radius: 0.32rem;
+  background-color: var(--paper-master);
+  cursor: pointer;
+}
+
+.studio-color-input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.studio-color-input::-webkit-color-swatch {
+  border: none;
+  border-radius: 0.22rem;
+}
+
+.studio-color-input:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.studio-slider-val {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ink-deep);
+}
+
+.studio-range {
+  inline-size: 100%;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--leaf-dark);
+}
+
+.studio-range:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.studio-footer {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.36rem;
+  padding-block: 0.48rem 0.56rem;
+  padding-inline: 0.85rem;
+  border-block-start: 1px solid rgba(139, 123, 102, 0.22);
+  background-color: var(--surface-paper-strong);
+}
+
+.studio-footer-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.32rem;
+  min-block-size: 30px;
+  padding-block: 0.24rem;
+  padding-inline: 0.44rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  background-color: var(--paper-master);
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.studio-footer-btn:hover {
+  border-color: var(--surface-border-strong);
+  color: var(--ink-deep);
+}
+
+.studio-footer-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.studio-wire-btn {
+  border-color: rgba(79, 113, 71, 0.44);
+  color: var(--leaf-dark);
+}
+
+.studio-wire-btn svg {
+  inline-size: 0.86rem;
+  block-size: 0.86rem;
+  flex: none;
+}
+
+.studio-wire-btn.is-active {
+  background-color: var(--leaf-dark);
+  border-color: var(--leaf-dark);
+  color: var(--paper-warm);
+}
+
+.studio-telemetry {
+  margin: 0;
+  padding-block-start: 0.44rem;
+  border-block-start: 1px solid rgba(139, 123, 102, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.studio-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.45rem;
+  font-size: 0.7rem;
+}
+
+.studio-row dt {
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tan-aa);
+  flex: none;
+}
+
+.studio-row dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.655rem;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-primary);
+  text-align: end;
+  white-space: nowrap;
+}
+
+/* ============================================================================
+   Reduced Motion: immediately resolved 100% settled clearing (static, no replay)
+   ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-spacer {
+    block-size: 100svh;
+  }
+
+  .walk-cue {
+    display: none;
+  }
+
+  .walk-cue-chevron {
+    animation: none;
+  }
+
+  .greeting-title,
+  .greeting-rule,
+  .greeting-wish,
+  .c5-verse,
+  .c5-cite-row,
+  .brand-lockup,
+  .c6-sheet,
+  .c6-headline,
+  .c6-rule,
+  .c6-quote-figure,
+  .c6-note-group {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .card-colophon {
+    opacity: 1 !important;
+  }
+
+  .colophon-sep,
+  .c6-footer-sep,
+  .replay-link {
+    display: none;
+  }
+}

@@ -1,0 +1,4582 @@
+{
+  "starUv": {
+    "u": 0.4594,
+    "v": 0.0912
+  },
+  "treeTrunkU": 0.4597,
+  "treeTrimmedWidthPx": 896,
+  "treeTrimmedHeightPx": 1115,
+  "fairyLights": [
+    {
+      "u": 0.3761,
+      "v": 0.2475,
+      "size": 0.135,
+      "wave": 2,
+      "colorIdx": 0
+    },
+    {
+      "u": 0.4275,
+      "v": 0.2628,
+      "size": 0.135,
+      "wave": 3,
+      "colorIdx": 1
+    },
+    {
+      "u": 0.4654,
+      "v": 0.2753,
+      "size": 0.135,
+      "wave": 1,
+      "colorIdx": 2
+    },
+    {
+      "u": 0.5212,
+      "v": 0.2413,
+      "size": 0.135,
+      "wave": 3,
+      "colorIdx": 0
+    },
+    {
+      "u": 0.3571,
+      "v": 0.4206,
+      "size": 0.148,
+      "wave": 3,
+      "colorIdx": 2
+    },
+    {
+      "u": 0.4174,
+      "v": 0.4395,
+      "size": 0.148,
+      "wave": 2,
+      "colorIdx": 0
+    },
+    {
+      "u": 0.5446,
+      "v": 0.478,
+      "size": 0.148,
+      "wave": 1,
+      "colorIdx": 2
+    },
+    {
+      "u": 0.5703,
+      "v": 0.4269,
+      "size": 0.148,
+      "wave": 2,
+      "colorIdx": 3
+    },
+    {
+      "u": 0.2891,
+      "v": 0.6,
+      "size": 0.156,
+      "wave": 2,
+      "colorIdx": 0
+    },
+    {
+      "u": 0.3661,
+      "v": 0.609,
+      "size": 0.156,
+      "wave": 1,
+      "colorIdx": 2
+    },
+    {
+      "u": 0.4196,
+      "v": 0.6242,
+      "size": 0.156,
+      "wave": 2,
+      "colorIdx": 3
+    },
+    {
+      "u": 0.4732,
+      "v": 0.6242,
+      "size": 0.156,
+      "wave": 3,
+      "colorIdx": 0
+    },
+    {
+      "u": 0.5201,
+      "v": 0.6251,
+      "size": 0.156,
+      "wave": 1,
+      "colorIdx": 1
+    },
+    {
+      "u": 0.5748,
+      "v": 0.583,
+      "size": 0.156,
+      "wave": 2,
+      "colorIdx": 2
+    },
+    {
+      "u": 0.6261,
+      "v": 0.6009,
+      "size": 0.156,
+      "wave": 3,
+      "colorIdx": 3
+    },
+    {
+      "u": 0.6864,
+      "v": 0.6027,
+      "size": 0.156,
+      "wave": 1,
+      "colorIdx": 0
+    },
+    {
+      "u": 0.1853,
+      "v": 0.7731,
+      "size": 0.156,
+      "wave": 1,
+      "colorIdx": 2
+    },
+    {
+      "u": 0.25,
+      "v": 0.7865,
+      "size": 0.156,
+      "wave": 2,
+      "colorIdx": 3
+    },
+    {
+      "u": 0.3114,
+      "v": 0.7955,
+      "size": 0.156,
+      "wave": 3,
+      "colorIdx": 0
+    },
+    {
+      "u": 0.3783,
+      "v": 0.8108,
+      "size": 0.156,
+      "wave": 1,
+      "colorIdx": 1
+    },
+    {
+      "u": 0.4431,
+      "v": 0.8215,
+      "size": 0.156,
+      "wave": 2,
+      "colorIdx": 2
+    },
+    {
+      "u": 0.5078,
+      "v": 0.8206,
+      "size": 0.156,
+      "wave": 3,
+      "colorIdx": 3
+    },
+    {
+      "u": 0.5636,
+      "v": 0.8063,
+      "size": 0.156,
+      "wave": 1,
+      "colorIdx": 0
+    },
+    {
+      "u": 0.6362,
+      "v": 0.8143,
+      "size": 0.156,
+      "wave": 2,
+      "colorIdx": 1
+    },
+    {
+      "u": 0.6975,
+      "v": 0.8072,
+      "size": 0.156,
+      "wave": 3,
+      "colorIdx": 2
+    },
+    {
+      "u": 0.7377,
+      "v": 0.7973,
+      "size": 0.156,
+      "wave": 1,
+      "colorIdx": 3
+    }
+  ],
+  "fairyLightsFull": [
+    {
+      "u": 0.4241,
+      "v": 0.2054,
+      "size": 0.132,
+      "wave": 2,
+      "colorIdx": 0
+    },
+    {
+      "u": 0.4487,
+      "v": 0.2215,
+      "size": 0.132,
+      "wave": 3,
+      "colorIdx": 1
+    },
+    {
+      "u": 0.4788,
+      "v": 0.2233,
+      "size": 0.132,
+      "wave": 1,
+      "colorIdx": 2
+    },
+    {
+      "u": 0.5212,
+      "v": 0.2305,
+      "size": 0.132,
+      "wave": 2,
+      "colorIdx": 3
+    },
+    {
+      "u": 0.3605,
+      "v": 0.3202,
+      "size": 0.144,
+      "wave": 3,
+      "colorIdx": 3
+    },
+    {
+      "u": 0.3996,
+      "v": 0.3283,
+      "size": 0.144,
+      "wave": 1,
+      "colorIdx": 0
+    },
+    {
+      "u": 0.4308,
+      "v": 0.3408,
+      "size": 0.144,
+      "wave": 2,
+      "colorIdx": 1
+    },
+    {
+      "u": 0.4676,
+      "v": 0.3444,
+      "size": 0.144,
+      "wave": 3,
+      "colorIdx": 2
+    },
+    {
+      "u": 0.5022,
+      "v": 0.3453,
+      "size": 0.144,
+      "wave": 1,
+      "colorIdx": 3
+    },
+    {
+      "u": 0.5379,
+      "v": 0.3408,
+      "size": 0.144,
+      "wave": 2,
+      "colorIdx": 0
+    },
+    {
+      "u": 0.3147,
+      "v": 0.4206,
+      "size": 0.154,
+      "wave": 1,
+      "colorIdx": 2
+    },
+    {
+      "u": 0.3493,
+      "v": 0.4709,
+      "size": 0.154,
+      "wave": 2,
+      "colorIdx": 3
+    },
+    {
+      "u": 0.3783,
+      "v": 0.4556,
+      "size": 0.154,
+      "wave": 3,
+      "colorIdx": 0
+    },
+    {
+      "u": 0.4252,
+      "v": 0.487,
+      "size": 0.154,
+      "wave": 1,
+      "colorIdx": 1
+    },
+    {
+      "u": 0.4788,
+      "v": 0.478,
+      "size": 0.154,
+      "wave": 2,
+      "colorIdx": 2
+    },
+    {
+      "u": 0.5067,
+      "v": 0.5031,
+      "size": 0.154,
+      "wave": 3,
+      "colorIdx": 3
+    },
+    {
+      "u": 0.5525,
+      "v": 0.4879,
+      "size": 0.154,
+      "wave": 1,
+      "colorIdx": 0
+    },
+    {
+      "u": 0.5949,
+      "v": 0.4816,
+      "size": 0.154,
+      "wave": 2,
+      "colorIdx": 1
+    },
+    {
+      "u": 0.6362,
+      "v": 0.4709,
+      "size": 0.154,
+      "wave": 3,
+      "colorIdx": 2
+    },
+    {
+      "u": 0.2511,
+      "v": 0.5955,
+      "size": 0.162,
+      "wave": 2,
+      "colorIdx": 1
+    },
+    {
+      "u": 0.2969,
+      "v": 0.6314,
+      "size": 0.162,
+      "wave": 3,
+      "colorIdx": 2
+    },
+    {
+      "u": 0.3304,
+      "v": 0.6314,
+      "size": 0.162,
+      "wave": 1,
+      "colorIdx": 3
+    },
+    {
+      "u": 0.3917,
+      "v": 0.6368,
+      "size": 0.162,
+      "wave": 2,
+      "colorIdx": 0
+    },
+    {
+      "u": 0.4241,
+      "v": 0.6368,
+      "size": 0.162,
+      "wave": 3,
+      "colorIdx": 1
+    },
+    {
+      "u": 0.4665,
+      "v": 0.652,
+      "size": 0.162,
+      "wave": 1,
+      "colorIdx": 2
+    },
+    {
+      "u": 0.5179,
+      "v": 0.6574,
+      "size": 0.162,
+      "wave": 2,
+      "colorIdx": 3
+    },
+    {
+      "u": 0.5647,
+      "v": 0.6556,
+      "size": 0.162,
+      "wave": 3,
+      "colorIdx": 0
+    },
+    {
+      "u": 0.6116,
+      "v": 0.6502,
+      "size": 0.162,
+      "wave": 1,
+      "colorIdx": 1
+    },
+    {
+      "u": 0.6585,
+      "v": 0.6547,
+      "size": 0.162,
+      "wave": 2,
+      "colorIdx": 2
+    },
+    {
+      "u": 0.7065,
+      "v": 0.6305,
+      "size": 0.162,
+      "wave": 3,
+      "colorIdx": 3
+    },
+    {
+      "u": 0.1752,
+      "v": 0.7812,
+      "size": 0.162,
+      "wave": 3,
+      "colorIdx": 0
+    },
+    {
+      "u": 0.2266,
+      "v": 0.7928,
+      "size": 0.162,
+      "wave": 1,
+      "colorIdx": 1
+    },
+    {
+      "u": 0.2645,
+      "v": 0.7973,
+      "size": 0.162,
+      "wave": 2,
+      "colorIdx": 2
+    },
+    {
+      "u": 0.3348,
+      "v": 0.7982,
+      "size": 0.162,
+      "wave": 3,
+      "colorIdx": 3
+    },
+    {
+      "u": 0.375,
+      "v": 0.8188,
+      "size": 0.162,
+      "wave": 1,
+      "colorIdx": 0
+    },
+    {
+      "u": 0.4252,
+      "v": 0.8287,
+      "size": 0.162,
+      "wave": 2,
+      "colorIdx": 1
+    },
+    {
+      "u": 0.4754,
+      "v": 0.8323,
+      "size": 0.162,
+      "wave": 3,
+      "colorIdx": 2
+    },
+    {
+      "u": 0.5257,
+      "v": 0.8332,
+      "size": 0.162,
+      "wave": 1,
+      "colorIdx": 3
+    },
+    {
+      "u": 0.577,
+      "v": 0.8314,
+      "size": 0.162,
+      "wave": 2,
+      "colorIdx": 0
+    },
+    {
+      "u": 0.6272,
+      "v": 0.8278,
+      "size": 0.162,
+      "wave": 3,
+      "colorIdx": 1
+    },
+    {
+      "u": 0.6786,
+      "v": 0.8224,
+      "size": 0.162,
+      "wave": 1,
+      "colorIdx": 2
+    },
+    {
+      "u": 0.7288,
+      "v": 0.8152,
+      "size": 0.162,
+      "wave": 2,
+      "colorIdx": 3
+    },
+    {
+      "u": 0.7746,
+      "v": 0.8117,
+      "size": 0.162,
+      "wave": 3,
+      "colorIdx": 0
+    }
+  ],
+  "ornamentsExcluded": 27,
+  "treeOrnaments": [
+    {
+      "id": "ornament-01",
+      "slug": "top-star",
+      "kind": "top_star",
+      "hasString": false,
+      "placement": "exterior",
+      "bbox": {
+        "x": 366,
+        "y": 52,
+        "w": 91,
+        "h": 86
+      },
+      "anchorCanvas": {
+        "x": 411.5,
+        "y": 118.0
+      },
+      "anchorLocal": {
+        "x": 45.5,
+        "y": 66.0
+      },
+      "atlasUv": [
+        0.015625,
+        0.755208,
+        0.193359,
+        0.979167
+      ]
+    },
+    {
+      "id": "ornament-02",
+      "slug": "upper-left-copper",
+      "kind": "hanging_bauble",
+      "hasString": true,
+      "placement": "exterior",
+      "bbox": {
+        "x": 326,
+        "y": 296,
+        "w": 38,
+        "h": 48
+      },
+      "anchorCanvas": {
+        "x": 345.7,
+        "y": 301.0
+      },
+      "anchorLocal": {
+        "x": 19.7,
+        "y": 5.0
+      },
+      "atlasUv": [
+        0.208984,
+        0.854167,
+        0.283203,
+        0.979167
+      ]
+    },
+    {
+      "id": "ornament-03",
+      "slug": "upper-right-pale-gold",
+      "kind": "hanging_bauble",
+      "hasString": true,
+      "placement": "exterior",
+      "bbox": {
+        "x": 467,
+        "y": 284,
+        "w": 41,
+        "h": 49
+      },
+      "anchorCanvas": {
+        "x": 485.5,
+        "y": 292.0
+      },
+      "anchorLocal": {
+        "x": 18.5,
+        "y": 8.0
+      },
+      "atlasUv": [
+        0.298828,
+        0.851562,
+        0.378906,
+        0.979167
+      ]
+    },
+    {
+      "id": "ornament-04",
+      "slug": "upper-left-coral",
+      "kind": "hanging_bauble",
+      "hasString": true,
+      "placement": "exterior",
+      "bbox": {
+        "x": 275,
+        "y": 368,
+        "w": 49,
+        "h": 63
+      },
+      "anchorCanvas": {
+        "x": 299.3,
+        "y": 374.0
+      },
+      "anchorLocal": {
+        "x": 24.3,
+        "y": 6.0
+      },
+      "atlasUv": [
+        0.394531,
+        0.815104,
+        0.490234,
+        0.979167
+      ]
+    },
+    {
+      "id": "ornament-05",
+      "slug": "upper-right-coral",
+      "kind": "hanging_bauble",
+      "hasString": true,
+      "placement": "exterior",
+      "bbox": {
+        "x": 506,
+        "y": 343,
+        "w": 46,
+        "h": 67
+      },
+      "anchorCanvas": {
+        "x": 526.8,
+        "y": 349.0
+      },
+      "anchorLocal": {
+        "x": 20.8,
+        "y": 6.0
+      },
+      "atlasUv": [
+        0.505859,
+        0.804688,
+        0.595703,
+        0.979167
+      ]
+    },
+    {
+      "id": "ornament-06",
+      "slug": "upper-center-medallion",
+      "kind": "hanging_bauble",
+      "hasString": true,
+      "placement": "interior",
+      "bbox": {
+        "x": 342,
+        "y": 389,
+        "w": 62,
+        "h": 81
+      },
+      "anchorCanvas": {
+        "x": 374.9,
+        "y": 395.0
+      },
+      "anchorLocal": {
+        "x": 32.9,
+        "y": 6.0
+      },
+      "atlasUv": [
+        0.611328,
+        0.768229,
+        0.732422,
+        0.979167
+      ]
+    },
+    {
+      "id": "ornament-07",
+      "slug": "mid-upper-left-striped-gold",
+      "kind": "hanging_bauble",
+      "hasString": true,
+      "placement": "exterior",
+      "bbox": {
+        "x": 237,
+        "y": 452,
+        "w": 49,
+        "h": 86
+      },
+      "anchorCanvas": {
+        "x": 262.7,
+        "y": 457.0
+      },
+      "anchorLocal": {
+        "x": 25.7,
+        "y": 5.0
+      },
+      "atlasUv": [
+        0.748047,
+        0.755208,
+        0.84375,
+        0.979167
+      ]
+    },
+    {
+      "id": "ornament-08",
+      "slug": "mid-center-orange-gold",
+      "kind": "hanging_bauble",
+      "hasString": true,
+      "placement": "interior",
+      "bbox": {
+        "x": 432,
+        "y": 455,
+        "w": 53,
+        "h": 67
+      },
+      "anchorCanvas": {
+        "x": 457.1,
+        "y": 459.0
+      },
+      "anchorLocal": {
+        "x": 25.1,
+        "y": 4.0
+      },
+      "atlasUv": [
+        0.859375,
+        0.804688,
+        0.962891,
+        0.979167
+      ]
+    },
+    {
+      "id": "ornament-09",
+      "slug": "mid-upper-right-floral-gold",
+      "kind": "hanging_bauble",
+      "hasString": true,
+      "placement": "exterior",
+      "bbox": {
+        "x": 561,
+        "y": 433,
+        "w": 51,
+        "h": 84
+      },
+      "anchorCanvas": {
+        "x": 584.3,
+        "y": 437.0
+      },
+      "anchorLocal": {
+        "x": 23.3,
+        "y": 4.0
+      },
+      "atlasUv": [
+        0.015625,
+        0.515625,
+        0.115234,
+        0.734375
+      ]
+    },
+    {
+      "id": "ornament-10",
+      "slug": "mid-left-bronze",
+      "kind": "hanging_bauble",
+      "hasString": true,
+      "placement": "exterior",
+      "bbox": {
+        "x": 256,
+        "y": 573,
+        "w": 54,
+        "h": 81
+      },
+      "anchorCanvas": {
+        "x": 284.7,
+        "y": 577.0
+      },
+      "anchorLocal": {
+        "x": 28.7,
+        "y": 4.0
+      },
+      "atlasUv": [
+        0.130859,
+        0.523438,
+        0.236328,
+        0.734375
+      ]
+    },
+    {
+      "id": "ornament-11",
+      "slug": "mid-center-chevron-bow",
+      "kind": "hanging_lantern",
+      "hasString": true,
+      "placement": "interior",
+      "bbox": {
+        "x": 359,
+        "y": 572,
+        "w": 51,
+        "h": 105
+      },
+      "anchorCanvas": {
+        "x": 384.8,
+        "y": 576.0
+      },
+      "anchorLocal": {
+        "x": 25.8,
+        "y": 4.0
+      },
+      "atlasUv": [
+        0.251953,
+        0.460938,
+        0.351562,
+        0.734375
+      ]
+    },
+    {
+      "id": "ornament-12",
+      "slug": "mid-right-scalloped",
+      "kind": "hanging_bauble",
+      "hasString": true,
+      "placement": "exterior",
+      "bbox": {
+        "x": 553,
+        "y": 543,
+        "w": 64,
+        "h": 79
+      },
+      "anchorCanvas": {
+        "x": 582.7,
+        "y": 548.0
+      },
+      "anchorLocal": {
+        "x": 29.7,
+        "y": 5.0
+      },
+      "atlasUv": [
+        0.367188,
+        0.528646,
+        0.492188,
+        0.734375
+      ]
+    },
+    {
+      "id": "ornament-13",
+      "slug": "lower-mid-far-left-oval-gold",
+      "kind": "hanging_bauble",
+      "hasString": true,
+      "placement": "exterior",
+      "bbox": {
+        "x": 180,
+        "y": 661,
+        "w": 50,
+        "h": 93
+      },
+      "anchorCanvas": {
+        "x": 206.5,
+        "y": 667.0
+      },
+      "anchorLocal": {
+        "x": 26.5,
+        "y": 6.0
+      },
+      "atlasUv": [
+        0.507812,
+        0.492188,
+        0.605469,
+        0.734375
+      ]
+    },
+    {
+      "id": "ornament-14",
+      "slug": "lower-mid-center-coral",
+      "kind": "hanging_bauble",
+      "hasString": true,
+      "placement": "interior",
+      "bbox": {
+        "x": 490,
+        "y": 671,
+        "w": 52,
+        "h": 59
+      },
+      "anchorCanvas": {
+        "x": 515.3,
+        "y": 676.0
+      },
+      "anchorLocal": {
+        "x": 25.3,
+        "y": 5.0
+      },
+      "atlasUv": [
+        0.621094,
+        0.580729,
+        0.722656,
+        0.734375
+      ]
+    },
+    {
+      "id": "ornament-15",
+      "slug": "lower-mid-right-gold",
+      "kind": "hanging_bauble",
+      "hasString": true,
+      "placement": "exterior",
+      "bbox": {
+        "x": 561,
+        "y": 684,
+        "w": 51,
+        "h": 69
+      },
+      "anchorCanvas": {
+        "x": 584.3,
+        "y": 689.0
+      },
+      "anchorLocal": {
+        "x": 23.3,
+        "y": 5.0
+      },
+      "atlasUv": [
+        0.738281,
+        0.554688,
+        0.837891,
+        0.734375
+      ]
+    },
+    {
+      "id": "ornament-16",
+      "slug": "lower-mid-far-right-striped",
+      "kind": "hanging_bauble",
+      "hasString": true,
+      "placement": "exterior",
+      "bbox": {
+        "x": 652,
+        "y": 673,
+        "w": 58,
+        "h": 78
+      },
+      "anchorCanvas": {
+        "x": 678.3,
+        "y": 678.0
+      },
+      "anchorLocal": {
+        "x": 26.3,
+        "y": 5.0
+      },
+      "atlasUv": [
+        0.853516,
+        0.53125,
+        0.966797,
+        0.734375
+      ]
+    },
+    {
+      "id": "ornament-17",
+      "slug": "lower-far-left-coral",
+      "kind": "hanging_bauble",
+      "hasString": true,
+      "placement": "exterior",
+      "bbox": {
+        "x": 137,
+        "y": 764,
+        "w": 49,
+        "h": 70
+      },
+      "anchorCanvas": {
+        "x": 163.1,
+        "y": 768.0
+      },
+      "anchorLocal": {
+        "x": 26.1,
+        "y": 4.0
+      },
+      "atlasUv": [
+        0.015625,
+        0.257812,
+        0.111328,
+        0.440104
+      ]
+    },
+    {
+      "id": "ornament-18",
+      "slug": "lower-left-coral",
+      "kind": "hanging_bauble",
+      "hasString": true,
+      "placement": "interior",
+      "bbox": {
+        "x": 247,
+        "y": 777,
+        "w": 56,
+        "h": 76
+      },
+      "anchorCanvas": {
+        "x": 273.1,
+        "y": 782.0
+      },
+      "anchorLocal": {
+        "x": 26.1,
+        "y": 5.0
+      },
+      "atlasUv": [
+        0.126953,
+        0.242188,
+        0.236328,
+        0.440104
+      ]
+    },
+    {
+      "id": "ornament-19",
+      "slug": "lower-center-ribbon-bow",
+      "kind": "hanging_bow",
+      "hasString": true,
+      "placement": "interior",
+      "bbox": {
+        "x": 343,
+        "y": 808,
+        "w": 70,
+        "h": 89
+      },
+      "anchorCanvas": {
+        "x": 376.1,
+        "y": 814.0
+      },
+      "anchorLocal": {
+        "x": 33.1,
+        "y": 6.0
+      },
+      "atlasUv": [
+        0.251953,
+        0.208333,
+        0.388672,
+        0.440104
+      ]
+    },
+    {
+      "id": "ornament-20",
+      "slug": "lower-center-pale-gold",
+      "kind": "tucked_bauble",
+      "hasString": false,
+      "placement": "interior",
+      "bbox": {
+        "x": 435,
+        "y": 786,
+        "w": 52,
+        "h": 53
+      },
+      "anchorCanvas": {
+        "x": 460.4,
+        "y": 791.0
+      },
+      "anchorLocal": {
+        "x": 25.4,
+        "y": 5.0
+      },
+      "atlasUv": [
+        0.404297,
+        0.302083,
+        0.505859,
+        0.440104
+      ]
+    },
+    {
+      "id": "ornament-21",
+      "slug": "lower-right-coral",
+      "kind": "tucked_bauble",
+      "hasString": false,
+      "placement": "interior",
+      "bbox": {
+        "x": 604,
+        "y": 819,
+        "w": 51,
+        "h": 51
+      },
+      "anchorCanvas": {
+        "x": 628.4,
+        "y": 824.0
+      },
+      "anchorLocal": {
+        "x": 24.4,
+        "y": 5.0
+      },
+      "atlasUv": [
+        0.521484,
+        0.307292,
+        0.621094,
+        0.440104
+      ]
+    },
+    {
+      "id": "ornament-22",
+      "slug": "lower-far-right-striped-tan",
+      "kind": "hanging_bauble",
+      "hasString": true,
+      "placement": "exterior",
+      "bbox": {
+        "x": 683,
+        "y": 828,
+        "w": 51,
+        "h": 69
+      },
+      "anchorCanvas": {
+        "x": 703.5,
+        "y": 832.0
+      },
+      "anchorLocal": {
+        "x": 20.5,
+        "y": 4.0
+      },
+      "atlasUv": [
+        0.636719,
+        0.260417,
+        0.736328,
+        0.440104
+      ]
+    },
+    {
+      "id": "ornament-23",
+      "slug": "bottom-left-pale-gold",
+      "kind": "tucked_bauble",
+      "hasString": false,
+      "placement": "interior",
+      "bbox": {
+        "x": 143,
+        "y": 893,
+        "w": 57,
+        "h": 60
+      },
+      "anchorCanvas": {
+        "x": 171.5,
+        "y": 898.0
+      },
+      "anchorLocal": {
+        "x": 28.5,
+        "y": 5.0
+      },
+      "atlasUv": [
+        0.751953,
+        0.283854,
+        0.863281,
+        0.440104
+      ]
+    },
+    {
+      "id": "ornament-24",
+      "slug": "bottom-left-crimson",
+      "kind": "tucked_bauble",
+      "hasString": false,
+      "placement": "interior",
+      "bbox": {
+        "x": 239,
+        "y": 932,
+        "w": 46,
+        "h": 50
+      },
+      "anchorCanvas": {
+        "x": 263.1,
+        "y": 936.0
+      },
+      "anchorLocal": {
+        "x": 24.1,
+        "y": 4.0
+      },
+      "atlasUv": [
+        0.878906,
+        0.309896,
+        0.96875,
+        0.440104
+      ]
+    },
+    {
+      "id": "ornament-25",
+      "slug": "bottom-center-wood-bead",
+      "kind": "tucked_bauble",
+      "hasString": false,
+      "placement": "interior",
+      "bbox": {
+        "x": 353,
+        "y": 967,
+        "w": 37,
+        "h": 40
+      },
+      "anchorCanvas": {
+        "x": 370.9,
+        "y": 971.0
+      },
+      "anchorLocal": {
+        "x": 17.9,
+        "y": 4.0
+      },
+      "atlasUv": [
+        0.015625,
+        0.083333,
+        0.087891,
+        0.1875
+      ]
+    },
+    {
+      "id": "ornament-26",
+      "slug": "bottom-center-right-coral",
+      "kind": "tucked_bauble",
+      "hasString": false,
+      "placement": "interior",
+      "bbox": {
+        "x": 502,
+        "y": 913,
+        "w": 55,
+        "h": 64
+      },
+      "anchorCanvas": {
+        "x": 528.4,
+        "y": 918.0
+      },
+      "anchorLocal": {
+        "x": 26.4,
+        "y": 5.0
+      },
+      "atlasUv": [
+        0.103516,
+        0.020833,
+        0.210938,
+        0.1875
+      ]
+    },
+    {
+      "id": "ornament-27",
+      "slug": "bottom-far-right-gold",
+      "kind": "tucked_bauble",
+      "hasString": false,
+      "placement": "exterior",
+      "bbox": {
+        "x": 721,
+        "y": 919,
+        "w": 50,
+        "h": 54
+      },
+      "anchorCanvas": {
+        "x": 743.9,
+        "y": 924.0
+      },
+      "anchorLocal": {
+        "x": 22.9,
+        "y": 5.0
+      },
+      "atlasUv": [
+        0.226562,
+        0.046875,
+        0.324219,
+        0.1875
+      ]
+    }
+  ],
+  "treeHullKinds": {
+    "alder-winter-buds-snowbase": "deciduous",
+    "birch-crooked-frosted-snowbase": "deciduous",
+    "birch-lean-pair-snowbase": "deciduous",
+    "birch-portal-heavy-snowbase": "deciduous",
+    "birch-trio-snowbase": "conifer",
+    "birch-triple-slender-snowbase": "deciduous",
+    "birch-weeping-tall-snowbase": "deciduous",
+    "deciduous-spreading-forks-snowbase": "deciduous",
+    "grove-blue-pines": "conifer",
+    "grove-blue-spruces": "conifer",
+    "grove-misty-mixed-a": "conifer",
+    "grove-misty-mixed-b": "conifer",
+    "grove-misty-spruces": "conifer",
+    "grove-sage-spruces": "conifer",
+    "pine-brown-tall-snowbase": "conifer",
+    "pine-frosted-slender-a-snowbase": "conifer",
+    "pine-frosted-slender-b-snowbase": "conifer",
+    "pine-sapling-slender-snowbase": "deciduous",
+    "portal-trunks-left-snowbase": "conifer",
+    "spruce-conical-snowbase": "conifer",
+    "spruce-dense-snowbase": "conifer",
+    "spruce-full-skirt-a-barebase": "conifer",
+    "spruce-full-skirt-b-barebase": "conifer",
+    "spruce-full-skirt-c-barebase": "conifer",
+    "spruce-sage-tall-snowbase": "conifer",
+    "spruce-wild-snowbase": "conifer"
+  },
+  "aspect": {
+    "horizon-forest": 5.06667,
+    "hero-christmas-tree": 0.80359,
+    "hero-star-topper": 1.05814,
+    "hero-ornaments-atlas": 1.33333,
+    "trail-ribbon-continuous": 0.25,
+    "mist-wisp": 2.0,
+    "snow-clumps-atlas": 1.0,
+    "footstep-splash-atlas": 1.0,
+    "trunk-shadows-atlas": 1.0,
+    "shrub-winterberry-perch": 1.14931,
+    "cardinal-cel-sheet": 3.81818,
+    "hero-tree-shadow": 4.30435,
+    "grove-sage-spruces": 0.59132,
+    "grove-blue-spruces": 0.58423,
+    "grove-misty-mixed-a": 1.44521,
+    "grove-misty-mixed-b": 1.47143,
+    "grove-misty-spruces": 0.83009,
+    "grove-blue-pines": 0.92614,
+    "portal-birch-canopy-right": 0.80534,
+    "portal-trunks-left-snowbase": 0.41703,
+    "birch-portal-heavy-snowbase": 0.39412,
+    "birch-lean-pair-snowbase": 0.50799,
+    "deciduous-spreading-forks-snowbase": 0.52469,
+    "alder-winter-buds-snowbase": 0.32577,
+    "birch-triple-slender-snowbase": 0.39753,
+    "birch-trio-snowbase": 0.71498,
+    "birch-weeping-tall-snowbase": 0.78065,
+    "birch-crooked-frosted-snowbase": 0.83094,
+    "spruce-conical-snowbase": 0.48589,
+    "spruce-dense-snowbase": 0.59483,
+    "pine-sapling-slender-snowbase": 0.56678,
+    "pine-brown-tall-snowbase": 0.39722,
+    "spruce-wild-snowbase": 0.63326,
+    "spruce-sage-tall-snowbase": 0.68844,
+    "bough-spruce-heavy-left": 0.95164,
+    "bough-spruce-heavy-right": 1.60366,
+    "bough-pine-frosted-right": 1.51034,
+    "spruce-full-skirt-a-barebase": 0.75764,
+    "spruce-full-skirt-b-barebase": 0.77506,
+    "spruce-full-skirt-c-barebase": 0.73043,
+    "pine-frosted-slender-a-snowbase": 0.49131,
+    "pine-frosted-slender-b-snowbase": 0.52593,
+    "shrub-evergreen-berries": 1.40225,
+    "sedge-meadow-tuft-a": 1.13514,
+    "sedge-meadow-tuft-b": 1.35878,
+    "twigs-winterberry-b": 1.47566,
+    "shrub-juniper-mound-a": 2.60422,
+    "shrub-juniper-mound-b": 2.61702,
+    "shrub-dwarf-pine-a": 1.57778,
+    "shrub-dwarf-pine-b": 1.68293,
+    "shrub-holly-berries-a": 2.17571,
+    "shrub-holly-berries-b": 2.34584,
+    "sedge-golden-wide-a": 1.49839,
+    "sedge-golden-wide-b": 1.44695,
+    "rocks-mossy-snow-a": 1.58851,
+    "rocks-mossy-snow-b": 1.71327,
+    "bramble-thicket-wide-a": 2.15,
+    "bramble-thicket-wide-b": 2.02948,
+    "snowdrift-pine-needles": 2.74545,
+    "snowdrift-trunk-saddle": 2.66071,
+    "log-fallen-birch-snow": 1.94315,
+    "snowdrift-windswept-sedge": 1.84856,
+    "snowdrift-mossy-roots": 2.22899,
+    "snowdrift-stones-twigs": 1.99744,
+    "sky-wash-day": 1.50147,
+    "sky-wash-field": 1.77778,
+    "paper-tooth": 1.0,
+    "snow-ground": 1.0
+  },
+  "nativeWidth": {
+    "horizon-forest": 3040,
+    "hero-christmas-tree": 896,
+    "hero-star-topper": 91,
+    "hero-ornaments-atlas": 512,
+    "trail-ribbon-continuous": 512,
+    "mist-wisp": 512,
+    "snow-clumps-atlas": 512,
+    "footstep-splash-atlas": 1024,
+    "trunk-shadows-atlas": 1024,
+    "shrub-winterberry-perch": 662,
+    "cardinal-cel-sheet": 840,
+    "hero-tree-shadow": 990,
+    "grove-sage-spruces": 654,
+    "grove-blue-spruces": 652,
+    "grove-misty-mixed-a": 422,
+    "grove-misty-mixed-b": 412,
+    "grove-misty-spruces": 640,
+    "grove-blue-pines": 627,
+    "portal-birch-canopy-right": 1237,
+    "portal-trunks-left-snowbase": 573,
+    "birch-portal-heavy-snowbase": 603,
+    "birch-lean-pair-snowbase": 763,
+    "deciduous-spreading-forks-snowbase": 765,
+    "alder-winter-buds-snowbase": 474,
+    "birch-triple-slender-snowbase": 580,
+    "birch-trio-snowbase": 1031,
+    "birch-weeping-tall-snowbase": 1146,
+    "birch-crooked-frosted-snowbase": 1214,
+    "spruce-conical-snowbase": 706,
+    "spruce-dense-snowbase": 875,
+    "pine-sapling-slender-snowbase": 819,
+    "pine-brown-tall-snowbase": 572,
+    "spruce-wild-snowbase": 910,
+    "spruce-sage-tall-snowbase": 1012,
+    "bough-spruce-heavy-left": 610,
+    "bough-spruce-heavy-right": 1052,
+    "bough-pine-frosted-right": 876,
+    "spruce-full-skirt-a-barebase": 347,
+    "spruce-full-skirt-b-barebase": 348,
+    "spruce-full-skirt-c-barebase": 336,
+    "pine-frosted-slender-a-snowbase": 707,
+    "pine-frosted-slender-b-snowbase": 781,
+    "shrub-evergreen-berries": 624,
+    "sedge-meadow-tuft-a": 294,
+    "sedge-meadow-tuft-b": 356,
+    "twigs-winterberry-b": 394,
+    "shrub-juniper-mound-a": 987,
+    "shrub-juniper-mound-b": 984,
+    "shrub-dwarf-pine-a": 639,
+    "shrub-dwarf-pine-b": 690,
+    "shrub-holly-berries-a": 842,
+    "shrub-holly-berries-b": 875,
+    "sedge-golden-wide-a": 932,
+    "sedge-golden-wide-b": 900,
+    "rocks-mossy-snow-a": 691,
+    "rocks-mossy-snow-b": 723,
+    "bramble-thicket-wide-a": 903,
+    "bramble-thicket-wide-b": 895,
+    "snowdrift-pine-needles": 755,
+    "snowdrift-trunk-saddle": 745,
+    "log-fallen-birch-snow": 752,
+    "snowdrift-windswept-sedge": 769,
+    "snowdrift-mossy-roots": 769,
+    "snowdrift-stones-twigs": 779,
+    "sky-wash-day": 512,
+    "sky-wash-field": 1536,
+    "paper-tooth": 512,
+    "snow-ground": 768
+  },
+  "nativeHeight": {
+    "horizon-forest": 600,
+    "hero-christmas-tree": 1115,
+    "hero-star-topper": 86,
+    "hero-ornaments-atlas": 384,
+    "trail-ribbon-continuous": 2048,
+    "mist-wisp": 256,
+    "snow-clumps-atlas": 512,
+    "footstep-splash-atlas": 1024,
+    "trunk-shadows-atlas": 1024,
+    "shrub-winterberry-perch": 576,
+    "cardinal-cel-sheet": 220,
+    "hero-tree-shadow": 230,
+    "grove-sage-spruces": 1106,
+    "grove-blue-spruces": 1116,
+    "grove-misty-mixed-a": 292,
+    "grove-misty-mixed-b": 280,
+    "grove-misty-spruces": 771,
+    "grove-blue-pines": 677,
+    "portal-birch-canopy-right": 1536,
+    "portal-trunks-left-snowbase": 1374,
+    "birch-portal-heavy-snowbase": 1530,
+    "birch-lean-pair-snowbase": 1502,
+    "deciduous-spreading-forks-snowbase": 1458,
+    "alder-winter-buds-snowbase": 1455,
+    "birch-triple-slender-snowbase": 1459,
+    "birch-trio-snowbase": 1442,
+    "birch-weeping-tall-snowbase": 1468,
+    "birch-crooked-frosted-snowbase": 1461,
+    "spruce-conical-snowbase": 1453,
+    "spruce-dense-snowbase": 1471,
+    "pine-sapling-slender-snowbase": 1445,
+    "pine-brown-tall-snowbase": 1440,
+    "spruce-wild-snowbase": 1437,
+    "spruce-sage-tall-snowbase": 1470,
+    "bough-spruce-heavy-left": 641,
+    "bough-spruce-heavy-right": 656,
+    "bough-pine-frosted-right": 580,
+    "spruce-full-skirt-a-barebase": 458,
+    "spruce-full-skirt-b-barebase": 449,
+    "spruce-full-skirt-c-barebase": 460,
+    "pine-frosted-slender-a-snowbase": 1439,
+    "pine-frosted-slender-b-snowbase": 1485,
+    "shrub-evergreen-berries": 445,
+    "sedge-meadow-tuft-a": 259,
+    "sedge-meadow-tuft-b": 262,
+    "twigs-winterberry-b": 267,
+    "shrub-juniper-mound-a": 379,
+    "shrub-juniper-mound-b": 376,
+    "shrub-dwarf-pine-a": 405,
+    "shrub-dwarf-pine-b": 410,
+    "shrub-holly-berries-a": 387,
+    "shrub-holly-berries-b": 373,
+    "sedge-golden-wide-a": 622,
+    "sedge-golden-wide-b": 622,
+    "rocks-mossy-snow-a": 435,
+    "rocks-mossy-snow-b": 422,
+    "bramble-thicket-wide-a": 420,
+    "bramble-thicket-wide-b": 441,
+    "snowdrift-pine-needles": 275,
+    "snowdrift-trunk-saddle": 280,
+    "log-fallen-birch-snow": 387,
+    "snowdrift-windswept-sedge": 416,
+    "snowdrift-mossy-roots": 345,
+    "snowdrift-stones-twigs": 390,
+    "sky-wash-day": 341,
+    "sky-wash-field": 864,
+    "paper-tooth": 512,
+    "snow-ground": 768
+  },
+  "edgeConstraints": {
+    "horizon-forest": {
+      "top": "free",
+      "right": "cover-or-screen",
+      "bottom": "ground",
+      "left": "cover-or-screen"
+    },
+    "hero-christmas-tree": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "shrub-winterberry-perch": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "grove-sage-spruces": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "grove-blue-spruces": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "grove-misty-mixed-a": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "grove-misty-mixed-b": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "grove-misty-spruces": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "grove-blue-pines": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "portal-birch-canopy-right": {
+      "top": "cover-or-screen",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "portal-trunks-left-snowbase": {
+      "top": "cover-or-screen",
+      "right": "free",
+      "bottom": "ground",
+      "left": "cover-or-screen"
+    },
+    "birch-portal-heavy-snowbase": {
+      "top": "cover-or-screen",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "birch-lean-pair-snowbase": {
+      "top": "cover-or-screen",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "deciduous-spreading-forks-snowbase": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "alder-winter-buds-snowbase": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "birch-triple-slender-snowbase": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "birch-trio-snowbase": {
+      "top": "cover-or-screen",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "birch-weeping-tall-snowbase": {
+      "top": "cover-or-screen",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "birch-crooked-frosted-snowbase": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "spruce-conical-snowbase": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "spruce-dense-snowbase": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "pine-sapling-slender-snowbase": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "pine-brown-tall-snowbase": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "spruce-wild-snowbase": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "spruce-sage-tall-snowbase": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "bough-spruce-heavy-left": {
+      "top": "cover-or-screen",
+      "right": "free",
+      "bottom": "free",
+      "left": "cover-or-screen"
+    },
+    "bough-spruce-heavy-right": {
+      "top": "cover-or-screen",
+      "right": "cover-or-screen",
+      "bottom": "free",
+      "left": "free"
+    },
+    "bough-pine-frosted-right": {
+      "top": "free",
+      "right": "cover-or-screen",
+      "bottom": "free",
+      "left": "free"
+    },
+    "spruce-full-skirt-a-barebase": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "spruce-full-skirt-b-barebase": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "spruce-full-skirt-c-barebase": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "pine-frosted-slender-a-snowbase": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "pine-frosted-slender-b-snowbase": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "shrub-evergreen-berries": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "sedge-meadow-tuft-a": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "sedge-meadow-tuft-b": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "twigs-winterberry-b": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "shrub-juniper-mound-a": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "shrub-juniper-mound-b": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "shrub-dwarf-pine-a": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "shrub-dwarf-pine-b": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "shrub-holly-berries-a": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "shrub-holly-berries-b": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "sedge-golden-wide-a": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "sedge-golden-wide-b": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "rocks-mossy-snow-a": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "rocks-mossy-snow-b": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "bramble-thicket-wide-a": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "bramble-thicket-wide-b": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "snowdrift-pine-needles": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "snowdrift-trunk-saddle": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "log-fallen-birch-snow": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "snowdrift-windswept-sedge": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "snowdrift-mossy-roots": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    },
+    "snowdrift-stones-twigs": {
+      "top": "free",
+      "right": "free",
+      "bottom": "ground",
+      "left": "free"
+    }
+  },
+  "alphaBboxNorm": {
+    "horizon-forest": [
+      0.0105,
+      0.0617,
+      0.9905,
+      0.945
+    ],
+    "hero-christmas-tree": [
+      0.0324,
+      0.0,
+      0.9118,
+      0.9049
+    ],
+    "shrub-winterberry-perch": [
+      0.1042,
+      0.0,
+      0.9819,
+      0.9705
+    ],
+    "grove-sage-spruces": [
+      0.0092,
+      0.0335,
+      0.9893,
+      0.9937
+    ],
+    "grove-blue-spruces": [
+      0.0107,
+      0.0215,
+      0.9893,
+      0.9937
+    ],
+    "grove-misty-mixed-a": [
+      0.0142,
+      0.0308,
+      0.9834,
+      0.9726
+    ],
+    "grove-misty-mixed-b": [
+      0.017,
+      0.0321,
+      0.983,
+      0.9786
+    ],
+    "grove-misty-spruces": [
+      0.0125,
+      0.022,
+      0.9828,
+      0.9909
+    ],
+    "grove-blue-pines": [
+      0.0112,
+      0.0266,
+      0.9888,
+      0.9911
+    ],
+    "portal-birch-canopy-right": [
+      0.0194,
+      0.0026,
+      0.9879,
+      1.0
+    ],
+    "portal-trunks-left-snowbase": [
+      0.0506,
+      0.0109,
+      0.9581,
+      1.0
+    ],
+    "birch-portal-heavy-snowbase": [
+      0.0083,
+      0.0111,
+      0.9917,
+      1.0
+    ],
+    "birch-lean-pair-snowbase": [
+      0.0052,
+      0.0033,
+      0.9934,
+      1.0
+    ],
+    "deciduous-spreading-forks-snowbase": [
+      0.0065,
+      0.0034,
+      0.9935,
+      0.9973
+    ],
+    "alder-winter-buds-snowbase": [
+      0.0105,
+      0.0007,
+      0.9895,
+      0.9966
+    ],
+    "birch-triple-slender-snowbase": [
+      0.0086,
+      0.0069,
+      0.9914,
+      0.9966
+    ],
+    "birch-trio-snowbase": [
+      0.0097,
+      0.0028,
+      0.9903,
+      0.9945
+    ],
+    "birch-weeping-tall-snowbase": [
+      0.0096,
+      0.0007,
+      0.9913,
+      0.9939
+    ],
+    "birch-crooked-frosted-snowbase": [
+      0.0066,
+      0.0007,
+      0.9885,
+      0.9966
+    ],
+    "spruce-conical-snowbase": [
+      0.0071,
+      0.0089,
+      0.9943,
+      0.9966
+    ],
+    "spruce-dense-snowbase": [
+      0.008,
+      0.0048,
+      0.992,
+      0.9939
+    ],
+    "pine-sapling-slender-snowbase": [
+      0.0049,
+      0.0042,
+      0.9878,
+      0.9958
+    ],
+    "pine-brown-tall-snowbase": [
+      0.007,
+      0.0125,
+      0.9913,
+      0.9965
+    ],
+    "spruce-wild-snowbase": [
+      0.0044,
+      0.0111,
+      0.9956,
+      0.9965
+    ],
+    "spruce-sage-tall-snowbase": [
+      0.0049,
+      0.0143,
+      0.9951,
+      0.9966
+    ],
+    "bough-spruce-heavy-left": [
+      0.0148,
+      0.0125,
+      0.9869,
+      0.986
+    ],
+    "bough-spruce-heavy-right": [
+      0.0086,
+      0.0152,
+      0.9914,
+      0.9863
+    ],
+    "bough-pine-frosted-right": [
+      0.0091,
+      0.0155,
+      0.9897,
+      0.9862
+    ],
+    "spruce-full-skirt-a-barebase": [
+      0.0202,
+      0.0,
+      0.9798,
+      0.9847
+    ],
+    "spruce-full-skirt-b-barebase": [
+      0.0201,
+      0.0,
+      0.9799,
+      0.9844
+    ],
+    "spruce-full-skirt-c-barebase": [
+      0.0179,
+      0.0,
+      0.9792,
+      0.9957
+    ],
+    "pine-frosted-slender-a-snowbase": [
+      0.0071,
+      0.0035,
+      0.9929,
+      0.9958
+    ],
+    "pine-frosted-slender-b-snowbase": [
+      0.0064,
+      0.0081,
+      0.9949,
+      0.9966
+    ],
+    "shrub-evergreen-berries": [
+      0.0112,
+      0.0517,
+      0.9888,
+      0.9843
+    ],
+    "sedge-meadow-tuft-a": [
+      0.0238,
+      0.0772,
+      0.9762,
+      0.973
+    ],
+    "sedge-meadow-tuft-b": [
+      0.0225,
+      0.0802,
+      0.9803,
+      0.9733
+    ],
+    "twigs-winterberry-b": [
+      0.0178,
+      0.0749,
+      0.9822,
+      0.9738
+    ],
+    "shrub-juniper-mound-a": [
+      0.0051,
+      0.058,
+      0.9949,
+      0.9868
+    ],
+    "shrub-juniper-mound-b": [
+      0.0041,
+      0.0585,
+      0.9939,
+      0.9894
+    ],
+    "shrub-dwarf-pine-a": [
+      0.0078,
+      0.0519,
+      0.9922,
+      0.9877
+    ],
+    "shrub-dwarf-pine-b": [
+      0.0087,
+      0.0512,
+      0.9913,
+      0.9878
+    ],
+    "shrub-holly-berries-a": [
+      0.0059,
+      0.0568,
+      0.9941,
+      0.9871
+    ],
+    "shrub-holly-berries-b": [
+      0.0057,
+      0.0617,
+      0.9943,
+      0.9866
+    ],
+    "sedge-golden-wide-a": [
+      0.0064,
+      0.0707,
+      0.9946,
+      0.9775
+    ],
+    "sedge-golden-wide-b": [
+      0.0078,
+      0.0707,
+      0.9856,
+      0.992
+    ],
+    "rocks-mossy-snow-a": [
+      0.0072,
+      0.0483,
+      0.9913,
+      0.9885
+    ],
+    "rocks-mossy-snow-b": [
+      0.0069,
+      0.0545,
+      0.9931,
+      0.9882
+    ],
+    "bramble-thicket-wide-a": [
+      0.0078,
+      0.0667,
+      0.9945,
+      0.9881
+    ],
+    "bramble-thicket-wide-b": [
+      0.0067,
+      0.068,
+      0.9944,
+      0.9864
+    ],
+    "snowdrift-pine-needles": [
+      0.0066,
+      0.0036,
+      0.9934,
+      0.9818
+    ],
+    "snowdrift-trunk-saddle": [
+      0.0148,
+      0.0036,
+      0.9933,
+      0.9821
+    ],
+    "log-fallen-birch-snow": [
+      0.0279,
+      0.0233,
+      0.984,
+      0.9871
+    ],
+    "snowdrift-windswept-sedge": [
+      0.0065,
+      0.0024,
+      0.9584,
+      0.988
+    ],
+    "snowdrift-mossy-roots": [
+      0.0078,
+      0.0029,
+      0.9844,
+      0.9826
+    ],
+    "snowdrift-stones-twigs": [
+      0.0295,
+      0.0,
+      0.9807,
+      0.9872
+    ]
+  },
+  "baseUNorm": {
+    "horizon-forest": [
+      0.0099,
+      0.9908
+    ],
+    "hero-christmas-tree": [
+      0.0346,
+      0.9118
+    ],
+    "shrub-winterberry-perch": [
+      0.8051,
+      0.858
+    ],
+    "grove-sage-spruces": [
+      0.0092,
+      0.9908
+    ],
+    "grove-blue-spruces": [
+      0.0613,
+      0.8742
+    ],
+    "grove-misty-mixed-a": [
+      0.1066,
+      0.9834
+    ],
+    "grove-misty-mixed-b": [
+      0.017,
+      0.983
+    ],
+    "grove-misty-spruces": [
+      0.0109,
+      0.9828
+    ],
+    "grove-blue-pines": [
+      0.0144,
+      0.9888
+    ],
+    "portal-birch-canopy-right": [
+      0.8011,
+      0.9879
+    ],
+    "portal-trunks-left-snowbase": [
+      0.0401,
+      0.9599
+    ],
+    "birch-portal-heavy-snowbase": [
+      0.0663,
+      0.8176
+    ],
+    "birch-lean-pair-snowbase": [
+      0.0052,
+      0.654
+    ],
+    "deciduous-spreading-forks-snowbase": [
+      0.268,
+      0.7346
+    ],
+    "alder-winter-buds-snowbase": [
+      0.0169,
+      0.8713
+    ],
+    "birch-triple-slender-snowbase": [
+      0.1069,
+      0.9172
+    ],
+    "birch-trio-snowbase": [
+      0.2658,
+      0.7255
+    ],
+    "birch-weeping-tall-snowbase": [
+      0.2435,
+      0.7199
+    ],
+    "birch-crooked-frosted-snowbase": [
+      0.2809,
+      0.6557
+    ],
+    "spruce-conical-snowbase": [
+      0.0467,
+      0.9646
+    ],
+    "spruce-dense-snowbase": [
+      0.2411,
+      0.7371
+    ],
+    "pine-sapling-slender-snowbase": [
+      0.2576,
+      0.7265
+    ],
+    "pine-brown-tall-snowbase": [
+      0.1329,
+      0.8322
+    ],
+    "spruce-wild-snowbase": [
+      0.0143,
+      0.9956
+    ],
+    "spruce-sage-tall-snowbase": [
+      0.0366,
+      0.9872
+    ],
+    "bough-spruce-heavy-left": [
+      0.3475,
+      0.9869
+    ],
+    "bough-spruce-heavy-right": [
+      0.6435,
+      0.9458
+    ],
+    "bough-pine-frosted-right": [
+      0.4075,
+      0.6884
+    ],
+    "spruce-full-skirt-a-barebase": [
+      0.0288,
+      0.9798
+    ],
+    "spruce-full-skirt-b-barebase": [
+      0.0201,
+      0.9799
+    ],
+    "spruce-full-skirt-c-barebase": [
+      0.0238,
+      0.9792
+    ],
+    "pine-frosted-slender-a-snowbase": [
+      0.2306,
+      0.7313
+    ],
+    "pine-frosted-slender-b-snowbase": [
+      0.0064,
+      0.9757
+    ],
+    "shrub-evergreen-berries": [
+      0.0401,
+      0.9535
+    ],
+    "sedge-meadow-tuft-a": [
+      0.0238,
+      0.8095
+    ],
+    "sedge-meadow-tuft-b": [
+      0.1039,
+      0.882
+    ],
+    "twigs-winterberry-b": [
+      0.1142,
+      0.9289
+    ],
+    "shrub-juniper-mound-a": [
+      0.1256,
+      0.7143
+    ],
+    "shrub-juniper-mound-b": [
+      0.0843,
+      0.9248
+    ],
+    "shrub-dwarf-pine-a": [
+      0.0469,
+      0.9531
+    ],
+    "shrub-dwarf-pine-b": [
+      0.0884,
+      0.9
+    ],
+    "shrub-holly-berries-a": [
+      0.0701,
+      0.962
+    ],
+    "shrub-holly-berries-b": [
+      0.0114,
+      0.9646
+    ],
+    "sedge-golden-wide-a": [
+      0.0644,
+      0.9367
+    ],
+    "sedge-golden-wide-b": [
+      0.0422,
+      0.9611
+    ],
+    "rocks-mossy-snow-a": [
+      0.0275,
+      0.9913
+    ],
+    "rocks-mossy-snow-b": [
+      0.0443,
+      0.9931
+    ],
+    "bramble-thicket-wide-a": [
+      0.0078,
+      0.9779
+    ],
+    "bramble-thicket-wide-b": [
+      0.0335,
+      0.9542
+    ],
+    "snowdrift-pine-needles": [
+      0.0808,
+      0.9497
+    ],
+    "snowdrift-trunk-saddle": [
+      0.3423,
+      0.9181
+    ],
+    "log-fallen-birch-snow": [
+      0.0598,
+      0.9082
+    ],
+    "snowdrift-windswept-sedge": [
+      0.0676,
+      0.9441
+    ],
+    "snowdrift-mossy-roots": [
+      0.0728,
+      0.9376
+    ],
+    "snowdrift-stones-twigs": [
+      0.0809,
+      0.9409
+    ]
+  },
+  "trunkContactU": {
+    "horizon-forest": [
+      0.4391,
+      0.674
+    ],
+    "hero-christmas-tree": [
+      0.1083,
+      0.7422
+    ],
+    "shrub-winterberry-perch": [
+      0.8323,
+      0.858
+    ],
+    "grove-sage-spruces": [
+      0.1315,
+      0.656
+    ],
+    "grove-blue-spruces": [
+      0.1656,
+      0.6794
+    ],
+    "grove-misty-mixed-a": [
+      0.3673,
+      0.673
+    ],
+    "grove-misty-mixed-b": [
+      0.165,
+      0.7136
+    ],
+    "grove-misty-spruces": [
+      0.1562,
+      0.9344
+    ],
+    "grove-blue-pines": [
+      0.1356,
+      0.7608
+    ],
+    "portal-birch-canopy-right": [
+      0.823,
+      0.9879
+    ],
+    "portal-trunks-left-snowbase": [
+      0.1431,
+      0.9476
+    ],
+    "birch-portal-heavy-snowbase": [
+      0.0829,
+      0.7877
+    ],
+    "birch-lean-pair-snowbase": [
+      0.0197,
+      0.6527
+    ],
+    "deciduous-spreading-forks-snowbase": [
+      0.2719,
+      0.7294
+    ],
+    "alder-winter-buds-snowbase": [
+      0.0274,
+      0.8608
+    ],
+    "birch-triple-slender-snowbase": [
+      0.119,
+      0.9069
+    ],
+    "birch-trio-snowbase": [
+      0.2667,
+      0.7255
+    ],
+    "birch-weeping-tall-snowbase": [
+      0.2435,
+      0.7182
+    ],
+    "birch-crooked-frosted-snowbase": [
+      0.2809,
+      0.6557
+    ],
+    "spruce-conical-snowbase": [
+      0.1615,
+      0.8187
+    ],
+    "spruce-dense-snowbase": [
+      0.2434,
+      0.7303
+    ],
+    "pine-sapling-slender-snowbase": [
+      0.2576,
+      0.7265
+    ],
+    "pine-brown-tall-snowbase": [
+      0.1399,
+      0.8234
+    ],
+    "spruce-wild-snowbase": [
+      0.2451,
+      0.7714
+    ],
+    "spruce-sage-tall-snowbase": [
+      0.2312,
+      0.7727
+    ],
+    "bough-spruce-heavy-left": [
+      0.6361,
+      0.9869
+    ],
+    "bough-spruce-heavy-right": [
+      0.6492,
+      0.7757
+    ],
+    "bough-pine-frosted-right": [
+      0.4144,
+      0.5765
+    ],
+    "spruce-full-skirt-a-barebase": [
+      0.1931,
+      0.6945
+    ],
+    "spruce-full-skirt-b-barebase": [
+      0.1983,
+      0.7011
+    ],
+    "spruce-full-skirt-c-barebase": [
+      0.1875,
+      0.6935
+    ],
+    "pine-frosted-slender-a-snowbase": [
+      0.2306,
+      0.7284
+    ],
+    "pine-frosted-slender-b-snowbase": [
+      0.2369,
+      0.7926
+    ],
+    "shrub-evergreen-berries": [
+      0.1394,
+      0.7917
+    ],
+    "sedge-meadow-tuft-a": [
+      0.1735,
+      0.7381
+    ],
+    "sedge-meadow-tuft-b": [
+      0.2219,
+      0.823
+    ],
+    "twigs-winterberry-b": [
+      0.2792,
+      0.7157
+    ],
+    "shrub-juniper-mound-a": [
+      0.2786,
+      0.4113
+    ],
+    "shrub-juniper-mound-b": [
+      0.1921,
+      0.5041
+    ],
+    "shrub-dwarf-pine-a": [
+      0.277,
+      0.7653
+    ],
+    "shrub-dwarf-pine-b": [
+      0.1681,
+      0.8159
+    ],
+    "shrub-holly-berries-a": [
+      0.1924,
+      0.8539
+    ],
+    "shrub-holly-berries-b": [
+      0.2366,
+      0.7589
+    ],
+    "sedge-golden-wide-a": [
+      0.0848,
+      0.8165
+    ],
+    "sedge-golden-wide-b": [
+      0.2189,
+      0.8444
+    ],
+    "rocks-mossy-snow-a": [
+      0.4385,
+      0.8944
+    ],
+    "rocks-mossy-snow-b": [
+      0.426,
+      0.9668
+    ],
+    "bramble-thicket-wide-a": [
+      0.0642,
+      0.7996
+    ],
+    "bramble-thicket-wide-b": [
+      0.1676,
+      0.8201
+    ],
+    "snowdrift-pine-needles": [
+      0.3735,
+      0.6675
+    ],
+    "snowdrift-trunk-saddle": [
+      0.396,
+      0.5799
+    ],
+    "log-fallen-birch-snow": [
+      0.4176,
+      0.609
+    ],
+    "snowdrift-windswept-sedge": [
+      0.156,
+      0.6606
+    ],
+    "snowdrift-mossy-roots": [
+      0.3615,
+      0.5007
+    ],
+    "snowdrift-stones-twigs": [
+      0.4339,
+      0.6072
+    ]
+  },
+  "layerRole": {
+    "horizon-forest": "bg-mist",
+    "hero-christmas-tree": "hero",
+    "hero-star-topper": "backdrop",
+    "hero-ornaments-atlas": "backdrop",
+    "trail-ribbon-continuous": "backdrop",
+    "mist-wisp": "backdrop",
+    "snow-clumps-atlas": "backdrop",
+    "footstep-splash-atlas": "backdrop",
+    "trunk-shadows-atlas": "backdrop",
+    "shrub-winterberry-perch": "hero",
+    "cardinal-cel-sheet": "backdrop",
+    "hero-tree-shadow": "backdrop",
+    "grove-sage-spruces": "bg-mist",
+    "grove-blue-spruces": "bg-mist",
+    "grove-misty-mixed-a": "bg-mist",
+    "grove-misty-mixed-b": "bg-mist",
+    "grove-misty-spruces": "bg-mist",
+    "grove-blue-pines": "bg-mist",
+    "portal-birch-canopy-right": "canopy",
+    "portal-trunks-left-snowbase": "opaque-tree",
+    "birch-portal-heavy-snowbase": "opaque-tree",
+    "birch-lean-pair-snowbase": "opaque-tree",
+    "deciduous-spreading-forks-snowbase": "opaque-tree",
+    "alder-winter-buds-snowbase": "opaque-tree",
+    "birch-triple-slender-snowbase": "opaque-tree",
+    "birch-trio-snowbase": "opaque-tree",
+    "birch-weeping-tall-snowbase": "opaque-tree",
+    "birch-crooked-frosted-snowbase": "opaque-tree",
+    "spruce-conical-snowbase": "opaque-tree",
+    "spruce-dense-snowbase": "opaque-tree",
+    "pine-sapling-slender-snowbase": "opaque-tree",
+    "pine-brown-tall-snowbase": "opaque-tree",
+    "spruce-wild-snowbase": "opaque-tree",
+    "spruce-sage-tall-snowbase": "opaque-tree",
+    "bough-spruce-heavy-left": "canopy",
+    "bough-spruce-heavy-right": "canopy",
+    "bough-pine-frosted-right": "canopy",
+    "spruce-full-skirt-a-barebase": "opaque-tree",
+    "spruce-full-skirt-b-barebase": "opaque-tree",
+    "spruce-full-skirt-c-barebase": "opaque-tree",
+    "pine-frosted-slender-a-snowbase": "opaque-tree",
+    "pine-frosted-slender-b-snowbase": "opaque-tree",
+    "shrub-evergreen-berries": "groundcover",
+    "sedge-meadow-tuft-a": "groundcover",
+    "sedge-meadow-tuft-b": "groundcover",
+    "twigs-winterberry-b": "groundcover",
+    "shrub-juniper-mound-a": "groundcover",
+    "shrub-juniper-mound-b": "groundcover",
+    "shrub-dwarf-pine-a": "groundcover",
+    "shrub-dwarf-pine-b": "groundcover",
+    "shrub-holly-berries-a": "groundcover",
+    "shrub-holly-berries-b": "groundcover",
+    "sedge-golden-wide-a": "groundcover",
+    "sedge-golden-wide-b": "groundcover",
+    "rocks-mossy-snow-a": "groundcover",
+    "rocks-mossy-snow-b": "groundcover",
+    "bramble-thicket-wide-a": "groundcover",
+    "bramble-thicket-wide-b": "groundcover",
+    "snowdrift-pine-needles": "groundcover",
+    "snowdrift-trunk-saddle": "groundcover",
+    "log-fallen-birch-snow": "groundcover",
+    "snowdrift-windswept-sedge": "groundcover",
+    "snowdrift-mossy-roots": "groundcover",
+    "snowdrift-stones-twigs": "groundcover",
+    "sky-wash-day": "backdrop",
+    "sky-wash-field": "backdrop",
+    "paper-tooth": "backdrop",
+    "snow-ground": "backdrop"
+  },
+  "texelTier": {
+    "horizon-forest": "B",
+    "hero-christmas-tree": "A",
+    "hero-star-topper": "C",
+    "hero-ornaments-atlas": "C",
+    "trail-ribbon-continuous": "A",
+    "mist-wisp": "C",
+    "snow-clumps-atlas": "C",
+    "footstep-splash-atlas": "B",
+    "trunk-shadows-atlas": "B",
+    "shrub-winterberry-perch": "C",
+    "cardinal-cel-sheet": "C",
+    "hero-tree-shadow": "C",
+    "grove-sage-spruces": "A",
+    "grove-blue-spruces": "A",
+    "grove-misty-mixed-a": "C",
+    "grove-misty-mixed-b": "C",
+    "grove-misty-spruces": "B",
+    "grove-blue-pines": "B",
+    "portal-birch-canopy-right": "A",
+    "portal-trunks-left-snowbase": "A",
+    "birch-portal-heavy-snowbase": "A",
+    "birch-lean-pair-snowbase": "A",
+    "deciduous-spreading-forks-snowbase": "A",
+    "alder-winter-buds-snowbase": "A",
+    "birch-triple-slender-snowbase": "A",
+    "birch-trio-snowbase": "A",
+    "birch-weeping-tall-snowbase": "A",
+    "birch-crooked-frosted-snowbase": "A",
+    "spruce-conical-snowbase": "A",
+    "spruce-dense-snowbase": "A",
+    "pine-sapling-slender-snowbase": "A",
+    "pine-brown-tall-snowbase": "A",
+    "spruce-wild-snowbase": "A",
+    "spruce-sage-tall-snowbase": "A",
+    "bough-spruce-heavy-left": "B",
+    "bough-spruce-heavy-right": "B",
+    "bough-pine-frosted-right": "C",
+    "spruce-full-skirt-a-barebase": "C",
+    "spruce-full-skirt-b-barebase": "C",
+    "spruce-full-skirt-c-barebase": "C",
+    "pine-frosted-slender-a-snowbase": "A",
+    "pine-frosted-slender-b-snowbase": "A",
+    "shrub-evergreen-berries": "C",
+    "sedge-meadow-tuft-a": "C",
+    "sedge-meadow-tuft-b": "C",
+    "twigs-winterberry-b": "C",
+    "shrub-juniper-mound-a": "C",
+    "shrub-juniper-mound-b": "C",
+    "shrub-dwarf-pine-a": "C",
+    "shrub-dwarf-pine-b": "C",
+    "shrub-holly-berries-a": "C",
+    "shrub-holly-berries-b": "C",
+    "sedge-golden-wide-a": "B",
+    "sedge-golden-wide-b": "B",
+    "rocks-mossy-snow-a": "C",
+    "rocks-mossy-snow-b": "C",
+    "bramble-thicket-wide-a": "C",
+    "bramble-thicket-wide-b": "C",
+    "snowdrift-pine-needles": "C",
+    "snowdrift-trunk-saddle": "C",
+    "log-fallen-birch-snow": "C",
+    "snowdrift-windswept-sedge": "C",
+    "snowdrift-mossy-roots": "C",
+    "snowdrift-stones-twigs": "C",
+    "sky-wash-day": "C",
+    "sky-wash-field": "B",
+    "paper-tooth": "C",
+    "snow-ground": "B"
+  },
+  "catalog": {
+    "horizon-forest": {
+      "nativeWidth": 3040,
+      "nativeHeight": 600,
+      "aspect": 5.06667,
+      "layerRole": "bg-mist",
+      "texelTier": "B",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "cover-or-screen",
+        "bottom": "ground",
+        "left": "cover-or-screen"
+      },
+      "alphaBboxNorm": [
+        0.0105,
+        0.0617,
+        0.9905,
+        0.945
+      ],
+      "baseUNorm": [
+        0.0099,
+        0.9908
+      ],
+      "trunkContactU": [
+        0.4391,
+        0.674
+      ]
+    },
+    "hero-christmas-tree": {
+      "nativeWidth": 896,
+      "nativeHeight": 1115,
+      "aspect": 0.80359,
+      "layerRole": "hero",
+      "texelTier": "A",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0324,
+        0.0,
+        0.9118,
+        0.9049
+      ],
+      "baseUNorm": [
+        0.0346,
+        0.9118
+      ],
+      "trunkContactU": [
+        0.1083,
+        0.7422
+      ]
+    },
+    "hero-star-topper": {
+      "nativeWidth": 91,
+      "nativeHeight": 86,
+      "aspect": 1.05814,
+      "layerRole": "backdrop",
+      "texelTier": "C"
+    },
+    "hero-ornaments-atlas": {
+      "nativeWidth": 512,
+      "nativeHeight": 384,
+      "aspect": 1.33333,
+      "layerRole": "backdrop",
+      "texelTier": "C"
+    },
+    "trail-ribbon-continuous": {
+      "nativeWidth": 512,
+      "nativeHeight": 2048,
+      "aspect": 0.25,
+      "layerRole": "backdrop",
+      "texelTier": "A"
+    },
+    "mist-wisp": {
+      "nativeWidth": 512,
+      "nativeHeight": 256,
+      "aspect": 2.0,
+      "layerRole": "backdrop",
+      "texelTier": "C"
+    },
+    "snow-clumps-atlas": {
+      "nativeWidth": 512,
+      "nativeHeight": 512,
+      "aspect": 1.0,
+      "layerRole": "backdrop",
+      "texelTier": "C"
+    },
+    "footstep-splash-atlas": {
+      "nativeWidth": 1024,
+      "nativeHeight": 1024,
+      "aspect": 1.0,
+      "layerRole": "backdrop",
+      "texelTier": "B"
+    },
+    "trunk-shadows-atlas": {
+      "nativeWidth": 1024,
+      "nativeHeight": 1024,
+      "aspect": 1.0,
+      "layerRole": "backdrop",
+      "texelTier": "B"
+    },
+    "shrub-winterberry-perch": {
+      "nativeWidth": 662,
+      "nativeHeight": 576,
+      "aspect": 1.14931,
+      "layerRole": "hero",
+      "texelTier": "C",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.1042,
+        0.0,
+        0.9819,
+        0.9705
+      ],
+      "baseUNorm": [
+        0.8051,
+        0.858
+      ],
+      "trunkContactU": [
+        0.8323,
+        0.858
+      ]
+    },
+    "cardinal-cel-sheet": {
+      "nativeWidth": 840,
+      "nativeHeight": 220,
+      "aspect": 3.81818,
+      "layerRole": "backdrop",
+      "texelTier": "C"
+    },
+    "hero-tree-shadow": {
+      "nativeWidth": 990,
+      "nativeHeight": 230,
+      "aspect": 4.30435,
+      "layerRole": "backdrop",
+      "texelTier": "C"
+    },
+    "grove-sage-spruces": {
+      "nativeWidth": 654,
+      "nativeHeight": 1106,
+      "aspect": 0.59132,
+      "layerRole": "bg-mist",
+      "texelTier": "A",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0092,
+        0.0335,
+        0.9893,
+        0.9937
+      ],
+      "baseUNorm": [
+        0.0092,
+        0.9908
+      ],
+      "trunkContactU": [
+        0.1315,
+        0.656
+      ]
+    },
+    "grove-blue-spruces": {
+      "nativeWidth": 652,
+      "nativeHeight": 1116,
+      "aspect": 0.58423,
+      "layerRole": "bg-mist",
+      "texelTier": "A",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0107,
+        0.0215,
+        0.9893,
+        0.9937
+      ],
+      "baseUNorm": [
+        0.0613,
+        0.8742
+      ],
+      "trunkContactU": [
+        0.1656,
+        0.6794
+      ]
+    },
+    "grove-misty-mixed-a": {
+      "nativeWidth": 422,
+      "nativeHeight": 292,
+      "aspect": 1.44521,
+      "layerRole": "bg-mist",
+      "texelTier": "C",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0142,
+        0.0308,
+        0.9834,
+        0.9726
+      ],
+      "baseUNorm": [
+        0.1066,
+        0.9834
+      ],
+      "trunkContactU": [
+        0.3673,
+        0.673
+      ]
+    },
+    "grove-misty-mixed-b": {
+      "nativeWidth": 412,
+      "nativeHeight": 280,
+      "aspect": 1.47143,
+      "layerRole": "bg-mist",
+      "texelTier": "C",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.017,
+        0.0321,
+        0.983,
+        0.9786
+      ],
+      "baseUNorm": [
+        0.017,
+        0.983
+      ],
+      "trunkContactU": [
+        0.165,
+        0.7136
+      ]
+    },
+    "grove-misty-spruces": {
+      "nativeWidth": 640,
+      "nativeHeight": 771,
+      "aspect": 0.83009,
+      "layerRole": "bg-mist",
+      "texelTier": "B",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0125,
+        0.022,
+        0.9828,
+        0.9909
+      ],
+      "baseUNorm": [
+        0.0109,
+        0.9828
+      ],
+      "trunkContactU": [
+        0.1562,
+        0.9344
+      ]
+    },
+    "grove-blue-pines": {
+      "nativeWidth": 627,
+      "nativeHeight": 677,
+      "aspect": 0.92614,
+      "layerRole": "bg-mist",
+      "texelTier": "B",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0112,
+        0.0266,
+        0.9888,
+        0.9911
+      ],
+      "baseUNorm": [
+        0.0144,
+        0.9888
+      ],
+      "trunkContactU": [
+        0.1356,
+        0.7608
+      ]
+    },
+    "portal-birch-canopy-right": {
+      "nativeWidth": 1237,
+      "nativeHeight": 1536,
+      "aspect": 0.80534,
+      "layerRole": "canopy",
+      "texelTier": "A",
+      "edgeConstraints": {
+        "top": "cover-or-screen",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0194,
+        0.0026,
+        0.9879,
+        1.0
+      ],
+      "baseUNorm": [
+        0.8011,
+        0.9879
+      ],
+      "trunkContactU": [
+        0.823,
+        0.9879
+      ]
+    },
+    "portal-trunks-left-snowbase": {
+      "nativeWidth": 573,
+      "nativeHeight": 1374,
+      "aspect": 0.41703,
+      "layerRole": "opaque-tree",
+      "texelTier": "A",
+      "edgeConstraints": {
+        "top": "cover-or-screen",
+        "right": "free",
+        "bottom": "ground",
+        "left": "cover-or-screen"
+      },
+      "alphaBboxNorm": [
+        0.0506,
+        0.0109,
+        0.9581,
+        1.0
+      ],
+      "baseUNorm": [
+        0.0401,
+        0.9599
+      ],
+      "trunkContactU": [
+        0.1431,
+        0.9476
+      ]
+    },
+    "birch-portal-heavy-snowbase": {
+      "nativeWidth": 603,
+      "nativeHeight": 1530,
+      "aspect": 0.39412,
+      "layerRole": "opaque-tree",
+      "texelTier": "A",
+      "edgeConstraints": {
+        "top": "cover-or-screen",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0083,
+        0.0111,
+        0.9917,
+        1.0
+      ],
+      "baseUNorm": [
+        0.0663,
+        0.8176
+      ],
+      "trunkContactU": [
+        0.0829,
+        0.7877
+      ]
+    },
+    "birch-lean-pair-snowbase": {
+      "nativeWidth": 763,
+      "nativeHeight": 1502,
+      "aspect": 0.50799,
+      "layerRole": "opaque-tree",
+      "texelTier": "A",
+      "edgeConstraints": {
+        "top": "cover-or-screen",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0052,
+        0.0033,
+        0.9934,
+        1.0
+      ],
+      "baseUNorm": [
+        0.0052,
+        0.654
+      ],
+      "trunkContactU": [
+        0.0197,
+        0.6527
+      ]
+    },
+    "deciduous-spreading-forks-snowbase": {
+      "nativeWidth": 765,
+      "nativeHeight": 1458,
+      "aspect": 0.52469,
+      "layerRole": "opaque-tree",
+      "texelTier": "A",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0065,
+        0.0034,
+        0.9935,
+        0.9973
+      ],
+      "baseUNorm": [
+        0.268,
+        0.7346
+      ],
+      "trunkContactU": [
+        0.2719,
+        0.7294
+      ]
+    },
+    "alder-winter-buds-snowbase": {
+      "nativeWidth": 474,
+      "nativeHeight": 1455,
+      "aspect": 0.32577,
+      "layerRole": "opaque-tree",
+      "texelTier": "A",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0105,
+        0.0007,
+        0.9895,
+        0.9966
+      ],
+      "baseUNorm": [
+        0.0169,
+        0.8713
+      ],
+      "trunkContactU": [
+        0.0274,
+        0.8608
+      ]
+    },
+    "birch-triple-slender-snowbase": {
+      "nativeWidth": 580,
+      "nativeHeight": 1459,
+      "aspect": 0.39753,
+      "layerRole": "opaque-tree",
+      "texelTier": "A",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0086,
+        0.0069,
+        0.9914,
+        0.9966
+      ],
+      "baseUNorm": [
+        0.1069,
+        0.9172
+      ],
+      "trunkContactU": [
+        0.119,
+        0.9069
+      ]
+    },
+    "birch-trio-snowbase": {
+      "nativeWidth": 1031,
+      "nativeHeight": 1442,
+      "aspect": 0.71498,
+      "layerRole": "opaque-tree",
+      "texelTier": "A",
+      "edgeConstraints": {
+        "top": "cover-or-screen",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0097,
+        0.0028,
+        0.9903,
+        0.9945
+      ],
+      "baseUNorm": [
+        0.2658,
+        0.7255
+      ],
+      "trunkContactU": [
+        0.2667,
+        0.7255
+      ]
+    },
+    "birch-weeping-tall-snowbase": {
+      "nativeWidth": 1146,
+      "nativeHeight": 1468,
+      "aspect": 0.78065,
+      "layerRole": "opaque-tree",
+      "texelTier": "A",
+      "edgeConstraints": {
+        "top": "cover-or-screen",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0096,
+        0.0007,
+        0.9913,
+        0.9939
+      ],
+      "baseUNorm": [
+        0.2435,
+        0.7199
+      ],
+      "trunkContactU": [
+        0.2435,
+        0.7182
+      ]
+    },
+    "birch-crooked-frosted-snowbase": {
+      "nativeWidth": 1214,
+      "nativeHeight": 1461,
+      "aspect": 0.83094,
+      "layerRole": "opaque-tree",
+      "texelTier": "A",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0066,
+        0.0007,
+        0.9885,
+        0.9966
+      ],
+      "baseUNorm": [
+        0.2809,
+        0.6557
+      ],
+      "trunkContactU": [
+        0.2809,
+        0.6557
+      ]
+    },
+    "spruce-conical-snowbase": {
+      "nativeWidth": 706,
+      "nativeHeight": 1453,
+      "aspect": 0.48589,
+      "layerRole": "opaque-tree",
+      "texelTier": "A",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0071,
+        0.0089,
+        0.9943,
+        0.9966
+      ],
+      "baseUNorm": [
+        0.0467,
+        0.9646
+      ],
+      "trunkContactU": [
+        0.1615,
+        0.8187
+      ]
+    },
+    "spruce-dense-snowbase": {
+      "nativeWidth": 875,
+      "nativeHeight": 1471,
+      "aspect": 0.59483,
+      "layerRole": "opaque-tree",
+      "texelTier": "A",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.008,
+        0.0048,
+        0.992,
+        0.9939
+      ],
+      "baseUNorm": [
+        0.2411,
+        0.7371
+      ],
+      "trunkContactU": [
+        0.2434,
+        0.7303
+      ]
+    },
+    "pine-sapling-slender-snowbase": {
+      "nativeWidth": 819,
+      "nativeHeight": 1445,
+      "aspect": 0.56678,
+      "layerRole": "opaque-tree",
+      "texelTier": "A",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0049,
+        0.0042,
+        0.9878,
+        0.9958
+      ],
+      "baseUNorm": [
+        0.2576,
+        0.7265
+      ],
+      "trunkContactU": [
+        0.2576,
+        0.7265
+      ]
+    },
+    "pine-brown-tall-snowbase": {
+      "nativeWidth": 572,
+      "nativeHeight": 1440,
+      "aspect": 0.39722,
+      "layerRole": "opaque-tree",
+      "texelTier": "A",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.007,
+        0.0125,
+        0.9913,
+        0.9965
+      ],
+      "baseUNorm": [
+        0.1329,
+        0.8322
+      ],
+      "trunkContactU": [
+        0.1399,
+        0.8234
+      ]
+    },
+    "spruce-wild-snowbase": {
+      "nativeWidth": 910,
+      "nativeHeight": 1437,
+      "aspect": 0.63326,
+      "layerRole": "opaque-tree",
+      "texelTier": "A",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0044,
+        0.0111,
+        0.9956,
+        0.9965
+      ],
+      "baseUNorm": [
+        0.0143,
+        0.9956
+      ],
+      "trunkContactU": [
+        0.2451,
+        0.7714
+      ]
+    },
+    "spruce-sage-tall-snowbase": {
+      "nativeWidth": 1012,
+      "nativeHeight": 1470,
+      "aspect": 0.68844,
+      "layerRole": "opaque-tree",
+      "texelTier": "A",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0049,
+        0.0143,
+        0.9951,
+        0.9966
+      ],
+      "baseUNorm": [
+        0.0366,
+        0.9872
+      ],
+      "trunkContactU": [
+        0.2312,
+        0.7727
+      ]
+    },
+    "bough-spruce-heavy-left": {
+      "nativeWidth": 610,
+      "nativeHeight": 641,
+      "aspect": 0.95164,
+      "layerRole": "canopy",
+      "texelTier": "B",
+      "edgeConstraints": {
+        "top": "cover-or-screen",
+        "right": "free",
+        "bottom": "free",
+        "left": "cover-or-screen"
+      },
+      "alphaBboxNorm": [
+        0.0148,
+        0.0125,
+        0.9869,
+        0.986
+      ],
+      "baseUNorm": [
+        0.3475,
+        0.9869
+      ],
+      "trunkContactU": [
+        0.6361,
+        0.9869
+      ]
+    },
+    "bough-spruce-heavy-right": {
+      "nativeWidth": 1052,
+      "nativeHeight": 656,
+      "aspect": 1.60366,
+      "layerRole": "canopy",
+      "texelTier": "B",
+      "edgeConstraints": {
+        "top": "cover-or-screen",
+        "right": "cover-or-screen",
+        "bottom": "free",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0086,
+        0.0152,
+        0.9914,
+        0.9863
+      ],
+      "baseUNorm": [
+        0.6435,
+        0.9458
+      ],
+      "trunkContactU": [
+        0.6492,
+        0.7757
+      ]
+    },
+    "bough-pine-frosted-right": {
+      "nativeWidth": 876,
+      "nativeHeight": 580,
+      "aspect": 1.51034,
+      "layerRole": "canopy",
+      "texelTier": "C",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "cover-or-screen",
+        "bottom": "free",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0091,
+        0.0155,
+        0.9897,
+        0.9862
+      ],
+      "baseUNorm": [
+        0.4075,
+        0.6884
+      ],
+      "trunkContactU": [
+        0.4144,
+        0.5765
+      ]
+    },
+    "spruce-full-skirt-a-barebase": {
+      "nativeWidth": 347,
+      "nativeHeight": 458,
+      "aspect": 0.75764,
+      "layerRole": "opaque-tree",
+      "texelTier": "C",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0202,
+        0.0,
+        0.9798,
+        0.9847
+      ],
+      "baseUNorm": [
+        0.0288,
+        0.9798
+      ],
+      "trunkContactU": [
+        0.1931,
+        0.6945
+      ]
+    },
+    "spruce-full-skirt-b-barebase": {
+      "nativeWidth": 348,
+      "nativeHeight": 449,
+      "aspect": 0.77506,
+      "layerRole": "opaque-tree",
+      "texelTier": "C",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0201,
+        0.0,
+        0.9799,
+        0.9844
+      ],
+      "baseUNorm": [
+        0.0201,
+        0.9799
+      ],
+      "trunkContactU": [
+        0.1983,
+        0.7011
+      ]
+    },
+    "spruce-full-skirt-c-barebase": {
+      "nativeWidth": 336,
+      "nativeHeight": 460,
+      "aspect": 0.73043,
+      "layerRole": "opaque-tree",
+      "texelTier": "C",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0179,
+        0.0,
+        0.9792,
+        0.9957
+      ],
+      "baseUNorm": [
+        0.0238,
+        0.9792
+      ],
+      "trunkContactU": [
+        0.1875,
+        0.6935
+      ]
+    },
+    "pine-frosted-slender-a-snowbase": {
+      "nativeWidth": 707,
+      "nativeHeight": 1439,
+      "aspect": 0.49131,
+      "layerRole": "opaque-tree",
+      "texelTier": "A",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0071,
+        0.0035,
+        0.9929,
+        0.9958
+      ],
+      "baseUNorm": [
+        0.2306,
+        0.7313
+      ],
+      "trunkContactU": [
+        0.2306,
+        0.7284
+      ]
+    },
+    "pine-frosted-slender-b-snowbase": {
+      "nativeWidth": 781,
+      "nativeHeight": 1485,
+      "aspect": 0.52593,
+      "layerRole": "opaque-tree",
+      "texelTier": "A",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0064,
+        0.0081,
+        0.9949,
+        0.9966
+      ],
+      "baseUNorm": [
+        0.0064,
+        0.9757
+      ],
+      "trunkContactU": [
+        0.2369,
+        0.7926
+      ]
+    },
+    "shrub-evergreen-berries": {
+      "nativeWidth": 624,
+      "nativeHeight": 445,
+      "aspect": 1.40225,
+      "layerRole": "groundcover",
+      "texelTier": "C",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0112,
+        0.0517,
+        0.9888,
+        0.9843
+      ],
+      "baseUNorm": [
+        0.0401,
+        0.9535
+      ],
+      "trunkContactU": [
+        0.1394,
+        0.7917
+      ]
+    },
+    "sedge-meadow-tuft-a": {
+      "nativeWidth": 294,
+      "nativeHeight": 259,
+      "aspect": 1.13514,
+      "layerRole": "groundcover",
+      "texelTier": "C",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0238,
+        0.0772,
+        0.9762,
+        0.973
+      ],
+      "baseUNorm": [
+        0.0238,
+        0.8095
+      ],
+      "trunkContactU": [
+        0.1735,
+        0.7381
+      ]
+    },
+    "sedge-meadow-tuft-b": {
+      "nativeWidth": 356,
+      "nativeHeight": 262,
+      "aspect": 1.35878,
+      "layerRole": "groundcover",
+      "texelTier": "C",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0225,
+        0.0802,
+        0.9803,
+        0.9733
+      ],
+      "baseUNorm": [
+        0.1039,
+        0.882
+      ],
+      "trunkContactU": [
+        0.2219,
+        0.823
+      ]
+    },
+    "twigs-winterberry-b": {
+      "nativeWidth": 394,
+      "nativeHeight": 267,
+      "aspect": 1.47566,
+      "layerRole": "groundcover",
+      "texelTier": "C",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0178,
+        0.0749,
+        0.9822,
+        0.9738
+      ],
+      "baseUNorm": [
+        0.1142,
+        0.9289
+      ],
+      "trunkContactU": [
+        0.2792,
+        0.7157
+      ]
+    },
+    "shrub-juniper-mound-a": {
+      "nativeWidth": 987,
+      "nativeHeight": 379,
+      "aspect": 2.60422,
+      "layerRole": "groundcover",
+      "texelTier": "C",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0051,
+        0.058,
+        0.9949,
+        0.9868
+      ],
+      "baseUNorm": [
+        0.1256,
+        0.7143
+      ],
+      "trunkContactU": [
+        0.2786,
+        0.4113
+      ]
+    },
+    "shrub-juniper-mound-b": {
+      "nativeWidth": 984,
+      "nativeHeight": 376,
+      "aspect": 2.61702,
+      "layerRole": "groundcover",
+      "texelTier": "C",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0041,
+        0.0585,
+        0.9939,
+        0.9894
+      ],
+      "baseUNorm": [
+        0.0843,
+        0.9248
+      ],
+      "trunkContactU": [
+        0.1921,
+        0.5041
+      ]
+    },
+    "shrub-dwarf-pine-a": {
+      "nativeWidth": 639,
+      "nativeHeight": 405,
+      "aspect": 1.57778,
+      "layerRole": "groundcover",
+      "texelTier": "C",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0078,
+        0.0519,
+        0.9922,
+        0.9877
+      ],
+      "baseUNorm": [
+        0.0469,
+        0.9531
+      ],
+      "trunkContactU": [
+        0.277,
+        0.7653
+      ]
+    },
+    "shrub-dwarf-pine-b": {
+      "nativeWidth": 690,
+      "nativeHeight": 410,
+      "aspect": 1.68293,
+      "layerRole": "groundcover",
+      "texelTier": "C",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0087,
+        0.0512,
+        0.9913,
+        0.9878
+      ],
+      "baseUNorm": [
+        0.0884,
+        0.9
+      ],
+      "trunkContactU": [
+        0.1681,
+        0.8159
+      ]
+    },
+    "shrub-holly-berries-a": {
+      "nativeWidth": 842,
+      "nativeHeight": 387,
+      "aspect": 2.17571,
+      "layerRole": "groundcover",
+      "texelTier": "C",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0059,
+        0.0568,
+        0.9941,
+        0.9871
+      ],
+      "baseUNorm": [
+        0.0701,
+        0.962
+      ],
+      "trunkContactU": [
+        0.1924,
+        0.8539
+      ]
+    },
+    "shrub-holly-berries-b": {
+      "nativeWidth": 875,
+      "nativeHeight": 373,
+      "aspect": 2.34584,
+      "layerRole": "groundcover",
+      "texelTier": "C",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0057,
+        0.0617,
+        0.9943,
+        0.9866
+      ],
+      "baseUNorm": [
+        0.0114,
+        0.9646
+      ],
+      "trunkContactU": [
+        0.2366,
+        0.7589
+      ]
+    },
+    "sedge-golden-wide-a": {
+      "nativeWidth": 932,
+      "nativeHeight": 622,
+      "aspect": 1.49839,
+      "layerRole": "groundcover",
+      "texelTier": "B",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0064,
+        0.0707,
+        0.9946,
+        0.9775
+      ],
+      "baseUNorm": [
+        0.0644,
+        0.9367
+      ],
+      "trunkContactU": [
+        0.0848,
+        0.8165
+      ]
+    },
+    "sedge-golden-wide-b": {
+      "nativeWidth": 900,
+      "nativeHeight": 622,
+      "aspect": 1.44695,
+      "layerRole": "groundcover",
+      "texelTier": "B",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0078,
+        0.0707,
+        0.9856,
+        0.992
+      ],
+      "baseUNorm": [
+        0.0422,
+        0.9611
+      ],
+      "trunkContactU": [
+        0.2189,
+        0.8444
+      ]
+    },
+    "rocks-mossy-snow-a": {
+      "nativeWidth": 691,
+      "nativeHeight": 435,
+      "aspect": 1.58851,
+      "layerRole": "groundcover",
+      "texelTier": "C",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0072,
+        0.0483,
+        0.9913,
+        0.9885
+      ],
+      "baseUNorm": [
+        0.0275,
+        0.9913
+      ],
+      "trunkContactU": [
+        0.4385,
+        0.8944
+      ]
+    },
+    "rocks-mossy-snow-b": {
+      "nativeWidth": 723,
+      "nativeHeight": 422,
+      "aspect": 1.71327,
+      "layerRole": "groundcover",
+      "texelTier": "C",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0069,
+        0.0545,
+        0.9931,
+        0.9882
+      ],
+      "baseUNorm": [
+        0.0443,
+        0.9931
+      ],
+      "trunkContactU": [
+        0.426,
+        0.9668
+      ]
+    },
+    "bramble-thicket-wide-a": {
+      "nativeWidth": 903,
+      "nativeHeight": 420,
+      "aspect": 2.15,
+      "layerRole": "groundcover",
+      "texelTier": "C",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0078,
+        0.0667,
+        0.9945,
+        0.9881
+      ],
+      "baseUNorm": [
+        0.0078,
+        0.9779
+      ],
+      "trunkContactU": [
+        0.0642,
+        0.7996
+      ]
+    },
+    "bramble-thicket-wide-b": {
+      "nativeWidth": 895,
+      "nativeHeight": 441,
+      "aspect": 2.02948,
+      "layerRole": "groundcover",
+      "texelTier": "C",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0067,
+        0.068,
+        0.9944,
+        0.9864
+      ],
+      "baseUNorm": [
+        0.0335,
+        0.9542
+      ],
+      "trunkContactU": [
+        0.1676,
+        0.8201
+      ]
+    },
+    "snowdrift-pine-needles": {
+      "nativeWidth": 755,
+      "nativeHeight": 275,
+      "aspect": 2.74545,
+      "layerRole": "groundcover",
+      "texelTier": "C",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0066,
+        0.0036,
+        0.9934,
+        0.9818
+      ],
+      "baseUNorm": [
+        0.0808,
+        0.9497
+      ],
+      "trunkContactU": [
+        0.3735,
+        0.6675
+      ]
+    },
+    "snowdrift-trunk-saddle": {
+      "nativeWidth": 745,
+      "nativeHeight": 280,
+      "aspect": 2.66071,
+      "layerRole": "groundcover",
+      "texelTier": "C",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0148,
+        0.0036,
+        0.9933,
+        0.9821
+      ],
+      "baseUNorm": [
+        0.3423,
+        0.9181
+      ],
+      "trunkContactU": [
+        0.396,
+        0.5799
+      ]
+    },
+    "log-fallen-birch-snow": {
+      "nativeWidth": 752,
+      "nativeHeight": 387,
+      "aspect": 1.94315,
+      "layerRole": "groundcover",
+      "texelTier": "C",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0279,
+        0.0233,
+        0.984,
+        0.9871
+      ],
+      "baseUNorm": [
+        0.0598,
+        0.9082
+      ],
+      "trunkContactU": [
+        0.4176,
+        0.609
+      ]
+    },
+    "snowdrift-windswept-sedge": {
+      "nativeWidth": 769,
+      "nativeHeight": 416,
+      "aspect": 1.84856,
+      "layerRole": "groundcover",
+      "texelTier": "C",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0065,
+        0.0024,
+        0.9584,
+        0.988
+      ],
+      "baseUNorm": [
+        0.0676,
+        0.9441
+      ],
+      "trunkContactU": [
+        0.156,
+        0.6606
+      ]
+    },
+    "snowdrift-mossy-roots": {
+      "nativeWidth": 769,
+      "nativeHeight": 345,
+      "aspect": 2.22899,
+      "layerRole": "groundcover",
+      "texelTier": "C",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0078,
+        0.0029,
+        0.9844,
+        0.9826
+      ],
+      "baseUNorm": [
+        0.0728,
+        0.9376
+      ],
+      "trunkContactU": [
+        0.3615,
+        0.5007
+      ]
+    },
+    "snowdrift-stones-twigs": {
+      "nativeWidth": 779,
+      "nativeHeight": 390,
+      "aspect": 1.99744,
+      "layerRole": "groundcover",
+      "texelTier": "C",
+      "edgeConstraints": {
+        "top": "free",
+        "right": "free",
+        "bottom": "ground",
+        "left": "free"
+      },
+      "alphaBboxNorm": [
+        0.0295,
+        0.0,
+        0.9807,
+        0.9872
+      ],
+      "baseUNorm": [
+        0.0809,
+        0.9409
+      ],
+      "trunkContactU": [
+        0.4339,
+        0.6072
+      ]
+    },
+    "sky-wash-day": {
+      "nativeWidth": 512,
+      "nativeHeight": 341,
+      "aspect": 1.50147,
+      "layerRole": "backdrop",
+      "texelTier": "C"
+    },
+    "sky-wash-field": {
+      "nativeWidth": 1536,
+      "nativeHeight": 864,
+      "aspect": 1.77778,
+      "layerRole": "backdrop",
+      "texelTier": "B"
+    },
+    "paper-tooth": {
+      "nativeWidth": 512,
+      "nativeHeight": 512,
+      "aspect": 1.0,
+      "layerRole": "backdrop",
+      "texelTier": "C"
+    },
+    "snow-ground": {
+      "nativeWidth": 768,
+      "nativeHeight": 768,
+      "aspect": 1.0,
+      "layerRole": "backdrop",
+      "texelTier": "B"
+    }
+  },
+  "berryWidthPx": 662.0,
+  "berryHeightPx": 576.0,
+  "cardinalFrameWidthPx": 210.0,
+  "cardinalFrameHeightPx": 220.0,
+  "cardinalOffsetXInBerryPx": 190.0,
+  "cardinalOffsetYInBerryPx": 40.0,
+  "cardinalAlphaBboxNorm": [
+    0.1857,
+    0.2,
+    0.7476,
+    0.8636
+  ],
+  "berryRootU": 0.843,
+  "berryRootVThree": 0.0,
+  "berryPerchU": 0.4127,
+  "berryPerchVThree": 0.6875,
+  "sizes": {
+    "horizon-forest": [
+      3040,
+      600
+    ],
+    "hero-christmas-tree": [
+      896,
+      1115
+    ],
+    "hero-star-topper": [
+      91,
+      86
+    ],
+    "hero-ornaments-atlas": [
+      512,
+      384
+    ],
+    "trail-ribbon-continuous": [
+      512,
+      2048
+    ],
+    "mist-wisp": [
+      512,
+      256
+    ],
+    "snow-clumps-atlas": [
+      512,
+      512
+    ],
+    "footstep-splash-atlas": [
+      1024,
+      1024
+    ],
+    "trunk-shadows-atlas": [
+      1024,
+      1024
+    ],
+    "shrub-winterberry-perch": [
+      662,
+      576
+    ],
+    "cardinal-cel-sheet": [
+      840,
+      220
+    ],
+    "hero-tree-shadow": [
+      990,
+      230
+    ],
+    "grove-sage-spruces": [
+      654,
+      1106
+    ],
+    "grove-blue-spruces": [
+      652,
+      1116
+    ],
+    "grove-misty-mixed-a": [
+      422,
+      292
+    ],
+    "grove-misty-mixed-b": [
+      412,
+      280
+    ],
+    "grove-misty-spruces": [
+      640,
+      771
+    ],
+    "grove-blue-pines": [
+      627,
+      677
+    ],
+    "portal-birch-canopy-right": [
+      1237,
+      1536
+    ],
+    "portal-trunks-left-snowbase": [
+      573,
+      1374
+    ],
+    "birch-portal-heavy-snowbase": [
+      603,
+      1530
+    ],
+    "birch-lean-pair-snowbase": [
+      763,
+      1502
+    ],
+    "deciduous-spreading-forks-snowbase": [
+      765,
+      1458
+    ],
+    "alder-winter-buds-snowbase": [
+      474,
+      1455
+    ],
+    "birch-triple-slender-snowbase": [
+      580,
+      1459
+    ],
+    "birch-trio-snowbase": [
+      1031,
+      1442
+    ],
+    "birch-weeping-tall-snowbase": [
+      1146,
+      1468
+    ],
+    "birch-crooked-frosted-snowbase": [
+      1214,
+      1461
+    ],
+    "spruce-conical-snowbase": [
+      706,
+      1453
+    ],
+    "spruce-dense-snowbase": [
+      875,
+      1471
+    ],
+    "pine-sapling-slender-snowbase": [
+      819,
+      1445
+    ],
+    "pine-brown-tall-snowbase": [
+      572,
+      1440
+    ],
+    "spruce-wild-snowbase": [
+      910,
+      1437
+    ],
+    "spruce-sage-tall-snowbase": [
+      1012,
+      1470
+    ],
+    "bough-spruce-heavy-left": [
+      610,
+      641
+    ],
+    "bough-spruce-heavy-right": [
+      1052,
+      656
+    ],
+    "bough-pine-frosted-right": [
+      876,
+      580
+    ],
+    "spruce-full-skirt-a-barebase": [
+      347,
+      458
+    ],
+    "spruce-full-skirt-b-barebase": [
+      348,
+      449
+    ],
+    "spruce-full-skirt-c-barebase": [
+      336,
+      460
+    ],
+    "pine-frosted-slender-a-snowbase": [
+      707,
+      1439
+    ],
+    "pine-frosted-slender-b-snowbase": [
+      781,
+      1485
+    ],
+    "shrub-evergreen-berries": [
+      624,
+      445
+    ],
+    "sedge-meadow-tuft-a": [
+      294,
+      259
+    ],
+    "sedge-meadow-tuft-b": [
+      356,
+      262
+    ],
+    "twigs-winterberry-b": [
+      394,
+      267
+    ],
+    "shrub-juniper-mound-a": [
+      987,
+      379
+    ],
+    "shrub-juniper-mound-b": [
+      984,
+      376
+    ],
+    "shrub-dwarf-pine-a": [
+      639,
+      405
+    ],
+    "shrub-dwarf-pine-b": [
+      690,
+      410
+    ],
+    "shrub-holly-berries-a": [
+      842,
+      387
+    ],
+    "shrub-holly-berries-b": [
+      875,
+      373
+    ],
+    "sedge-golden-wide-a": [
+      932,
+      622
+    ],
+    "sedge-golden-wide-b": [
+      900,
+      622
+    ],
+    "rocks-mossy-snow-a": [
+      691,
+      435
+    ],
+    "rocks-mossy-snow-b": [
+      723,
+      422
+    ],
+    "bramble-thicket-wide-a": [
+      903,
+      420
+    ],
+    "bramble-thicket-wide-b": [
+      895,
+      441
+    ],
+    "snowdrift-pine-needles": [
+      755,
+      275
+    ],
+    "snowdrift-trunk-saddle": [
+      745,
+      280
+    ],
+    "log-fallen-birch-snow": [
+      752,
+      387
+    ],
+    "snowdrift-windswept-sedge": [
+      769,
+      416
+    ],
+    "snowdrift-mossy-roots": [
+      769,
+      345
+    ],
+    "snowdrift-stones-twigs": [
+      779,
+      390
+    ],
+    "sky-wash-day": [
+      512,
+      341
+    ],
+    "sky-wash-field": [
+      1536,
+      864
+    ],
+    "paper-tooth": [
+      512,
+      512
+    ],
+    "snow-ground": [
+      768,
+      768
+    ]
+  }
+}

@@ -1,0 +1,1147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Merry Christmas — Six Seeds</title>
+    <meta
+      name="description"
+      content="Merry Christmas from Six Seeds — scroll to walk along the snowy woodland trail into a quiet winter clearing."
+    />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  </head>
+  <body>
+    <!-- Fixed full-viewport Three.js 3D Metric Scenegraph + Living Watercolor Stage -->
+    <div class="viewport-stage" id="viewport-stage" data-card="c6d5" data-endmark="mono">
+      <div class="canvas-frame" id="canvas-frame">
+        <canvas
+          id="woodland-canvas"
+          class="woodland-canvas"
+          role="img"
+          aria-label="Interactive watercolor woodland walk: step past birch trunks and snow-dusted pine boughs along a curving snowy trail into a sunlit winter clearing with a decorated Christmas spruce, warm glowing lights, and a perched red cardinal"
+        ></canvas>
+      </div>
+
+      <!-- C2 Homeworld-style Animated Cold-Pressed Cotton Passe-Partout Mat Bars (present only in closer!) -->
+      <div class="c2-mat-layer" id="c2-mat-layer" aria-hidden="true">
+        <div class="c2-mat-bar c2-mat-bar--top" id="c2-mat-top"></div>
+        <div class="c2-mat-bar c2-mat-bar--bottom" id="c2-mat-bottom"></div>
+        <div class="c2-mat-bar c2-mat-bar--left" id="c2-mat-left"></div>
+        <div class="c2-mat-bar c2-mat-bar--right" id="c2-mat-right"></div>
+        <div class="c2-mat-bevel" id="c2-mat-bevel"></div>
+      </div>
+
+      <!-- C4 Animated Engraved SVG Folio Hairline Frame (1:1 pixel-space viewBox, zero dash-wrap!) -->
+      <svg
+        class="folio-frame-svg"
+        id="folio-frame-svg"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="folio-stroke-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" id="folio-stop-0" stop-color="#FAF6EC" stop-opacity="0.44" />
+            <stop offset="54%" id="folio-stop-1" stop-color="#FAF6EC" stop-opacity="0.30" />
+            <stop offset="76%" id="folio-stop-2" stop-color="#162436" stop-opacity="0.24" />
+            <stop offset="100%" id="folio-stop-3" stop-color="#162436" stop-opacity="0.32" />
+          </linearGradient>
+        </defs>
+        <path
+          id="folio-path-left"
+          class="folio-stroke-path"
+          d=""
+          fill="none"
+          stroke="url(#folio-stroke-grad)"
+          stroke-width="1"
+          stroke-linecap="square"
+        />
+        <path
+          id="folio-path-right"
+          class="folio-stroke-path"
+          d=""
+          fill="none"
+          stroke="url(#folio-stroke-grad)"
+          stroke-width="1"
+          stroke-linecap="square"
+        />
+      </svg>
+
+      <!-- Subtle opening scroll cue at 0% (shown only when ?autoplay=0; hidden in HTML to prevent cold-load flash) -->
+      <div class="walk-cue" id="walk-cue" hidden>
+        <button
+          type="button"
+          class="walk-cue-btn"
+          id="btn-walk-start"
+          aria-label="Scroll to walk along the woodland trail"
+        >
+          <span class="walk-cue-text">Scroll to walk</span>
+          <svg
+            class="walk-cue-chevron"
+            viewBox="0 0 20 20"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M5.5 7.5L10 12l4.5-4.5"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Fine-Press Editorial Holiday Card Overlay (hidden in HTML until dataset.card & initial frame sync) -->
+      <header class="greeting-overlay" id="greeting-overlay" aria-live="polite" hidden>
+        <div class="greeting-inner" id="greeting-inner">
+          <h1 class="greeting-title" id="greeting-title">
+            Merry <span class="title-break">Christmas</span>
+          </h1>
+          <span class="greeting-rule" id="greeting-rule" aria-hidden="true"></span>
+          <p class="greeting-wish" id="greeting-wish">
+            Peace and warmth to you this season.
+          </p>
+        </div>
+
+        <!-- C5 Verse Pull Quote (Romans 15:13 · shown only in ?card=c5) -->
+        <div class="c5-verse-block" id="c5-verse-block">
+          <blockquote class="c5-verse" id="c5-verse">
+            <span class="c5-opening-quote" aria-hidden="true">&ldquo;</span>May the God of hope fill you with all joy and peace in believing, so that by the power of the Holy Spirit you may abound in hope.&rdquo;
+          </blockquote>
+          <div class="c5-cite-row" id="c5-cite-row">
+            <span class="c5-cite-rule" aria-hidden="true"></span>
+            <p class="c5-cite">Romans 15:13</p>
+          </div>
+        </div>
+
+        <footer class="card-colophon" id="card-colophon">
+          <div class="brand-lockup" id="brand-lockup" aria-label="Six Seeds"></div>
+          <span class="colophon-brand" id="colophon-brand">
+            <span class="colophon-prefix">With warmth from </span>Six Seeds
+          </span>
+          <p class="c5-colophon-note" id="c5-colophon-note">
+            <span class="c5-sig-text">With warmth from your friends at Six&nbsp;</span><span class="c5-ss-tail"><span class="c5-sig-text">Seeds</span><span class="c5-endmark-wrap"><svg class="c5-endmark endmark-svg--colored" viewBox="0 0 1024 1027" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M477.097 342.066V614.406H749.438C899.847 614.406 1021.78 492.475 1021.78 342.066V331.172C1021.78 186.779 904.724 69.726 760.331 69.726H749.437C599.028 69.726 477.097 191.657 477.097 342.066Z" fill="var(--em-cream, #EED2A4)"/><path d="M0 699.458V372.65H326.809C507.3 372.65 653.617 518.967 653.617 699.458C653.617 879.95 507.3 1026.27 326.809 1026.27C146.317 1026.27 0 879.95 0 699.458Z" fill="#B5D2AD"/><path d="M477.097 409.182C557.539 450.915 618.434 525.103 642.439 614.406H477.097V409.182Z" fill="#A1BF99"/><path d="M785.316 181.002C789.342 179.934 793.98 182.176 793.814 186.038C793.649 187.429 792.952 188.722 791.91 189.69C788.321 193.023 784.712 196.4 781.145 199.775C731.249 247.15 662.638 317.424 636.004 345.61C605.163 377.468 594.109 389.4 591.646 393.14C590.353 394.545 588.771 394.588 586.361 393.392C582.251 391.293 579.191 390.491 577.67 391.398C573.776 392.555 568.757 390.428 568.757 387.928C568.634 386.603 568.974 385.225 569.598 383.951C570.833 380.81 567.672 371.706 568.563 370.031C578.271 360.261 599.545 336.799 612.619 322.782C661.163 273.116 714.1 227.093 772.681 188.989C776.86 186.282 781.093 183.602 785.316 181.002Z" fill="var(--em-tan, #806342)"/><path d="M697.149 568.85C719.548 569.509 742.103 567.468 764.138 562.685C887.405 537.937 985.917 418.93 985.197 289.776C986.288 198.996 986.86 108.216 986.914 17.437L986.903 0L969.488 0.011C964.754 0.008 960.02 0.007 955.285 0.007C869.24 0.007 783.194 0.472 697.149 1.403C557.279 0.027 430.898 116.074 418.779 251.565C417.387 264.314 416.887 277.004 417.241 289.776C417.576 301.424 417.92 313.071 418.272 324.719H431.344C431.696 313.071 432.039 301.424 432.374 289.776C432.732 277.68 433.88 265.764 435.834 253.885C454.619 127.66 573.336 29.603 697.149 33.47C782.125 34.389 867.102 34.854 952.079 34.865C952.192 119.836 952.76 204.806 953.78 289.776C957.145 404.471 874.192 516.098 760.048 545.966C739.646 551.573 718.49 554.734 697.149 555.385L690.613 555.581V568.653L697.149 568.85Z" fill="var(--em-tan, #806342)"/><path d="M52.289 303.785C161.225 304.355 270.162 305.209 379.098 306.348C518.054 305.841 649.277 400.724 693.438 529.896C706.81 567.532 713.193 607.471 712.442 647.169C713.169 686.068 713.859 724.969 714.513 763.868C715.689 833.905 716.748 903.941 717.689 973.978L717.846 985.601L705.906 985.761C596.97 987.225 488.034 988.404 379.098 989.299C196.82 995.309 30.344 830.686 34.859 647.169C34.859 538.233 35.144 429.296 35.714 320.36L35.628 303.872L52.289 303.785ZM677.313 535.915C631.13 414.88 506.448 331.227 379.098 334.373C275.714 335.454 172.329 336.276 68.945 336.844C69.459 440.285 69.719 543.727 69.719 647.169C65.769 811.808 213.219 961.111 379.098 958.656C476.292 959.455 573.486 960.484 670.681 961.736C642.043 924.922 629.772 910.245 611.66 889.702C543.006 812.084 469.556 738.567 391.271 669.31L374.413 654.554C370.2 650.233 372.312 643.3 377.529 643.051C379.209 642.801 380.916 643.215 382.318 644.143L401.047 656.794C487.949 716.71 567.655 787.311 637.797 866.636C655.142 886.306 678.947 911.463 694.656 935.334C695.459 878.179 696.339 821.023 697.3 763.868C697.953 724.969 698.644 686.068 699.37 647.169C698.665 608.993 691.185 571.159 677.313 535.915Z" fill="#4F7147"/></svg><svg class="c5-endmark endmark-svg--mono" viewBox="32 0 958 992" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M52.289 303.785C161.225 304.355 270.162 305.209 379.098 306.348C518.054 305.841 649.277 400.724 693.438 529.896C706.81 567.532 713.193 607.471 712.442 647.169C713.169 686.068 713.859 724.969 714.513 763.868C715.689 833.905 716.748 903.941 717.689 973.978L717.846 985.601L705.906 985.761C596.97 987.225 488.034 988.404 379.098 989.299C196.82 995.309 30.344 830.686 34.859 647.169C34.859 538.233 35.144 429.296 35.714 320.36L35.628 303.872L52.289 303.785Z M668 912C572 802 478 708 370 618C356 607 338 614 336 631C335 643 341 654 352 662C454 742 548 834 634 940C646 954 667 954 676 941C683 932 680 922 668 912Z"/><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M764.138 562.685C887.405 537.937 985.917 418.93 985.197 289.776C986.288 198.996 986.86 108.216 986.914 17.437L986.903 0L969.488 0.011C964.754 0.008 960.02 0.007 955.285 0.007C869.24 0.007 783.194 0.472 697.149 1.403C557.279 0.027 430.898 116.074 418.779 251.565C562 256 710 374 764.138 562.685Z M832 142C822 132 804 132 792 143C740 190 694 238 656 286C647 297 649 313 661 321C673 329 688 326 697 315C733 270 778 224 830 179C842 169 842 153 832 142Z"/></svg></span></span>
+          </p>
+          <span class="colophon-sep" id="colophon-sep" aria-hidden="true"></span>
+          <button
+            type="button"
+            class="replay-link"
+            id="btn-walk-again"
+            aria-label="Walk the trail again from the start"
+          >
+            <span>Replay</span>
+          </button>
+        </footer>
+
+        <!-- C6 Magazine Spreads (D1 Mist · D2 Sky · C6c Cotton-Rag Bookplate · C6d Translucent Vellum — ZERO CSS scrims!) -->
+        <section class="c6-spread" id="c6-spread" aria-label="Holiday greeting">
+          <div class="c6-sheet" id="c6-sheet">
+            <div class="c6-top-group" id="c6-top-group">
+              <h1 class="c6-headline" id="c6-headline">
+                <span class="c6-hl-line">Merry</span>
+                <span class="c6-hl-line">Christmas</span>
+              </h1>
+              <span class="c6-rule c6-rule--upper" id="c6-rule-upper" aria-hidden="true"></span>
+              <figure class="c6-quote-figure" id="c6-quote-figure">
+                <span class="c6-drop-quote" aria-hidden="true">&ldquo;</span>
+                <blockquote class="c6-verse" id="c6-verse">
+                  <span class="c6-inline-open-quote" aria-hidden="true">&ldquo;</span>May the God of hope fill you with all joy and peace in believing, so that by the power of the Holy Spirit you may abound in hope.<span class="c6-inline-close-quote" aria-hidden="true">&rdquo;</span>
+                </blockquote>
+                <figcaption class="c6-cite-row" id="c6-cite-row">
+                  <span class="c6-cite-rule" aria-hidden="true"></span>
+                  <span class="c6-cite">Romans 15:13</span>
+                </figcaption>
+              </figure>
+              <span class="c6-rule c6-rule--lower" id="c6-rule-lower" aria-hidden="true"></span>
+            </div>
+
+            <div class="c6-note-group" id="c6-note-group">
+              <p class="c6-note" id="c6-note">
+                Wishing you a season full of light, wonder, and peace. We can&rsquo;t wait to see what God has in store for your church in the&nbsp;new&nbsp;year.
+              </p>
+              <div class="c6-footer-row" id="c6-footer-row">
+                <p class="c6-signature" id="c6-signature">
+                  <span class="c6-sig-text">&mdash;&nbsp;Your friends at Six&nbsp;</span><span class="c6-ss-tail"><span class="c6-sig-text">Seeds</span><span class="c6-endmark-wrap"><svg class="c6-endmark endmark-svg--colored" viewBox="0 0 1024 1027" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M477.097 342.066V614.406H749.438C899.847 614.406 1021.78 492.475 1021.78 342.066V331.172C1021.78 186.779 904.724 69.726 760.331 69.726H749.437C599.028 69.726 477.097 191.657 477.097 342.066Z" fill="var(--em-cream, #EED2A4)"/><path d="M0 699.458V372.65H326.809C507.3 372.65 653.617 518.967 653.617 699.458C653.617 879.95 507.3 1026.27 326.809 1026.27C146.317 1026.27 0 879.95 0 699.458Z" fill="#B5D2AD"/><path d="M477.097 409.182C557.539 450.915 618.434 525.103 642.439 614.406H477.097V409.182Z" fill="#A1BF99"/><path d="M785.316 181.002C789.342 179.934 793.98 182.176 793.814 186.038C793.649 187.429 792.952 188.722 791.91 189.69C788.321 193.023 784.712 196.4 781.145 199.775C731.249 247.15 662.638 317.424 636.004 345.61C605.163 377.468 594.109 389.4 591.646 393.14C590.353 394.545 588.771 394.588 586.361 393.392C582.251 391.293 579.191 390.491 577.67 391.398C573.776 392.555 568.757 390.428 568.757 387.928C568.634 386.603 568.974 385.225 569.598 383.951C570.833 380.81 567.672 371.706 568.563 370.031C578.271 360.261 599.545 336.799 612.619 322.782C661.163 273.116 714.1 227.093 772.681 188.989C776.86 186.282 781.093 183.602 785.316 181.002Z" fill="var(--em-tan, #806342)"/><path d="M697.149 568.85C719.548 569.509 742.103 567.468 764.138 562.685C887.405 537.937 985.917 418.93 985.197 289.776C986.288 198.996 986.86 108.216 986.914 17.437L986.903 0L969.488 0.011C964.754 0.008 960.02 0.007 955.285 0.007C869.24 0.007 783.194 0.472 697.149 1.403C557.279 0.027 430.898 116.074 418.779 251.565C417.387 264.314 416.887 277.004 417.241 289.776C417.576 301.424 417.92 313.071 418.272 324.719H431.344C431.696 313.071 432.039 301.424 432.374 289.776C432.732 277.68 433.88 265.764 435.834 253.885C454.619 127.66 573.336 29.603 697.149 33.47C782.125 34.389 867.102 34.854 952.079 34.865C952.192 119.836 952.76 204.806 953.78 289.776C957.145 404.471 874.192 516.098 760.048 545.966C739.646 551.573 718.49 554.734 697.149 555.385L690.613 555.581V568.653L697.149 568.85Z" fill="var(--em-tan, #806342)"/><path d="M52.289 303.785C161.225 304.355 270.162 305.209 379.098 306.348C518.054 305.841 649.277 400.724 693.438 529.896C706.81 567.532 713.193 607.471 712.442 647.169C713.169 686.068 713.859 724.969 714.513 763.868C715.689 833.905 716.748 903.941 717.689 973.978L717.846 985.601L705.906 985.761C596.97 987.225 488.034 988.404 379.098 989.299C196.82 995.309 30.344 830.686 34.859 647.169C34.859 538.233 35.144 429.296 35.714 320.36L35.628 303.872L52.289 303.785ZM677.313 535.915C631.13 414.88 506.448 331.227 379.098 334.373C275.714 335.454 172.329 336.276 68.945 336.844C69.459 440.285 69.719 543.727 69.719 647.169C65.769 811.808 213.219 961.111 379.098 958.656C476.292 959.455 573.486 960.484 670.681 961.736C642.043 924.922 629.772 910.245 611.66 889.702C543.006 812.084 469.556 738.567 391.271 669.31L374.413 654.554C370.2 650.233 372.312 643.3 377.529 643.051C379.209 642.801 380.916 643.215 382.318 644.143L401.047 656.794C487.949 716.71 567.655 787.311 637.797 866.636C655.142 886.306 678.947 911.463 694.656 935.334C695.459 878.179 696.339 821.023 697.3 763.868C697.953 724.969 698.644 686.068 699.37 647.169C698.665 608.993 691.185 571.159 677.313 535.915Z" fill="#4F7147"/></svg><svg class="c6-endmark endmark-svg--mono" viewBox="32 0 958 992" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M52.289 303.785C161.225 304.355 270.162 305.209 379.098 306.348C518.054 305.841 649.277 400.724 693.438 529.896C706.81 567.532 713.193 607.471 712.442 647.169C713.169 686.068 713.859 724.969 714.513 763.868C715.689 833.905 716.748 903.941 717.689 973.978L717.846 985.601L705.906 985.761C596.97 987.225 488.034 988.404 379.098 989.299C196.82 995.309 30.344 830.686 34.859 647.169C34.859 538.233 35.144 429.296 35.714 320.36L35.628 303.872L52.289 303.785Z M668 912C572 802 478 708 370 618C356 607 338 614 336 631C335 643 341 654 352 662C454 742 548 834 634 940C646 954 667 954 676 941C683 932 680 922 668 912Z"/><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M764.138 562.685C887.405 537.937 985.917 418.93 985.197 289.776C986.288 198.996 986.86 108.216 986.914 17.437L986.903 0L969.488 0.011C964.754 0.008 960.02 0.007 955.285 0.007C869.24 0.007 783.194 0.472 697.149 1.403C557.279 0.027 430.898 116.074 418.779 251.565C562 256 710 374 764.138 562.685Z M832 142C822 132 804 132 792 143C740 190 694 238 656 286C647 297 649 313 661 321C673 329 688 326 697 315C733 270 778 224 830 179C842 169 842 153 832 142Z"/></svg></span></span>
+                </p>
+                <span class="c6-footer-sep" id="c6-footer-sep" aria-hidden="true"></span>
+                <button
+                  type="button"
+                  class="replay-link c6-replay-link"
+                  id="btn-c6-replay"
+                  aria-label="Walk the trail again from the start"
+                >
+                  <span>Replay</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </header>
+
+      <!-- Quiet fine-press Resume control shown ONLY when user interrupts/pauses autoplay mid-walk -->
+      <button
+        type="button"
+        class="paused-resume-btn"
+        id="btn-paused-resume"
+        aria-label="Resume the woodland walk animation from here"
+        hidden
+      >
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path
+            d="M5.25 3.75L11.75 8l-6.5 4.25V3.75Z"
+            stroke="currentColor"
+            stroke-width="1.35"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>Resume walk</span>
+      </button>
+
+      <!-- Graceful watercolor paper / winter-mist dissolve veil for seamless Replay -->
+      <div class="replay-veil" id="replay-veil" aria-hidden="true"></div>
+
+      <!-- Unified 3D Woodland Studio HUD: strictly hidden in production (?debug=1 or Shift+D) -->
+      <aside
+        class="studio-corner"
+        id="studio-corner"
+        aria-label="Woodland Studio"
+        hidden
+      >
+        <div class="studio-panel" id="studio-panel">
+          <div class="studio-header">
+            <h2 class="studio-title">Woodland Studio</h2>
+            <div class="studio-header-right">
+              <span class="studio-scroll-pct" id="debug-scroll-pct">0%</span>
+              <button
+                type="button"
+                class="studio-reset-btn"
+                id="btn-studio-restart"
+                aria-label="Restart walk animation from start"
+                title="Restart walk from 0%"
+              >
+                Restart
+              </button>
+              <button
+                type="button"
+                class="studio-close-btn"
+                id="btn-studio-close"
+                aria-label="Close Woodland Studio (Shift+D)"
+                title="Close Studio (Shift+D)"
+              >
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 4l8 8m0-8l-8 8"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="studio-body" id="studio-body">
+            <!-- 1. Card & Scene (open by default) -->
+            <details class="studio-group" id="studio-group-scene" data-group="card-scene" data-modified="false" open>
+              <summary class="studio-group-summary">
+                <span class="studio-group-title-wrap">
+                  <svg class="studio-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 4l4.5 4L6 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span class="studio-group-label">Card &amp; Scene</span>
+                </span>
+                <span class="studio-mod-dot" aria-hidden="true"></span>
+              </summary>
+              <div class="studio-group-content">
+                <div class="studio-bar studio-bar-stack">
+                  <span class="studio-mini-label">Card Layout</span>
+                  <div class="studio-segmented studio-segmented-2" role="group" aria-label="Holiday card layout archetype">
+                    <button type="button" class="studio-seg-btn" id="btn-card-c2" aria-pressed="false">C2 · Mat</button>
+                    <button type="button" class="studio-seg-btn" id="btn-card-c4" aria-pressed="false">C4 · Folio</button>
+                    <button type="button" class="studio-seg-btn" id="btn-card-c5" aria-pressed="false">C5 · Verse</button>
+                    <button type="button" class="studio-seg-btn" id="btn-card-c6d1" aria-pressed="false">D1 · Mist</button>
+                    <button type="button" class="studio-seg-btn" id="btn-card-c6d2" aria-pressed="false">D2 · Sky</button>
+                    <button type="button" class="studio-seg-btn" id="btn-card-c6d3" aria-pressed="false">D3 · Script</button>
+                    <button type="button" class="studio-seg-btn" id="btn-card-c6d4" aria-pressed="false">D4 · Serif Sig</button>
+                    <button type="button" class="studio-seg-btn is-active" id="btn-card-c6d5" aria-pressed="true">D5 · Note</button>
+                    <button type="button" class="studio-seg-btn" id="btn-card-c6c" aria-pressed="false">C6c · Plate</button>
+                    <button type="button" class="studio-seg-btn" id="btn-card-c6d" aria-pressed="false">C6d · Vellum</button>
+                  </div>
+                </div>
+
+                <div class="studio-bar">
+                  <span class="studio-mini-label">Endmark</span>
+                  <div class="studio-segmented studio-segmented-3" role="group" aria-label="Six Seeds signature leaf endmark style">
+                    <button type="button" class="studio-seg-btn" id="btn-endmark-colored" aria-pressed="false">Colored</button>
+                    <button type="button" class="studio-seg-btn is-active" id="btn-endmark-mono" aria-pressed="true">Mono</button>
+                    <button type="button" class="studio-seg-btn" id="btn-endmark-off" aria-pressed="false">Off</button>
+                  </div>
+                </div>
+
+                <div class="studio-bar">
+                  <span class="studio-mini-label">Selectable Text</span>
+                  <div class="studio-segmented" role="group" aria-label="Allow direct mouse selection of greeting copy">
+                    <button type="button" class="studio-seg-btn is-active" id="btn-selecttext-off" aria-pressed="true">Off</button>
+                    <button type="button" class="studio-seg-btn" id="btn-selecttext-on" aria-pressed="false">On</button>
+                  </div>
+                </div>
+
+                <label class="studio-slider-row" id="studio-c6-shift-row" for="ctrl-c6-shift" hidden>
+                  <span class="studio-slider-meta">
+                    <span class="studio-mini-label">C6 Tree Shift</span>
+                    <output class="studio-slider-val" id="val-c6-shift">1.00×</output>
+                  </span>
+                  <input
+                    type="range"
+                    id="ctrl-c6-shift"
+                    class="studio-range"
+                    min="0.00"
+                    max="1.50"
+                    step="0.05"
+                    value="1.00"
+                  />
+                </label>
+
+                <label class="studio-slider-row" for="ctrl-walk-duration">
+                  <span class="studio-slider-meta">
+                    <span class="studio-mini-label">Walk Duration</span>
+                    <output class="studio-slider-val" id="val-walk-duration">12s</output>
+                  </span>
+                  <input
+                    type="range"
+                    id="ctrl-walk-duration"
+                    class="studio-range"
+                    min="6"
+                    max="30"
+                    step="1"
+                    value="12"
+                  />
+                </label>
+
+                <div class="studio-bar">
+                  <span class="studio-mini-label">Mode</span>
+                  <div class="studio-segmented" role="group" aria-label="Scene layout mode">
+                    <button type="button" class="studio-seg-btn" id="btn-mode-manual" aria-pressed="false">Manual</button>
+                    <button type="button" class="studio-seg-btn is-active" id="btn-mode-procedural" aria-pressed="true">Procedural</button>
+                  </div>
+                </div>
+
+                <!-- Procedural Controls (visible when Mode = Procedural) -->
+                <div class="studio-section studio-procedural-group" id="studio-procedural-controls">
+                  <div class="studio-bar">
+                    <span class="studio-mini-label">Opening</span>
+                    <div class="studio-segmented" role="group" aria-label="Procedural opening framing">
+                      <button type="button" class="studio-seg-btn" id="btn-opening-keyhole" aria-pressed="false">Keyhole</button>
+                      <button type="button" class="studio-seg-btn is-active" id="btn-opening-obscured" aria-pressed="true">Obscured</button>
+                    </div>
+                  </div>
+
+                  <div class="studio-bar">
+                    <span class="studio-mini-label">Seed</span>
+                    <div class="studio-stepper">
+                      <button type="button" class="studio-step-btn" id="btn-seed-prev" aria-label="Previous seed">
+                        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                          <path d="M10 3.5L5.5 8 10 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span>Prev</span>
+                      </button>
+                      <output class="studio-seed-value" id="studio-seed-value">#1225</output>
+                      <button type="button" class="studio-step-btn" id="btn-seed-next" aria-label="Next seed">
+                        <span>Next</span>
+                        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                          <path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="studio-presets" id="studio-presets" role="group" aria-label="Curated forest presets"></div>
+
+                  <div class="studio-sliders">
+                    <label class="studio-slider-row" for="slider-density">
+                      <span class="studio-slider-meta">
+                        <span class="studio-mini-label">Density</span>
+                        <output class="studio-slider-val" id="studio-density-val">1.00×</output>
+                      </span>
+                      <input type="range" id="slider-density" class="studio-range" min="0.60" max="1.45" step="0.05" value="1.00" />
+                    </label>
+
+                    <label class="studio-slider-row" for="slider-bend">
+                      <span class="studio-slider-meta">
+                        <span class="studio-mini-label">Trail Bend</span>
+                        <output class="studio-slider-val" id="studio-bend-val">1.00×</output>
+                      </span>
+                      <input type="range" id="slider-bend" class="studio-range" min="0.40" max="1.45" step="0.05" value="1.00" />
+                    </label>
+
+                    <label class="studio-slider-row" for="slider-corridor">
+                      <span class="studio-slider-meta">
+                        <span class="studio-mini-label">Corridor</span>
+                        <output class="studio-slider-val" id="studio-corridor-val">0.55×</output>
+                      </span>
+                      <input type="range" id="slider-corridor" class="studio-range" min="0.55" max="1.40" step="0.05" value="0.55" />
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- 2. Twilight & Sky (open by default) -->
+            <details class="studio-group" id="studio-group-twilight" data-group="twilight-sky" data-modified="false" open>
+              <summary class="studio-group-summary">
+                <span class="studio-group-title-wrap">
+                  <svg class="studio-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 4l4.5 4L6 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span class="studio-group-label">Twilight &amp; Sky</span>
+                </span>
+                <span class="studio-mod-dot" aria-hidden="true"></span>
+              </summary>
+              <div class="studio-group-content" id="studio-look-controls">
+                <div class="studio-bar">
+                  <span class="studio-mini-label">Twilight</span>
+                  <div class="studio-segmented studio-segmented-3" role="group" aria-label="Twilight progression mode">
+                    <button type="button" class="studio-seg-btn" id="btn-twilight-day" aria-pressed="false">Day</button>
+                    <button type="button" class="studio-seg-btn is-active" id="btn-twilight-auto" aria-pressed="true">Auto</button>
+                    <button type="button" class="studio-seg-btn" id="btn-twilight-night" aria-pressed="false">Night</button>
+                  </div>
+                </div>
+
+                <div class="studio-footstep-group" id="studio-twilight-auto-controls">
+                  <div class="studio-slider-grid">
+                    <label class="studio-slider-row" for="ctrl-tw-start">
+                      <span class="studio-slider-meta">
+                        <span class="studio-mini-label">Auto Dusk Start</span>
+                        <output class="studio-slider-val" id="val-tw-start">0.00</output>
+                      </span>
+                      <input type="range" id="ctrl-tw-start" class="studio-range" min="0.00" max="1.00" step="0.02" value="0.00" />
+                    </label>
+
+                    <label class="studio-slider-row" for="ctrl-tw-end">
+                      <span class="studio-slider-meta">
+                        <span class="studio-mini-label">Auto Dusk End</span>
+                        <output class="studio-slider-val" id="val-tw-end">1.00</output>
+                      </span>
+                      <input type="range" id="ctrl-tw-end" class="studio-range" min="0.00" max="1.00" step="0.02" value="1.00" />
+                    </label>
+                  </div>
+                </div>
+
+                <div class="studio-slider-grid" id="studio-twilight-depth-controls">
+                  <label class="studio-slider-row" for="ctrl-twilight-depth">
+                    <span class="studio-slider-meta">
+                      <span class="studio-mini-label">Twilight Depth</span>
+                      <output class="studio-slider-val" id="val-twilight-depth">1.00</output>
+                    </span>
+                    <input type="range" id="ctrl-twilight-depth" class="studio-range" min="0.00" max="1.00" step="0.05" value="1.00" />
+                  </label>
+
+                  <label class="studio-slider-row" for="ctrl-hero-twilight">
+                    <span class="studio-slider-meta">
+                      <span class="studio-mini-label">Tree Twilight</span>
+                      <output class="studio-slider-val" id="val-hero-twilight">0.45</output>
+                    </span>
+                    <input type="range" id="ctrl-hero-twilight" class="studio-range" min="0.00" max="1.00" step="0.05" value="0.45" />
+                  </label>
+                </div>
+
+                <div class="studio-bar">
+                  <span class="studio-mini-label">Sky Style</span>
+                  <div class="studio-segmented studio-segmented-3" role="group" aria-label="Sky wash rendering style">
+                    <button type="button" class="studio-seg-btn" id="btn-sky-wash" aria-pressed="false">Wash</button>
+                    <button type="button" class="studio-seg-btn is-active" id="btn-sky-proc-wash" aria-pressed="true">Proc Wash</button>
+                    <button type="button" class="studio-seg-btn" id="btn-sky-procedural" aria-pressed="false">Procedural</button>
+                  </div>
+                </div>
+
+                <div class="studio-bar">
+                  <span class="studio-mini-label">Bethlehem Star</span>
+                  <div class="studio-segmented studio-segmented-3" role="group" aria-label="Bethlehem sky star placement">
+                    <button type="button" class="studio-seg-btn" id="btn-star-right" aria-pressed="false">Upper-R</button>
+                    <button type="button" class="studio-seg-btn is-active" id="btn-star-left" aria-pressed="true">Upper-L</button>
+                    <button type="button" class="studio-seg-btn" id="btn-star-off" aria-pressed="false">Off</button>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- 3. Hero Tree & Ground -->
+            <details class="studio-group" id="studio-group-hero" data-group="hero-ground" data-modified="false">
+              <summary class="studio-group-summary">
+                <span class="studio-group-title-wrap">
+                  <svg class="studio-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 4l4.5 4L6 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span class="studio-group-label">Hero Tree &amp; Ground</span>
+                </span>
+                <span class="studio-mod-dot" aria-hidden="true"></span>
+              </summary>
+              <div class="studio-group-content">
+                <div class="studio-bar">
+                  <span class="studio-mini-label">Ornaments</span>
+                  <div class="studio-segmented studio-segmented-3" role="group" aria-label="Tree ornaments mode">
+                    <button type="button" class="studio-seg-btn is-active" id="btn-ornaments-off" aria-pressed="true">Off</button>
+                    <button type="button" class="studio-seg-btn" id="btn-ornaments-minimal" aria-pressed="false">Minimal</button>
+                    <button type="button" class="studio-seg-btn" id="btn-ornaments-full" aria-pressed="false">Full</button>
+                  </div>
+                </div>
+
+                <div class="studio-bar">
+                  <span class="studio-mini-label">Lights</span>
+                  <div class="studio-segmented" role="group" aria-label="String lights style">
+                    <button type="button" class="studio-seg-btn is-active" id="btn-lights-c7" aria-pressed="true">C7 Multi</button>
+                    <button type="button" class="studio-seg-btn" id="btn-lights-warm" aria-pressed="false">Warm</button>
+                  </div>
+                </div>
+
+                <div class="studio-bar">
+                  <span class="studio-mini-label">Tree Topper</span>
+                  <div class="studio-segmented" role="group" aria-label="Christmas tree star topper">
+                    <button type="button" class="studio-seg-btn is-active" id="btn-topper-on" aria-pressed="true">On</button>
+                    <button type="button" class="studio-seg-btn" id="btn-topper-off" aria-pressed="false">Off</button>
+                  </div>
+                </div>
+
+                <div class="studio-footstep-group" id="studio-topper-controls">
+                  <div class="studio-slider-grid">
+                    <label class="studio-slider-row" for="ctrl-topper-radius">
+                      <span class="studio-slider-meta">
+                        <span class="studio-mini-label">Topper Radius</span>
+                        <output class="studio-slider-val" id="val-topper-radius">0.40×</output>
+                      </span>
+                      <input type="range" id="ctrl-topper-radius" class="studio-range" min="0.20" max="2.50" step="0.05" value="0.40" />
+                    </label>
+
+                    <label class="studio-slider-row" for="ctrl-topper-glow">
+                      <span class="studio-slider-meta">
+                        <span class="studio-mini-label">Topper Glow</span>
+                        <output class="studio-slider-val" id="val-topper-glow">1.40×</output>
+                      </span>
+                      <input type="range" id="ctrl-topper-glow" class="studio-range" min="0.00" max="2.50" step="0.05" value="1.40" />
+                    </label>
+                  </div>
+                </div>
+
+                <div class="studio-slider-grid">
+                  <label class="studio-slider-row" for="ctrl-hero-mist">
+                    <span class="studio-slider-meta">
+                      <span class="studio-mini-label">Tree Mist</span>
+                      <output class="studio-slider-val" id="val-hero-mist">0.75</output>
+                    </span>
+                    <input type="range" id="ctrl-hero-mist" class="studio-range" min="0.00" max="1.00" step="0.05" value="0.75" />
+                  </label>
+
+                  <label class="studio-slider-row" for="ctrl-gi-shadow">
+                    <span class="studio-slider-meta">
+                      <span class="studio-mini-label">GI Shadow</span>
+                      <output class="studio-slider-val" id="val-gi-shadow">0.00</output>
+                    </span>
+                    <input type="range" id="ctrl-gi-shadow" class="studio-range" min="0.00" max="2.00" step="0.05" value="0.00" />
+                  </label>
+
+                  <label class="studio-slider-row" for="ctrl-cast-shadow">
+                    <span class="studio-slider-meta">
+                      <span class="studio-mini-label">Cast Shadow</span>
+                      <output class="studio-slider-val" id="val-cast-shadow">0.00</output>
+                    </span>
+                    <input type="range" id="ctrl-cast-shadow" class="studio-range" min="0.00" max="2.00" step="0.05" value="0.00" />
+                  </label>
+
+                  <label class="studio-slider-row" for="ctrl-clutter-density">
+                    <span class="studio-slider-meta">
+                      <span class="studio-mini-label">Ground Clutter</span>
+                      <output class="studio-slider-val" id="val-clutter-density">1.00×</output>
+                    </span>
+                    <input type="range" id="ctrl-clutter-density" class="studio-range" min="0.00" max="2.00" step="0.05" value="1.00" />
+                  </label>
+
+                    <label class="studio-slider-row" for="ctrl-snowdrifts">
+                      <span class="studio-slider-meta">
+                        <span class="studio-mini-label">Snowdrifts</span>
+                        <output class="studio-slider-val" id="val-snowdrifts">0.00×</output>
+                      </span>
+                      <input type="range" id="ctrl-snowdrifts" class="studio-range" min="0.00" max="2.00" step="0.05" value="0.00" />
+                    </label>
+                  </div>
+
+                <div class="studio-bar">
+                  <span class="studio-mini-label">Cardinal</span>
+                  <div class="studio-segmented" role="group" aria-label="Cardinal placement in walk">
+                    <button type="button" class="studio-seg-btn is-active" id="btn-cardinal-start" aria-pressed="true">Start</button>
+                    <button type="button" class="studio-seg-btn" id="btn-cardinal-end" aria-pressed="false">End</button>
+                  </div>
+                </div>
+
+                <div class="studio-footstep-group" id="studio-cardinal-start-controls">
+                  <div class="studio-bar">
+                    <span class="studio-mini-label">Preset</span>
+                    <div class="studio-segmented studio-segmented-3" role="group" aria-label="Cardinal start framing preset">
+                      <button type="button" class="studio-seg-btn is-active" id="btn-cardinal-preset-left" aria-pressed="true">Left Birch</button>
+                      <button type="button" class="studio-seg-btn" id="btn-cardinal-preset-right" aria-pressed="false">Right Portal</button>
+                      <button type="button" class="studio-seg-btn" id="btn-cardinal-preset-mid" aria-pressed="false">Mid Guide</button>
+                    </div>
+                  </div>
+
+                  <div class="studio-bar">
+                    <span class="studio-mini-label">Side</span>
+                    <div class="studio-bar-actions">
+                      <div class="studio-segmented" role="group" aria-label="Cardinal perch facing side">
+                        <button type="button" class="studio-seg-btn" id="btn-cardinal-side-right" aria-pressed="false">Right</button>
+                        <button type="button" class="studio-seg-btn is-active" id="btn-cardinal-side-left" aria-pressed="true">Left</button>
+                      </div>
+                      <button type="button" class="studio-reset-btn" id="btn-cardinal-start-reset" aria-label="Reset start cardinal framing to active preset defaults">Reset</button>
+                    </div>
+                  </div>
+
+                  <div class="studio-slider-grid">
+                    <label class="studio-slider-row" for="ctrl-cardinal-z">
+                      <span class="studio-slider-meta">
+                        <span class="studio-mini-label">Depth (Z)</span>
+                        <output class="studio-slider-val" id="val-cardinal-z">0.40m</output>
+                      </span>
+                      <input type="range" id="ctrl-cardinal-z" class="studio-range" min="-3.20" max="2.80" step="0.05" value="0.40" />
+                    </label>
+
+                    <label class="studio-slider-row" for="ctrl-cardinal-x">
+                      <span class="studio-slider-meta">
+                        <span class="studio-mini-label">Offset (X)</span>
+                        <output class="studio-slider-val" id="val-cardinal-x">-1.14m</output>
+                      </span>
+                      <input type="range" id="ctrl-cardinal-x" class="studio-range" min="-2.40" max="2.40" step="0.05" value="-1.14" />
+                    </label>
+
+                    <label class="studio-slider-row" for="ctrl-cardinal-y">
+                      <span class="studio-slider-meta">
+                        <span class="studio-mini-label">Height (Y)</span>
+                        <output class="studio-slider-val" id="val-cardinal-y">+0.00m</output>
+                      </span>
+                      <input type="range" id="ctrl-cardinal-y" class="studio-range" min="-0.50" max="1.60" step="0.05" value="0.00" />
+                    </label>
+
+                    <label class="studio-slider-row" for="ctrl-cardinal-scale">
+                      <span class="studio-slider-meta">
+                        <span class="studio-mini-label">Scale</span>
+                        <output class="studio-slider-val" id="val-cardinal-scale">0.64×</output>
+                      </span>
+                      <input type="range" id="ctrl-cardinal-scale" class="studio-range" min="0.50" max="1.50" step="0.05" value="0.64" />
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- 4. Fog & Tree LOD -->
+            <details class="studio-group" id="studio-group-fog-lod" data-group="fog-lod" data-modified="false">
+              <summary class="studio-group-summary">
+                <span class="studio-group-title-wrap">
+                  <svg class="studio-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 4l4.5 4L6 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span class="studio-group-label">Fog &amp; Tree LOD</span>
+                </span>
+                <span class="studio-mod-dot" aria-hidden="true"></span>
+              </summary>
+              <div class="studio-group-content">
+                <div class="studio-bar studio-bar-stack">
+                  <span class="studio-mini-label">Clearing Fog</span>
+                  <div class="studio-segmented studio-segmented-6" role="group" aria-label="Clearing distance fog model">
+                    <button type="button" class="studio-seg-btn" id="btn-clearingfog-linear" aria-pressed="false">Linear</button>
+                    <button type="button" class="studio-seg-btn" id="btn-clearingfog-bowl" aria-pressed="false">Bowl</button>
+                    <button type="button" class="studio-seg-btn" id="btn-clearingfog-valley" aria-pressed="false">Valley</button>
+                    <button type="button" class="studio-seg-btn" id="btn-clearingfog-particles" aria-pressed="false">Mist Puffs</button>
+                    <button type="button" class="studio-seg-btn is-active" id="btn-clearingfog-dissolve" aria-pressed="true">Dissolve</button>
+                    <button type="button" class="studio-seg-btn" id="btn-clearingfog-dissolve-ribbons" aria-pressed="false">Ribbons</button>
+                  </div>
+                </div>
+
+                <div class="studio-footstep-group" id="studio-dissolve-controls">
+                  <div class="studio-slider-grid">
+                    <label class="studio-slider-row" for="ctrl-mist-dissolve-h">
+                      <span class="studio-slider-meta">
+                        <span class="studio-mini-label">Dissolve Height</span>
+                        <output class="studio-slider-val" id="val-mist-dissolve-h">0.35</output>
+                      </span>
+                      <input type="range" id="ctrl-mist-dissolve-h" class="studio-range" min="0.30" max="2.00" step="0.05" value="0.35" />
+                    </label>
+
+                    <label class="studio-slider-row" for="ctrl-mist-dissolve-amt">
+                      <span class="studio-slider-meta">
+                        <span class="studio-mini-label">Dissolve Strength</span>
+                        <output class="studio-slider-val" id="val-mist-dissolve-amt">1.50</output>
+                      </span>
+                      <input type="range" id="ctrl-mist-dissolve-amt" class="studio-range" min="0.00" max="1.50" step="0.05" value="1.50" />
+                    </label>
+
+                    <label class="studio-slider-row" for="ctrl-wisp-ribbons" id="row-wisp-ribbons" hidden>
+                      <span class="studio-slider-meta">
+                        <span class="studio-mini-label">Wisp Ribbons</span>
+                        <output class="studio-slider-val" id="val-wisp-ribbons">1.00</output>
+                      </span>
+                      <input type="range" id="ctrl-wisp-ribbons" class="studio-range" min="0.00" max="2.00" step="0.05" value="1.00" />
+                    </label>
+                  </div>
+                </div>
+
+                <div class="studio-bar">
+                  <span class="studio-mini-label">Tree Distance-LOD</span>
+                  <div class="studio-segmented" role="group" aria-label="Distance-based tree hull watercolor LOD">
+                    <button type="button" class="studio-seg-btn is-active" id="btn-treelod-off" aria-pressed="true">Off</button>
+                    <button type="button" class="studio-seg-btn" id="btn-treelod-on" aria-pressed="false">On</button>
+                  </div>
+                </div>
+
+                <div class="studio-bar">
+                  <span class="studio-mini-label">BG Trees</span>
+                  <div class="studio-segmented" role="group" aria-label="Background treeline rendering mode">
+                    <button type="button" class="studio-seg-btn is-active" id="btn-bgtrees-prerendered" aria-pressed="true">Pre-rendered</button>
+                    <button type="button" class="studio-seg-btn" id="btn-bgtrees-lod-wash" aria-pressed="false">LOD Wash</button>
+                  </div>
+                </div>
+
+                <div class="studio-bar">
+                  <span class="studio-mini-label">LOD Preset</span>
+                  <div class="studio-bar-actions">
+                    <button type="button" class="studio-preset-chip" id="btn-bg-preset-concept" aria-pressed="false">Concept Wash</button>
+                    <button type="button" class="studio-reset-btn" id="btn-treelod-reset" aria-label="Reset tree distance-LOD and background wash controls to defaults">Reset</button>
+                  </div>
+                </div>
+
+                <div class="studio-footstep-group" id="studio-treelod-controls" hidden>
+                  <div class="studio-bar">
+                    <span class="studio-mini-label">LOD Knockout</span>
+                    <div class="studio-segmented" role="group" aria-label="Tree LOD opaque rear knockout">
+                      <button type="button" class="studio-seg-btn is-active" id="btn-lod-knockout-on" aria-pressed="true">On</button>
+                      <button type="button" class="studio-seg-btn" id="btn-lod-knockout-off" aria-pressed="false">Off</button>
+                    </div>
+                  </div>
+
+                  <div class="studio-slider-grid">
+                    <label class="studio-slider-row" for="ctrl-lod-near">
+                      <span class="studio-slider-meta">
+                        <span class="studio-mini-label">LOD Blend Near</span>
+                        <output class="studio-slider-val" id="val-lod-near">7.5m</output>
+                      </span>
+                      <input type="range" id="ctrl-lod-near" class="studio-range" min="5.0" max="60.0" step="0.5" value="7.5" />
+                    </label>
+
+                    <label class="studio-slider-row" for="ctrl-lod-far">
+                      <span class="studio-slider-meta">
+                        <span class="studio-mini-label">LOD Blend Far</span>
+                        <output class="studio-slider-val" id="val-lod-far">48.0m</output>
+                      </span>
+                      <input type="range" id="ctrl-lod-far" class="studio-range" min="20.0" max="120.0" step="1.0" value="48.0" />
+                    </label>
+
+                    <label class="studio-slider-row" for="ctrl-lod-rim">
+                      <span class="studio-slider-meta">
+                        <span class="studio-mini-label">LOD Rim Pooling</span>
+                        <output class="studio-slider-val" id="val-lod-rim">1.14</output>
+                      </span>
+                      <input type="range" id="ctrl-lod-rim" class="studio-range" min="0.00" max="1.60" step="0.02" value="1.14" />
+                    </label>
+
+                    <label class="studio-slider-row" for="ctrl-lod-mottle">
+                      <span class="studio-slider-meta">
+                        <span class="studio-mini-label">LOD Wash Mottle</span>
+                        <output class="studio-slider-val" id="val-lod-mottle">0.68</output>
+                      </span>
+                      <input type="range" id="ctrl-lod-mottle" class="studio-range" min="0.00" max="1.60" step="0.02" value="0.68" />
+                    </label>
+
+                    <label class="studio-slider-row" for="ctrl-lod-stain">
+                      <span class="studio-slider-meta">
+                        <span class="studio-mini-label">LOD Sky-Stain</span>
+                        <output class="studio-slider-val" id="val-lod-stain">1.20</output>
+                      </span>
+                      <input type="range" id="ctrl-lod-stain" class="studio-range" min="0.00" max="1.60" step="0.02" value="1.20" />
+                    </label>
+
+                    <label class="studio-slider-row" for="ctrl-wash-merge" id="row-wash-merge" hidden>
+                      <span class="studio-slider-meta">
+                        <span class="studio-mini-label">Layer Merge</span>
+                        <output class="studio-slider-val" id="val-wash-merge">1.00</output>
+                      </span>
+                      <input type="range" id="ctrl-wash-merge" class="studio-range" min="0.00" max="1.00" step="0.05" value="1.00" />
+                    </label>
+
+                    <label class="studio-slider-row" for="ctrl-wash-layer-step" id="row-wash-layer-step" hidden>
+                      <span class="studio-slider-meta">
+                        <span class="studio-mini-label">Layer Step</span>
+                        <output class="studio-slider-val" id="val-wash-layer-step">0.55</output>
+                      </span>
+                      <input type="range" id="ctrl-wash-layer-step" class="studio-range" min="0.00" max="1.00" step="0.05" value="0.55" />
+                    </label>
+                  </div>
+                </div>
+
+                <label class="studio-slider-row" for="ctrl-bg-stain">
+                  <span class="studio-slider-meta">
+                    <span class="studio-mini-label">Sky-Stain Trees</span>
+                    <output class="studio-slider-val" id="val-bg-stain">0.60</output>
+                  </span>
+                  <input type="range" id="ctrl-bg-stain" class="studio-range" min="0.00" max="1.00" step="0.05" value="0.60" />
+                </label>
+              </div>
+            </details>
+
+            <!-- 5. Night Ground & Glow -->
+            <details class="studio-group" id="studio-group-night" data-group="night-ground" data-modified="false">
+              <summary class="studio-group-summary">
+                <span class="studio-group-title-wrap">
+                  <svg class="studio-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 4l4.5 4L6 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span class="studio-group-label">Night Ground &amp; Glow</span>
+                  <span class="studio-group-hint" id="studio-night-day-hint" hidden>(Night/Auto)</span>
+                </span>
+                <span class="studio-mod-dot" aria-hidden="true"></span>
+              </summary>
+              <div class="studio-group-content" id="studio-night-ground-light">
+                <div class="studio-bar">
+                  <span class="studio-mini-label">Preset</span>
+                  <div class="studio-bar-actions">
+                    <div class="studio-segmented" role="group" aria-label="Night ground and fog presets">
+                      <button type="button" class="studio-seg-btn is-active" id="btn-night-preset-default" aria-pressed="true">Default</button>
+                      <button type="button" class="studio-seg-btn" id="btn-night-preset-moonlit" aria-pressed="false">Soft Moonlit</button>
+                    </div>
+                    <button type="button" class="studio-reset-btn" id="btn-night-light-reset" aria-label="Reset night ground, fog, and tree light controls to defaults">Reset</button>
+                  </div>
+                </div>
+
+                <div class="studio-color-list">
+                  <label class="studio-color-row" for="ctrl-night-fog-color">
+                    <span class="studio-mini-label">Night Fog Color</span>
+                    <span class="studio-color-ctrl">
+                      <output class="studio-color-hex" id="val-night-fog-color">#8fa7c6</output>
+                      <input type="color" id="ctrl-night-fog-color" class="studio-color-input" value="#8fa7c6" />
+                    </span>
+                  </label>
+
+                  <label class="studio-color-row" for="ctrl-night-ground-color">
+                    <span class="studio-mini-label">Night Ground Color</span>
+                    <span class="studio-color-ctrl">
+                      <output class="studio-color-hex" id="val-night-ground-color">#8a9fbd</output>
+                      <input type="color" id="ctrl-night-ground-color" class="studio-color-input" value="#8a9fbd" />
+                    </span>
+                  </label>
+
+                  <label class="studio-color-row" for="ctrl-tree-ground-color">
+                    <span class="studio-mini-label">Tree Ground Color</span>
+                    <span class="studio-color-ctrl">
+                      <output class="studio-color-hex" id="val-tree-ground-color">#ffe8be</output>
+                      <input type="color" id="ctrl-tree-ground-color" class="studio-color-input" value="#ffe8be" />
+                    </span>
+                  </label>
+                </div>
+
+                <div class="studio-slider-grid">
+                  <label class="studio-slider-row" for="ctrl-night-fog-value">
+                    <span class="studio-slider-meta">
+                      <span class="studio-mini-label">Night Fog Value</span>
+                      <output class="studio-slider-val" id="val-night-fog-value">1.00</output>
+                    </span>
+                    <input type="range" id="ctrl-night-fog-value" class="studio-range" min="0.50" max="1.50" step="0.01" value="1.00" />
+                  </label>
+
+                  <label class="studio-slider-row" for="ctrl-night-ground-value">
+                    <span class="studio-slider-meta">
+                      <span class="studio-mini-label">Night Ground Value</span>
+                      <output class="studio-slider-val" id="val-night-ground-value">1.13</output>
+                    </span>
+                    <input type="range" id="ctrl-night-ground-value" class="studio-range" min="0.45" max="1.30" step="0.01" value="1.13" />
+                  </label>
+
+                  <label class="studio-slider-row" for="ctrl-ground-fog-match">
+                    <span class="studio-slider-meta">
+                      <span class="studio-mini-label">Clearing Ground Match</span>
+                      <output class="studio-slider-val" id="val-ground-fog-match">0.00</output>
+                    </span>
+                    <input type="range" id="ctrl-ground-fog-match" class="studio-range" min="0.00" max="1.00" step="0.05" value="0.00" />
+                  </label>
+
+                  <label class="studio-slider-row" for="ctrl-tree-ground-glow">
+                    <span class="studio-slider-meta">
+                      <span class="studio-mini-label">Tree Ground Glow</span>
+                      <output class="studio-slider-val" id="val-tree-ground-glow">1.00</output>
+                    </span>
+                    <input type="range" id="ctrl-tree-ground-glow" class="studio-range" min="0.00" max="3.00" step="0.05" value="1.00" />
+                  </label>
+
+                  <label class="studio-slider-row" for="ctrl-tree-ground-radius">
+                    <span class="studio-slider-meta">
+                      <span class="studio-mini-label">Tree Ground Radius</span>
+                      <output class="studio-slider-val" id="val-tree-ground-radius">1.00×</output>
+                    </span>
+                    <input type="range" id="ctrl-tree-ground-radius" class="studio-range" min="0.25" max="3.00" step="0.05" value="1.00" />
+                  </label>
+
+                  <label class="studio-slider-row" for="ctrl-tree-ground-falloff">
+                    <span class="studio-slider-meta">
+                      <span class="studio-mini-label">Tree Ground Falloff</span>
+                      <output class="studio-slider-val" id="val-tree-ground-falloff">1.00</output>
+                    </span>
+                    <input type="range" id="ctrl-tree-ground-falloff" class="studio-range" min="0.50" max="2.50" step="0.05" value="1.00" />
+                  </label>
+                </div>
+              </div>
+            </details>
+
+            <!-- 6. Trail, Snow & Wind -->
+            <details class="studio-group" id="studio-group-trail-snow" data-group="trail-snow" data-modified="false">
+              <summary class="studio-group-summary">
+                <span class="studio-group-title-wrap">
+                  <svg class="studio-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 4l4.5 4L6 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span class="studio-group-label">Trail, Snow &amp; Wind</span>
+                </span>
+                <span class="studio-mod-dot" aria-hidden="true"></span>
+              </summary>
+              <div class="studio-group-content">
+                <div class="studio-bar">
+                  <span class="studio-mini-label">Trail Style</span>
+                  <div class="studio-segmented" role="group" aria-label="Snow trail rendering style">
+                    <button type="button" class="studio-seg-btn" id="btn-trail-classic" aria-pressed="false">Classic</button>
+                    <button type="button" class="studio-seg-btn is-active" id="btn-trail-footsteps" aria-pressed="true">Footsteps</button>
+                  </div>
+                </div>
+
+                <!-- Collapsible Footstep Tuning sub-group (shown when Trail Style = Footsteps) -->
+                <div class="studio-footstep-group" id="studio-footstep-controls">
+                  <div class="studio-bar studio-bar-stack">
+                    <span class="studio-mini-label">Footstep Preset</span>
+                    <div class="studio-segmented studio-segmented-3" role="group" aria-label="Watercolor footstep presets">
+                      <button type="button" class="studio-seg-btn is-active" id="btn-fs-preset-default" aria-pressed="true">Default</button>
+                      <button type="button" class="studio-seg-btn" id="btn-fs-preset-puddles" aria-pressed="false">Soft Puddles</button>
+                      <button type="button" class="studio-seg-btn" id="btn-fs-preset-splash" aria-pressed="false">Crisp Splash</button>
+                    </div>
+                  </div>
+
+                  <div class="studio-slider-grid">
+                    <label class="studio-slider-row" for="ctrl-fs-curve">
+                      <span class="studio-slider-meta">
+                        <span class="studio-mini-label">Response</span>
+                        <output class="studio-slider-val" id="val-fs-curve">1.00</output>
+                      </span>
+                      <input type="range" id="ctrl-fs-curve" class="studio-range" min="0.00" max="1.00" step="0.05" value="1.00" />
+                    </label>
+
+                    <label class="studio-slider-row" for="ctrl-fs-rim">
+                      <span class="studio-slider-meta">
+                        <span class="studio-mini-label">Capillary Rim</span>
+                        <output class="studio-slider-val" id="val-fs-rim">1.00</output>
+                      </span>
+                      <input type="range" id="ctrl-fs-rim" class="studio-range" min="0.00" max="1.00" step="0.05" value="1.00" />
+                    </label>
+
+                    <label class="studio-slider-row" for="ctrl-fs-tint">
+                      <span class="studio-slider-meta">
+                        <span class="studio-mini-label">Pigment Tint</span>
+                        <output class="studio-slider-val" id="val-fs-tint">1.00</output>
+                      </span>
+                      <input type="range" id="ctrl-fs-tint" class="studio-range" min="0.00" max="1.00" step="0.05" value="1.00" />
+                    </label>
+
+                    <label class="studio-slider-row" for="ctrl-fs-cadence">
+                      <span class="studio-slider-meta">
+                        <span class="studio-mini-label">Cadence</span>
+                        <output class="studio-slider-val" id="val-fs-cadence">0.50</output>
+                      </span>
+                      <input type="range" id="ctrl-fs-cadence" class="studio-range" min="0.00" max="1.00" step="0.05" value="0.50" />
+                    </label>
+
+                    <label class="studio-slider-row" for="ctrl-fs-fade">
+                      <span class="studio-slider-meta">
+                        <span class="studio-mini-label">Clearing Dissolve</span>
+                        <output class="studio-slider-val" id="val-fs-fade">1.00</output>
+                      </span>
+                      <input type="range" id="ctrl-fs-fade" class="studio-range" min="0.00" max="1.00" step="0.05" value="1.00" />
+                    </label>
+                  </div>
+                </div>
+
+                <div class="studio-bar">
+                  <span class="studio-mini-label">Snow Style</span>
+                  <div class="studio-segmented" role="group" aria-label="Snowflake brush style">
+                    <button type="button" class="studio-seg-btn is-active" id="btn-snow-clumps" aria-pressed="true">Clumps</button>
+                    <button type="button" class="studio-seg-btn" id="btn-snow-dabs" aria-pressed="false">Dabs</button>
+                  </div>
+                </div>
+
+                <div class="studio-subhead">
+                  <span class="studio-field-label">Snow &amp; Wind</span>
+                  <button type="button" class="studio-reset-btn" id="btn-dynamics-reset" aria-label="Reset snow and wind sliders to defaults">Reset</button>
+                </div>
+
+                <div class="studio-slider-grid">
+                  <label class="studio-slider-row" for="ctrl-snow-speed">
+                    <span class="studio-slider-meta">
+                      <span class="studio-mini-label">Snow Speed</span>
+                      <output class="studio-slider-val" id="val-snow-speed">1.00×</output>
+                    </span>
+                    <input type="range" id="ctrl-snow-speed" class="studio-range" min="0.20" max="3.00" step="0.05" value="1.00" />
+                  </label>
+
+                  <label class="studio-slider-row" for="ctrl-snow-density">
+                    <span class="studio-slider-meta">
+                      <span class="studio-mini-label">Snow Density</span>
+                      <output class="studio-slider-val" id="val-snow-density">980</output>
+                    </span>
+                    <input type="range" id="ctrl-snow-density" class="studio-range" min="0" max="2000" step="10" value="980" />
+                  </label>
+
+                  <label class="studio-slider-row" for="ctrl-snow-drift">
+                    <span class="studio-slider-meta">
+                      <span class="studio-mini-label">Snow Drift</span>
+                      <output class="studio-slider-val" id="val-snow-drift">1.00×</output>
+                    </span>
+                    <input type="range" id="ctrl-snow-drift" class="studio-range" min="0.00" max="2.50" step="0.05" value="1.00" />
+                  </label>
+
+                  <label class="studio-slider-row" for="ctrl-snow-size">
+                    <span class="studio-slider-meta">
+                      <span class="studio-mini-label">Snow Size</span>
+                      <output class="studio-slider-val" id="val-snow-size">1.00×</output>
+                    </span>
+                    <input type="range" id="ctrl-snow-size" class="studio-range" min="0.50" max="2.00" step="0.05" value="1.00" />
+                  </label>
+
+                  <label class="studio-slider-row" for="ctrl-wind-speed">
+                    <span class="studio-slider-meta">
+                      <span class="studio-mini-label">Wind Speed</span>
+                      <output class="studio-slider-val" id="val-wind-speed">0.50×</output>
+                    </span>
+                    <input type="range" id="ctrl-wind-speed" class="studio-range" min="0.20" max="3.00" step="0.05" value="0.50" />
+                  </label>
+
+                  <label class="studio-slider-row" for="ctrl-wind-strength">
+                    <span class="studio-slider-meta">
+                      <span class="studio-mini-label">Wind Strength</span>
+                      <output class="studio-slider-val" id="val-wind-strength">0.32×</output>
+                    </span>
+                    <input type="range" id="ctrl-wind-strength" class="studio-range" min="0.00" max="2.50" step="0.05" value="0.32" />
+                  </label>
+                </div>
+              </div>
+            </details>
+
+            <!-- 7. Paper, DoF & Telemetry -->
+            <details class="studio-group" id="studio-group-optics" data-group="paper-dof" data-modified="false">
+              <summary class="studio-group-summary">
+                <span class="studio-group-title-wrap">
+                  <svg class="studio-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 4l4.5 4L6 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span class="studio-group-label">Paper, DoF &amp; Telemetry</span>
+                </span>
+                <span class="studio-mod-dot" aria-hidden="true"></span>
+              </summary>
+              <div class="studio-group-content">
+                <div class="studio-slider-grid">
+                  <label class="studio-slider-row" for="ctrl-paper-grain">
+                    <span class="studio-slider-meta">
+                      <span class="studio-mini-label">Paper Grain</span>
+                      <output class="studio-slider-val" id="val-paper-grain">1.30</output>
+                    </span>
+                    <input type="range" id="ctrl-paper-grain" class="studio-range" min="0.00" max="2.00" step="0.05" value="1.30" />
+                  </label>
+
+                  <label class="studio-slider-row" for="ctrl-dof">
+                    <span class="studio-slider-meta">
+                      <span class="studio-mini-label">Tree DoF</span>
+                      <output class="studio-slider-val" id="val-dof">0.60</output>
+                    </span>
+                    <input type="range" id="ctrl-dof" class="studio-range" min="0.00" max="1.00" step="0.05" value="0.60" />
+                  </label>
+
+                  <label class="studio-slider-row" for="ctrl-snow-dof">
+                    <span class="studio-slider-meta">
+                      <span class="studio-mini-label">Snow DoF</span>
+                      <output class="studio-slider-val" id="val-snow-dof">1.00</output>
+                    </span>
+                    <input type="range" id="ctrl-snow-dof" class="studio-range" min="0.00" max="1.00" step="0.05" value="1.00" />
+                  </label>
+                </div>
+
+                <dl class="studio-telemetry">
+                  <div class="studio-row">
+                    <dt>Sprites</dt>
+                    <dd id="debug-sprites">0</dd>
+                  </div>
+                  <div class="studio-row">
+                    <dt>Bands</dt>
+                    <dd id="debug-bands">P:0 · B0:0 · B1:0 · B2:0 · B3:0</dd>
+                  </div>
+                  <div class="studio-row">
+                    <dt>Optics</dt>
+                    <dd id="debug-optics">FOV 38° · 1.00×</dd>
+                  </div>
+                  <div class="studio-row">
+                    <dt>Camera</dt>
+                    <dd id="debug-cam-pos">0.00, 0.00, 0.00</dd>
+                  </div>
+                </dl>
+              </div>
+            </details>
+          </div>
+
+          <div class="studio-footer">
+            <button
+              type="button"
+              class="studio-footer-btn studio-wire-btn"
+              id="btn-wireframe-toggle"
+              aria-pressed="false"
+            >
+              <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path
+                  d="M9 2.25L15 5.6v6.8L9 15.75 3 12.4V5.6L9 2.25z"
+                  stroke="currentColor"
+                  stroke-width="1.35"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M9 9.15v6.6M9 9.15L15 5.6M9 9.15L3 5.6"
+                  stroke="currentColor"
+                  stroke-width="1.2"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>Wireframe</span>
+            </button>
+            <button
+              type="button"
+              class="studio-footer-btn"
+              id="btn-studio-copy-url"
+              aria-label="Copy current Studio state URL to clipboard"
+            >
+              Copy URL
+            </button>
+            <button
+              type="button"
+              class="studio-footer-btn"
+              id="btn-studio-reset-all"
+              aria-label="Reset all Studio settings to defaults"
+            >
+              Reset All
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Scroll track scrubbed smoothly by GSAP ScrollTrigger -->
+    <main
+      class="scroll-track"
+      id="scroll-track"
+      aria-label="Snowy woodland walk scroll track"
+    >
+      <div class="scroll-spacer" id="scroll-spacer"></div>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
