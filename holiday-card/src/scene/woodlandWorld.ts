@@ -4854,9 +4854,10 @@ export class WoodlandWorld {
     this.twilightUniforms.uDiegeticMistMix.value = d1Mix;
     this.twilightUniforms.uDiegeticSkyMix.value = d2Mix;
     this.twilightUniforms.uDiegeticPortrait.value = this.rig.portraitFactor;
-    this.twilightUniforms.uC6MobileFootstepFade.value = isC6
-      ? smoothstep(0.75, 0.96, this.progress) * this.rig.portraitFactor
-      : 0.0;
+    this.twilightUniforms.uC6MobileFootstepFade.value =
+      isC6 && this.cardLayout !== 'c6d5'
+        ? smoothstep(0.75, 0.96, this.progress) * this.rig.portraitFactor
+        : 0.0;
 
     // Asymmetric finale balance when a C6* magazine spread is active on landscape viewports:
     // smoothly glides the glowing hero tree + clearing gently right (~66-69% X) and advances 0.85m

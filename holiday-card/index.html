@@ -13,6 +13,72 @@
     />
     <meta name="robots" content="noindex, nofollow, noarchive" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <style>
+      /* Critical 0ms cold-load paper veil: inlined in <head> before <body> parses to prevent any SVG FOUC */
+      .load-veil {
+        position: fixed;
+        inset: 0;
+        z-index: 99;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+        opacity: 1;
+        background: radial-gradient(120% 100% at 50% 42%, #fcfaf4 0%, #f7f5ee 64%, #eef2ef 100%);
+        color: #3f5e42;
+      }
+      .load-veil[hidden] {
+        display: none;
+      }
+      .load-veil.is-loaded {
+        opacity: 0;
+      }
+      .load-veil-mark {
+        display: block;
+        inline-size: 27px;
+        block-size: 28px;
+        opacity: 0.62;
+      }
+      .load-veil-label {
+        position: absolute;
+        inset-block-start: calc(50% + 26px);
+        inset-inline: 0;
+        text-align: center;
+        font-family: var(--font-ui, "Mulish", -apple-system, BlinkMacSystemFont, sans-serif);
+        font-size: 0.6875rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-indent: 0.18em;
+        line-height: 1;
+        text-transform: uppercase;
+        color: #3f5e42;
+        opacity: 0;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .load-veil {
+          transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .load-veil-label {
+          animation: load-label-enter 380ms ease-out 1s both;
+        }
+        .load-veil.is-loaded .load-veil-label {
+          animation-play-state: paused;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .load-veil,
+        .load-veil-label {
+          animation: none !important;
+          transition: none !important;
+        }
+        .load-veil-label {
+          display: none;
+        }
+      }
+      @keyframes load-label-enter {
+        from { opacity: 0; }
+        to { opacity: 0.78; }
+      }
+    </style>
   </head>
   <body>
     <!-- Fixed full-viewport Three.js 3D Metric Scenegraph + Living Watercolor Stage -->
@@ -168,14 +234,24 @@
                   <span class="c6-sig-text">&mdash;&nbsp;Your friends at Six&nbsp;</span><span class="c6-ss-tail"><span class="c6-sig-text">Seeds</span><span class="c6-endmark-wrap"><svg class="c6-endmark endmark-svg--colored" viewBox="0 0 1024 1027" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M477.097 342.066V614.406H749.438C899.847 614.406 1021.78 492.475 1021.78 342.066V331.172C1021.78 186.779 904.724 69.726 760.331 69.726H749.437C599.028 69.726 477.097 191.657 477.097 342.066Z" fill="var(--em-cream, #EED2A4)"/><path d="M0 699.458V372.65H326.809C507.3 372.65 653.617 518.967 653.617 699.458C653.617 879.95 507.3 1026.27 326.809 1026.27C146.317 1026.27 0 879.95 0 699.458Z" fill="#B5D2AD"/><path d="M477.097 409.182C557.539 450.915 618.434 525.103 642.439 614.406H477.097V409.182Z" fill="#A1BF99"/><path d="M785.316 181.002C789.342 179.934 793.98 182.176 793.814 186.038C793.649 187.429 792.952 188.722 791.91 189.69C788.321 193.023 784.712 196.4 781.145 199.775C731.249 247.15 662.638 317.424 636.004 345.61C605.163 377.468 594.109 389.4 591.646 393.14C590.353 394.545 588.771 394.588 586.361 393.392C582.251 391.293 579.191 390.491 577.67 391.398C573.776 392.555 568.757 390.428 568.757 387.928C568.634 386.603 568.974 385.225 569.598 383.951C570.833 380.81 567.672 371.706 568.563 370.031C578.271 360.261 599.545 336.799 612.619 322.782C661.163 273.116 714.1 227.093 772.681 188.989C776.86 186.282 781.093 183.602 785.316 181.002Z" fill="var(--em-tan, #806342)"/><path d="M697.149 568.85C719.548 569.509 742.103 567.468 764.138 562.685C887.405 537.937 985.917 418.93 985.197 289.776C986.288 198.996 986.86 108.216 986.914 17.437L986.903 0L969.488 0.011C964.754 0.008 960.02 0.007 955.285 0.007C869.24 0.007 783.194 0.472 697.149 1.403C557.279 0.027 430.898 116.074 418.779 251.565C417.387 264.314 416.887 277.004 417.241 289.776C417.576 301.424 417.92 313.071 418.272 324.719H431.344C431.696 313.071 432.039 301.424 432.374 289.776C432.732 277.68 433.88 265.764 435.834 253.885C454.619 127.66 573.336 29.603 697.149 33.47C782.125 34.389 867.102 34.854 952.079 34.865C952.192 119.836 952.76 204.806 953.78 289.776C957.145 404.471 874.192 516.098 760.048 545.966C739.646 551.573 718.49 554.734 697.149 555.385L690.613 555.581V568.653L697.149 568.85Z" fill="var(--em-tan, #806342)"/><path d="M52.289 303.785C161.225 304.355 270.162 305.209 379.098 306.348C518.054 305.841 649.277 400.724 693.438 529.896C706.81 567.532 713.193 607.471 712.442 647.169C713.169 686.068 713.859 724.969 714.513 763.868C715.689 833.905 716.748 903.941 717.689 973.978L717.846 985.601L705.906 985.761C596.97 987.225 488.034 988.404 379.098 989.299C196.82 995.309 30.344 830.686 34.859 647.169C34.859 538.233 35.144 429.296 35.714 320.36L35.628 303.872L52.289 303.785ZM677.313 535.915C631.13 414.88 506.448 331.227 379.098 334.373C275.714 335.454 172.329 336.276 68.945 336.844C69.459 440.285 69.719 543.727 69.719 647.169C65.769 811.808 213.219 961.111 379.098 958.656C476.292 959.455 573.486 960.484 670.681 961.736C642.043 924.922 629.772 910.245 611.66 889.702C543.006 812.084 469.556 738.567 391.271 669.31L374.413 654.554C370.2 650.233 372.312 643.3 377.529 643.051C379.209 642.801 380.916 643.215 382.318 644.143L401.047 656.794C487.949 716.71 567.655 787.311 637.797 866.636C655.142 886.306 678.947 911.463 694.656 935.334C695.459 878.179 696.339 821.023 697.3 763.868C697.953 724.969 698.644 686.068 699.37 647.169C698.665 608.993 691.185 571.159 677.313 535.915Z" fill="#4F7147"/></svg><svg class="c6-endmark endmark-svg--mono" viewBox="32 0 958 992" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M52.289 303.785C161.225 304.355 270.162 305.209 379.098 306.348C518.054 305.841 649.277 400.724 693.438 529.896C706.81 567.532 713.193 607.471 712.442 647.169C713.169 686.068 713.859 724.969 714.513 763.868C715.689 833.905 716.748 903.941 717.689 973.978L717.846 985.601L705.906 985.761C596.97 987.225 488.034 988.404 379.098 989.299C196.82 995.309 30.344 830.686 34.859 647.169C34.859 538.233 35.144 429.296 35.714 320.36L35.628 303.872L52.289 303.785Z M668 912C572 802 478 708 370 618C356 607 338 614 336 631C335 643 341 654 352 662C454 742 548 834 634 940C646 954 667 954 676 941C683 932 680 922 668 912Z"/><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M764.138 562.685C887.405 537.937 985.917 418.93 985.197 289.776C986.288 198.996 986.86 108.216 986.914 17.437L986.903 0L969.488 0.011C964.754 0.008 960.02 0.007 955.285 0.007C869.24 0.007 783.194 0.472 697.149 1.403C557.279 0.027 430.898 116.074 418.779 251.565C562 256 710 374 764.138 562.685Z M832 142C822 132 804 132 792 143C740 190 694 238 656 286C647 297 649 313 661 321C673 329 688 326 697 315C733 270 778 224 830 179C842 169 842 153 832 142Z"/></svg></span></span>
                 </p>
                 <span class="c6-footer-sep" id="c6-footer-sep" aria-hidden="true"></span>
-                <button
-                  type="button"
-                  class="replay-link c6-replay-link"
-                  id="btn-c6-replay"
-                  aria-label="Walk the trail again from the start"
-                >
-                  <span>Replay</span>
-                </button>
+                <div class="c6-actions" id="c6-actions">
+                  <a
+                    class="c6-home-link"
+                    id="link-c6-home"
+                    href="/"
+                    aria-label="Go to Six Seeds home page"
+                  >
+                    <span>Home</span>
+                  </a>
+                  <button
+                    type="button"
+                    class="replay-link c6-replay-link"
+                    id="btn-c6-replay"
+                    aria-label="Walk the trail again from the start"
+                  >
+                    <span>Replay</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -203,6 +279,12 @@
 
       <!-- Graceful watercolor paper / winter-mist dissolve veil for seamless Replay -->
       <div class="replay-veil" id="replay-veil" aria-hidden="true"></div>
+
+      <!-- Minimal cold-load cotton-paper veil: immediate 0ms sage leaf mark + >1s Loading label -->
+      <div class="load-veil" id="load-veil" aria-hidden="true">
+        <svg class="load-veil-mark" width="27" height="28" viewBox="32 0 958 992" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M52.289 303.785C161.225 304.355 270.162 305.209 379.098 306.348C518.054 305.841 649.277 400.724 693.438 529.896C706.81 567.532 713.193 607.471 712.442 647.169C713.169 686.068 713.859 724.969 714.513 763.868C715.689 833.905 716.748 903.941 717.689 973.978L717.846 985.601L705.906 985.761C596.97 987.225 488.034 988.404 379.098 989.299C196.82 995.309 30.344 830.686 34.859 647.169C34.859 538.233 35.144 429.296 35.714 320.36L35.628 303.872L52.289 303.785Z M668 912C572 802 478 708 370 618C356 607 338 614 336 631C335 643 341 654 352 662C454 742 548 834 634 940C646 954 667 954 676 941C683 932 680 922 668 912Z"/><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M764.138 562.685C887.405 537.937 985.917 418.93 985.197 289.776C986.288 198.996 986.86 108.216 986.914 17.437L986.903 0L969.488 0.011C964.754 0.008 960.02 0.007 955.285 0.007C869.24 0.007 783.194 0.472 697.149 1.403C557.279 0.027 430.898 116.074 418.779 251.565C562 256 710 374 764.138 562.685Z M832 142C822 132 804 132 792 143C740 190 694 238 656 286C647 297 649 313 661 321C673 329 688 326 697 315C733 270 778 224 830 179C842 169 842 153 832 142Z"/></svg>
+        <span class="load-veil-label">Loading</span>
+      </div>
 
       <!-- @studio-corner-start -->
       <!-- Unified 3D Woodland Studio HUD: strictly hidden in production (?debug=1 or Shift+D) -->

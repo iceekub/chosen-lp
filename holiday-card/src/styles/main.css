@@ -376,7 +376,7 @@ body::-webkit-scrollbar {
   -webkit-user-select: none;
 }
 
-.viewport-stage[data-select-text='true'] .replay-link {
+.viewport-stage[data-select-text='true'] :is(.replay-link, .c6-home-link) {
   pointer-events: auto;
   user-select: none;
   -webkit-user-select: none;
@@ -544,8 +544,9 @@ body::-webkit-scrollbar {
   outline-offset: 2px;
 }
 
-/* Quiet borderless fine-press Replay control (zero SaaS pill chrome, >= 44px tap height!) */
-.replay-link {
+/* Quiet borderless fine-press Replay & Home action controls (zero SaaS pill chrome, >= 44px tap height!) */
+.replay-link,
+.c6-home-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -563,13 +564,14 @@ body::-webkit-scrollbar {
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+  text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
   pointer-events: none;
-  transition: opacity 180ms ease;
 }
 
-.replay-link span {
+.replay-link span,
+.c6-home-link span {
   text-box: trim-both cap alphabetic;
   padding-block: 2px;
   border-block-start: 1px solid transparent;
@@ -577,20 +579,32 @@ body::-webkit-scrollbar {
   transition: border-color 180ms ease;
 }
 
-.replay-link.is-interactive {
+.replay-link.is-interactive,
+.c6-home-link.is-interactive {
   pointer-events: auto;
 }
 
-.replay-link:hover span {
+.replay-link:hover span,
+.c6-home-link:hover span {
   border-block-end-color: currentColor;
 }
 
-.replay-link:focus-visible {
+.replay-link:focus-visible,
+.c6-home-link:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
-.replay-link[hidden] {
+.replay-link[hidden],
+.c6-home-link[hidden] {
+  display: none;
+}
+
+.c6-actions {
+  display: contents;
+}
+
+.c6-home-link {
   display: none;
 }
 
@@ -1552,11 +1566,25 @@ body::-webkit-scrollbar {
   opacity: 0.94;
 }
 
-.viewport-stage[data-card='c6d5'] .c6-replay-link {
+.viewport-stage[data-card='c6d5'] .c6-actions {
   position: fixed;
-  inset-inline-end: clamp(24px, 3vw, 40px);
-  inset-block-end: clamp(22px, 3.4vh, 36px);
+  inset-inline-end: max(clamp(24px, 3vw, 40px), calc(env(safe-area-inset-right, 0px) + 12px));
+  inset-block-end: max(clamp(22px, 3.4vh, 36px), calc(env(safe-area-inset-bottom, 0px) + 12px));
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(14px, 1.4vw, 22px);
+  pointer-events: none;
+}
+
+.viewport-stage[data-card='c6d5'] .c6-home-link,
+.viewport-stage[data-card='c6d5'] .c6-replay-link {
+  position: static;
+  display: inline-flex;
   inline-size: max-content;
+  min-inline-size: var(--target-size);
+  min-block-size: var(--target-size);
+  padding-block: 0;
+  padding-inline: 0.25rem;
   margin: 0;
   font-family: var(--font-ui);
   font-weight: 600;
@@ -1564,6 +1592,10 @@ body::-webkit-scrollbar {
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: #192822;
+}
+
+.viewport-stage[data-card='c6d5'] .c6-replay-link[hidden] {
+  display: none;
 }
 
 /* ----------------------------------------------------------------------------
@@ -2568,10 +2600,20 @@ body::-webkit-scrollbar {
     color: inherit;
   }
 
-  .viewport-stage[data-card='c6d5'] .c6-replay-link {
+  .viewport-stage[data-card='c6d5'] .c6-actions {
     position: absolute;
-    inset-inline-end: 16px;
-    inset-block-end: max(12px, calc(env(safe-area-inset-bottom, 0px) + 8px));
+    inset-inline: 16px;
+    inset-block-end: max(12px, calc(env(safe-area-inset-bottom, 0px) + 6px));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    pointer-events: none;
+  }
+
+  .viewport-stage[data-card='c6d5'] .c6-home-link,
+  .viewport-stage[data-card='c6d5'] .c6-replay-link {
+    position: static;
     inline-size: max-content;
     margin-block: 0;
     color: #192822;
@@ -2794,7 +2836,13 @@ body::-webkit-scrollbar {
 
   .colophon-sep,
   .c6-footer-sep,
-  .replay-link {
+  .replay-link,
+  .viewport-stage[data-card='c6d5'] .c6-replay-link {
     display: none;
+  }
+
+  .viewport-stage[data-card='c6d5'] .c6-home-link {
+    opacity: 1 !important;
+    pointer-events: auto;
   }
 }

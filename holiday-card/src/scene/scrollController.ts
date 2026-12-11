@@ -140,6 +140,54 @@ export function initScrollController(opts: ScrollControllerOptions): ScrollContr
   const btnWalkAgain = document.getElementById('btn-walk-again') as HTMLButtonElement | null;
   const btnPausedResume = document.getElementById('btn-paused-resume') as HTMLButtonElement | null;
   const replayVeil = document.getElementById('replay-veil') as HTMLElement | null;
+  const loadVeil = document.getElementById('load-veil') as HTMLElement | null;
+  let loadVeilFallbackTimer: number | null = null;
+  let loadVeilRaf: number | null = null;
+
+  function finishLoadVeil(): void {
+    if (loadVeilFallbackTimer !== null) {
+      window.clearTimeout(loadVeilFallbackTimer);
+      loadVeilFallbackTimer = null;
+    }
+    if (loadVeilRaf !== null) {
+      cancelAnimationFrame(loadVeilRaf);
+      loadVeilRaf = null;
+    }
+    if (loadVeil) {
+      loadVeil.classList.add('is-loaded');
+      loadVeil.hidden = true;
+    }
+  }
+
+  function dismissLoadVeil(immediate: boolean): void {
+    if (!loadVeil || loadVeil.hidden) return;
+    if (immediate || reducedMotion) {
+      finishLoadVeil();
+      return;
+    }
+    if (loadVeil.classList.contains('is-loaded') || loadVeilRaf !== null) return;
+    // Wait one rAF so Frame 1 on #woodland-canvas is committed before dissolving the paper veil
+    loadVeilRaf = requestAnimationFrame(() => {
+      loadVeilRaf = null;
+      if (!loadVeil || loadVeil.hidden) return;
+      const durSec = parseFloat(getComputedStyle(loadVeil).transitionDuration || '0');
+      if (!(durSec > 0)) {
+        finishLoadVeil();
+        return;
+      }
+      const onEnd = (e: TransitionEvent) => {
+        if (e.target !== loadVeil || e.propertyName !== 'opacity') return;
+        loadVeil.removeEventListener('transitionend', onEnd);
+        finishLoadVeil();
+      };
+      loadVeil.addEventListener('transitionend', onEnd);
+      loadVeil.classList.add('is-loaded');
+      loadVeilFallbackTimer = window.setTimeout(() => {
+        loadVeil.removeEventListener('transitionend', onEnd);
+        finishLoadVeil();
+      }, 1050);
+    });
+  }
   const greetingOverlay = document.getElementById('greeting-overlay') as HTMLElement | null;
   const greetingTitle = document.getElementById('greeting-title') as HTMLElement | null;
   const greetingRule = document.getElementById('greeting-rule') as HTMLElement | null;
@@ -158,6 +206,7 @@ export function initScrollController(opts: ScrollControllerOptions): ScrollContr
   const c6Note = document.getElementById('c6-note') as HTMLElement | null;
   const c6Signature = document.getElementById('c6-signature') as HTMLElement | null;
   const c6FooterSep = document.getElementById('c6-footer-sep') as HTMLElement | null;
+  const linkC6Home = document.getElementById('link-c6-home') as HTMLAnchorElement | null;
   const btnC6Replay = document.getElementById('btn-c6-replay') as HTMLButtonElement | null;
 
   const clampWalkSec = (sec: number): number =>
@@ -837,8 +886,15 @@ export function initScrollController(opts: ScrollControllerOptions): ScrollContr
       c6NoteGroup.style.opacity = c6NoteT.toFixed(3);
       c6NoteGroup.style.transform = `translate3d(0, ${((1 - c6NoteT) * 6).toFixed(2)}px, 0)`;
     }
+    const actionFadeT = reducedMotion ? 1 : smoothstep(0.88, 0.98, p);
+    const homeReady = reducedMotion || actionFadeT > 0.55;
+    if (linkC6Home) {
+      linkC6Home.style.opacity = actionFadeT.toFixed(3);
+      linkC6Home.classList.toggle('is-interactive', cardLayout === 'c6d5' && homeReady);
+    }
     if (btnC6Replay) {
       btnC6Replay.hidden = reducedMotion;
+      btnC6Replay.style.opacity = cardLayout === 'c6d5' ? actionFadeT.toFixed(3) : '';
       btnC6Replay.classList.toggle('is-interactive', isC6 && replayReady);
     }
     if (c6FooterSep) {
@@ -1173,6 +1229,7 @@ export function initScrollController(opts: ScrollControllerOptions): ScrollContr
   });
 
   const setProgress = (p: number) => {
+    dismissLoadVeil(true);
     yieldToUserScrubbing(false);
     const clamped = Math.max(0, Math.min(1, p));
     state.progress = clamped;
@@ -1243,6 +1300,7 @@ export function initScrollController(opts: ScrollControllerOptions): ScrollContr
     world.render();
     updateEditorialOverlay(1);
     updateDebugHud();
+    dismissLoadVeil(true);
   } else {
     if (typeof initialProgress === 'number' && !Number.isNaN(initialProgress)) {
       playbackState = 'USER_SCRUBBING';
@@ -1254,13 +1312,15 @@ export function initScrollController(opts: ScrollControllerOptions): ScrollContr
       world.update(0, 0);
       world.render();
       updateEditorialOverlay(0);
-      startAutoplay(0.25);
+      startAutoplay(0);
+      dismissLoadVeil(false);
     } else {
       playbackState = 'USER_SCRUBBING';
       if (walkCue) walkCue.hidden = false;
       world.update(0, 0);
       world.render();
       updateEditorialOverlay(0);
+      dismissLoadVeil(true);
     }
     if (!document.hidden) {
       rafId = requestAnimationFrame(tick);
