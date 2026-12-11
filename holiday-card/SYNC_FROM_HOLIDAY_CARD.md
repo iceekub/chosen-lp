@@ -24,7 +24,8 @@ This directory is a direct 1:1 source mirror of the Woodland Walk holiday card s
    - `src/scene/studioController.ts` holds Studio HUD wiring (dynamically loaded only in dev).
    - `src/scene/validators.ts` and `window.__WOODLAND_DEBUG__` are guarded by `!import.meta.env.VITE_CARD_DIST` (`yieldToMain` lives in `src/scene/yieldToMain.ts`), and `Shift+D`, `?debug=1`, and `?wire=1` are unbound/no-op in `VITE_CARD_DIST=1` production builds.
    - `src/scene/runtimeCatalog.ts` + `src/scene/runtimeMetrics.json` isolate runtime-only metrics (`metrics.json` remains lazy via `assetCatalog.ts`).
-   - `src/scene/layout/defaultPlan.json` pre-bakes the default `seed=1225` `ScenePlan`; non-default `?mode=manual` / `?seed=` URLs dynamically import `./producers`.
+   - `src/scene/layout/defaultPlan.json` pre-bakes the default `seed=7700` `ScenePlan`; non-default `?mode=manual` / `?seed=` URLs dynamically import `./producers`.
+7. **Site-only look tweaks (not in upstream)**: defaults of walk duration 10s, seed 7700, left-birch cardinal x -1.05 / y -0.10 (z 0.40), Tree DoF 0.00; D5 final-card text spaced out; "Merry Christmas" set in self-hosted Parisienne (`src/assets/brand/fonts/parisienne-latin.woff2`, `--font-parisienne` token). Re-apply when syncing upstream.
 
 ## Porting Future Upstream Commits
 Run from a local `holiday-card` clone to inspect every upstream commit since this sync:

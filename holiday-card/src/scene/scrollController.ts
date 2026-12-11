@@ -35,7 +35,7 @@ export function isC6CardLayout(card: CardLayoutMode): boolean {
   );
 }
 
-export const DEFAULT_WALK_DURATION_SEC = 12;
+export const DEFAULT_WALK_DURATION_SEC = 10;
 export const DEFAULT_CARD_LAYOUT: CardLayoutMode = 'c6d5';
 
 export interface ScrollControllerOptions {

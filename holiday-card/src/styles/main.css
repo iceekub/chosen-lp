@@ -1460,9 +1460,9 @@ body::-webkit-scrollbar {
   --em-cream: #feecd3;
   --em-tan: #d2ae82;
   --c6d5-msg-size: clamp(0.875rem, 1.08cqi, 1.0rem);
-  --c6d5-rule-gap: clamp(14px, 1.8cqb, 18px);
+  --c6d5-rule-gap: clamp(24px, 3.4cqb, 34px);
   margin-inline-start: clamp(44px, 4.8cqi, 70px);
-  margin-block-start: clamp(48px, 6.4cqb, 62px);
+  margin-block-start: clamp(56px, 8.0cqb, 84px);
   inline-size: clamp(304px, 32cqi, 456px);
   gap: 0;
 }
@@ -1478,14 +1478,12 @@ body::-webkit-scrollbar {
   flex-wrap: nowrap;
   column-gap: 0.28em;
   white-space: nowrap;
-  font-family: var(--font-caslon);
-  font-style: italic;
+  font-family: var(--font-parisienne);
+  font-style: normal;
   font-weight: 400;
-  font-variant-ligatures: no-common-ligatures no-discretionary-ligatures;
-  font-feature-settings: 'liga' 0, 'dlig' 0;
-  font-size: clamp(1.85rem, 2.75cqi, 2.55rem);
+  font-size: clamp(2.7rem, 4.1cqi, 3.9rem);
   line-height: 1.0;
-  letter-spacing: -0.01875em;
+  letter-spacing: 0;
   color: #fcfaf4;
   text-box: trim-both cap alphabetic;
 }
@@ -1511,7 +1509,7 @@ body::-webkit-scrollbar {
   font-family: var(--font-ui);
   font-weight: 400;
   font-size: var(--c6d5-msg-size);
-  line-height: 1.54;
+  line-height: 1.82;
   color: rgba(250, 246, 236, 0.90);
   text-box: trim-both cap alphabetic;
   text-wrap: pretty;
@@ -1520,7 +1518,7 @@ body::-webkit-scrollbar {
 .viewport-stage[data-card='c6d5'] .c6-footer-row {
   justify-content: space-between;
   align-items: center;
-  margin-block-start: clamp(1rem, 2.0cqb, 1.35rem);
+  margin-block-start: clamp(1.7rem, 3.8cqb, 2.6rem);
 }
 
 .viewport-stage[data-card='c6d5'] .c6-footer-sep {
@@ -1847,20 +1845,20 @@ body::-webkit-scrollbar {
   /* D5 Narrow Desktop (1024x768 & 900x750): single-line headline + matched Mulish note & signature */
   .viewport-stage[data-card='c6d5'] .c6-sheet {
     --c6d5-msg-size: clamp(0.84rem, 1.15cqi, 0.9375rem);
-    --c6d5-rule-gap: 14px;
+    --c6d5-rule-gap: clamp(20px, 3.0cqb, 28px);
     margin-inline-start: clamp(36px, 4.2cqi, 48px);
-    margin-block-start: clamp(40px, 5.6cqb, 52px);
+    margin-block-start: clamp(48px, 7.0cqb, 68px);
     inline-size: clamp(296px, 35.5cqi, 362px);
     gap: 0;
   }
 
   .viewport-stage[data-card='c6d5'] .c6-headline {
-    font-size: clamp(1.85rem, 2.9cqi, 2.3rem);
+    font-size: clamp(2.5rem, 4.2cqi, 3.3rem);
   }
 
   .viewport-stage[data-card='c6d5'] .c6-note {
     font-size: var(--c6d5-msg-size);
-    line-height: 1.52;
+    line-height: 1.78;
   }
 
   .viewport-stage[data-card='c6d5'] .c6-signature {
@@ -1884,7 +1882,7 @@ body::-webkit-scrollbar {
 
   .viewport-stage[data-card='c6d5'] .c6-sheet {
     --c6d5-msg-size: clamp(0.8rem, 1.12cqi, 0.9rem);
-    --c6d5-rule-gap: 14px;
+    --c6d5-rule-gap: 22px;
     gap: 0;
   }
 
@@ -1909,7 +1907,7 @@ body::-webkit-scrollbar {
   }
 
   .viewport-stage[data-card='c6d5'] .c6-headline {
-    font-size: clamp(1.7rem, 2.95cqi, 2.2rem);
+    font-size: clamp(2.4rem, 4.3cqi, 3.2rem);
   }
 
   .viewport-stage[data-card^='c6'] .c6-verse {
@@ -2459,7 +2457,7 @@ body::-webkit-scrollbar {
   /* D5 Mobile (?card=c6d5): Single-line headline + short centered <hr> + centered sky note & gold signature; dark REPLAY pinned over bottom-right snow */
   .viewport-stage[data-card='c6d5'] .c6-sheet {
     --c6d5-msg-size: 0.855rem;
-    --c6d5-rule-gap: 12px;
+    --c6d5-rule-gap: 20px;
     justify-content: flex-start;
     gap: 0;
   }
@@ -2477,14 +2475,12 @@ body::-webkit-scrollbar {
     justify-content: center;
     column-gap: 0.28em;
     white-space: nowrap;
-    font-family: var(--font-caslon);
-    font-style: italic;
+    font-family: var(--font-parisienne);
+    font-style: normal;
     font-weight: 400;
-    font-variant-ligatures: no-common-ligatures no-discretionary-ligatures;
-    font-feature-settings: 'liga' 0, 'dlig' 0;
-    font-size: 1.68rem;
+    font-size: 2.4rem;
     line-height: 1.08;
-    letter-spacing: -0.015em;
+    letter-spacing: 0;
     color: #fcfaf4;
     text-shadow: none;
     text-box: trim-both cap alphabetic;
@@ -2523,7 +2519,7 @@ body::-webkit-scrollbar {
 
   .viewport-stage[data-card='c6d5'] .c6-note {
     font-size: var(--c6d5-msg-size);
-    line-height: 1.42;
+    line-height: 1.68;
     color: rgba(250, 246, 236, 0.94);
     max-inline-size: 440px;
     text-align: center;
@@ -2532,7 +2528,7 @@ body::-webkit-scrollbar {
 
   .viewport-stage[data-card='c6d5'] .c6-footer-row {
     justify-content: center;
-    margin-block-start: 11px;
+    margin-block-start: 20px;
     max-inline-size: 440px;
   }
 
