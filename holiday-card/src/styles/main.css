@@ -2508,7 +2508,7 @@ body::-webkit-scrollbar {
 
   /* D5 Mobile (?card=c6d5): Single-line headline + short centered <hr> + centered sky note & gold signature; dark REPLAY pinned over bottom-right snow */
   .viewport-stage[data-card='c6d5'] .c6-sheet {
-    --c6d5-msg-size: clamp(0.75rem, 2.2cqi, 0.855rem);
+    --c6d5-msg-size: clamp(0.9375rem, 4.1cqi, 1.0625rem);
     --c6d5-top-pad: clamp(10px, calc(10.5cqb - 53px), 44px);
     --c6d5-rule-gap: clamp(13px, calc(3.2cqb - 10px), 17px);
     justify-content: flex-start;
